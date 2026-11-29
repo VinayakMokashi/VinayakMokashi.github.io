@@ -6,6 +6,7 @@
 //   error    {code, message}            code: rate | limit | turnstile | bad_request | upstream
 // GET /health returns {ok, model}. Nothing is logged: no IPs, no questions.
 // Turnstile is required unless ALLOW_NO_TURNSTILE is "1" (local development and tests only).
+import { createCiteNormalizer } from './cites.js';
 import { retrieve } from './retrieve.js';
 import { buildMessages, EMAIL } from './prompt.js';
 import { readModelStream, textFromResult } from './stream.js';
@@ -208,6 +209,7 @@ async function ask(request, env, ctx, corpus, cors) {
       answer += t;
       send('token', { t });
     }, blocked);
+    const cites = createCiteNormalizer((t) => out.push(t));
     try {
       const model = modelOf(env);
       const result = await runModel(env, model, buildMessages(chunks, input.question, input.history));
@@ -215,11 +217,12 @@ async function ask(request, env, ctx, corpus, cors) {
       if (result && typeof result.getReader === 'function') {
         ({ finish } = await readModelStream(result, (t) => {
           if (gone) throw new Error('client closed');
-          out.push(t);
+          cites.push(t);
         }));
       } else {
-        out.push(textFromResult(result));
+        cites.push(textFromResult(result));
       }
+      cites.end();
       out.end();
       if (gone) return;
       if (!answer.trim()) {
@@ -233,6 +236,7 @@ async function ask(request, env, ctx, corpus, cors) {
       send('done', { declined, truncated: finish === 'length', fixed: false });
     } catch (e) {
       if (gone) return;
+      cites.end();
       out.end();
       const code = classifyError(e);
       send('error', { code, message: MESSAGES[code] });

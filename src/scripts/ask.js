@@ -107,6 +107,8 @@ export function initAsk() {
   // Answer text with [n] as links to that source. Text nodes only, never HTML from the model.
   function render(box, text, sources) {
     box.textContent = '';
+    // Some models cite as 【2】 or [2†L1-L4]; show those as [2] too.
+    text = text.replace(/【\s*(\d{1,2})(?:†[^】]*)?】/g, '[$1]').replace(/\[(\d{1,2})†[^\]]*\]/g, '[$1]');
     for (const para of text.replace(/\*\*/g, '').split(/\n{2,}/)) {
       if (!para.trim()) continue;
       const p = box.appendChild(el('p'));
