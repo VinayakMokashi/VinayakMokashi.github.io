@@ -1,0 +1,124 @@
+---
+// "Ask this site" drawer. It renders as a closed <dialog>, so it stays hidden until
+// src/scripts/ask.js opens it from a [data-ask-open] button. Those buttons, like this
+// component, are rendered only when PUBLIC_ASK_URL is set at build time.
+const EMAIL = 'vinayakmokashi305@gmail.com';
+const STARTERS = [
+  'Is he available for a Summer 2027 internship?',
+  'How did the Filings Research Copilot compare with its baseline?',
+  'Why does the retail pricing agent enforce its rules in code?',
+  'How does Text2SQL Analyst check a query before it runs?',
+  'What did the shelter outcome prediction project find?',
+  'Did change-awareness help at small scale in the CACo study?',
+];
+// Offered later, under "Try next".
+const LATER = ["Which results didn't go his way?"];
+---
+<dialog class="ask" aria-labelledby="ask-title" aria-describedby="ask-sub" data-ask data-ask-skip>
+  <div class="ask-head">
+    <div class="ask-top">
+      <h2 id="ask-title">Ask about Vinayak's work</h2>
+      <button type="button" class="ask-x" aria-label="Close" data-ask-close>✕</button>
+    </div>
+    <p class="ask-meta" id="ask-sub">Answers come only from this site's pages, with numbered sources you can check.</p>
+  </div>
+
+  <div class="ask-log" data-ask-log>
+    <div class="ask-next" data-ask-intro>
+      <p class="ask-meta">Try one of these</p>
+      <div class="ask-chips">
+        {STARTERS.map((q) => <button type="button" class="ask-chip" data-q={q}>{q}</button>)}
+        {LATER.map((q) => <button type="button" class="ask-chip" data-q={q} hidden>{q}</button>)}
+      </div>
+    </div>
+  </div>
+
+  <form class="ask-form" data-ask-form>
+    <label class="ask-meta" for="ask-q">Your question</label>
+    <textarea id="ask-q" rows="2" maxlength="400" required aria-describedby="ask-hint"
+      placeholder="Ask about his projects, skills or availability"></textarea>
+    <div class="ask-row">
+      <span class="ask-hint" id="ask-hint"><span data-ask-count>0</span> / 400 · Enter sends · Esc closes</span>
+      <button type="submit" class="ask-go" data-ask-go>Ask</button>
+      <button type="button" class="ask-go" data-ask-stop hidden>Stop</button>
+    </div>
+    <div data-ask-ts></div>
+    <p class="ask-note">
+      Questions go to a Cloudflare Worker running an open model; this site doesn't store them. For salary, visas
+      or anything personal, <a href={`mailto:${EMAIL}`}>email Vinayak</a>.
+    </p>
+  </form>
+  <p class="visually-hidden" role="status" aria-live="polite" data-ask-status></p>
+</dialog>
+
+<noscript><style is:inline>[data-ask-open] { display: none !important; }</style></noscript>
+
+<script>
+  import { initAsk } from '../scripts/ask.js';
+  initAsk();
+</script>
+
+<style is:global>
+  .ask {
+    position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0;
+    width: min(480px, 100vw); max-width: 100vw; height: 100%; max-height: 100%;
+    border: 0; border-left: 1px solid var(--ink); background: var(--panel); color: var(--ink);
+    font-family: var(--serif); font-size: 16px; line-height: 1.55;
+  }
+  /* When the viewport is very short (200% zoom, a landscape phone), the log keeps a usable
+     height and the whole drawer scrolls instead. */
+  .ask[open] { display: flex; flex-direction: column; overflow-y: auto; animation: ask-in 200ms ease-out; }
+  .ask::backdrop { background: rgba(23, 23, 27, 0.28); }
+  html:has(.ask[open]) { overflow: hidden; scrollbar-gutter: stable; }
+  @keyframes ask-in { from { transform: translateX(24px); opacity: 0; } }
+  @keyframes ask-up { from { transform: translateY(24px); opacity: 0; } }
+
+  .ask-head { padding: 18px 20px 14px; border-bottom: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 6px; }
+  .ask-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .ask h2 { margin: 0; font-size: 20px; font-weight: 600; }
+  .ask-x { flex: none; width: 44px; height: 44px; border: 1px solid var(--hairline); background: var(--panel); cursor: pointer; font-size: 15px; }
+  .ask-x:hover { background: var(--soft); }
+  .ask-meta { margin: 0; font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--graphite); }
+
+  .ask-log { flex: 1 1 auto; min-height: min(14rem, 45vh); overflow: auto; overscroll-behavior: contain; padding: 18px 20px; display: flex; flex-direction: column; gap: 16px; }
+  .ask-turn { display: flex; flex-direction: column; gap: 12px; }
+  .ask-q { margin: 0; align-self: flex-end; max-width: 88%; padding: 10px 14px; background: var(--soft); font-size: 15.5px; overflow-wrap: anywhere; }
+  .ask-a { display: flex; flex-direction: column; gap: 12px; }
+  .ask-a p { margin: 0; overflow-wrap: anywhere; }
+  .ask-msg { margin: 0; padding: 10px 12px; border: 1px solid var(--hairline); background: var(--soft); font-size: 15px; }
+  .ask-label { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .ask-srcs { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-family: var(--mono); font-size: 12.5px; }
+  .ask-srcs li { border: 1px solid var(--hairline); padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; }
+  .ask-srcs a { min-height: 24px; display: inline-flex; align-items: center; overflow-wrap: anywhere; }
+
+  .ask-next { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
+  .ask-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ask-chip {
+    min-height: 44px; padding: 6px 12px; border: 1px solid var(--hairline); background: var(--panel);
+    cursor: pointer; font-family: var(--serif); font-size: 14.5px; line-height: 1.35; text-align: left;
+  }
+  .ask-chip:hover { background: var(--soft); border-color: var(--dash); }
+
+  .ask-form { border-top: 1px solid var(--hairline); padding: 14px 20px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .ask-form textarea {
+    width: 100%; resize: none; padding: 10px 12px; border: 1px solid var(--ink);
+    background: var(--panel); color: var(--ink); font-family: var(--serif); font-size: 16px; line-height: 1.45;
+  }
+  .ask-form textarea::placeholder { color: var(--muted); opacity: 1; }
+  .ask-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .ask-hint { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .ask-hint.ask-full { color: var(--ink); font-weight: 500; }
+  /* The transparent border shows as an outline in forced-colours (high contrast) mode. */
+  .ask-go { flex: none; min-height: 44px; padding: 0 18px; border: 1px solid transparent; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 13.5px; cursor: pointer; }
+  .ask-go:hover { background: var(--ink-2); }
+  .ask-note { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--graphite); }
+
+  @media (max-width: 640px) {
+    .ask { inset: auto 0 0 0; width: 100%; height: 88vh; height: min(88dvh, 760px); border-left: 0; border-top: 1px solid var(--ink); }
+    .ask[open] { animation-name: ask-up; }
+    .ask-head, .ask-log, .ask-form { padding-left: 16px; padding-right: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ask[open] { animation: none; }
+  }
+</style>

@@ -1,0 +1,101 @@
+---
+// Replay of one recorded run of the filings copilot (25 Nov 2026).
+// Step times come from the UI's step table for that run (claim filings.demo-step-times).
+// The replay is compressed: each step lasts 0.22–2.6 s; only the bar widths are to scale.
+import { getClaim } from '../lib/claims.mjs';
+
+interface Props { stepsCite: number; answerCite: number; }
+const { stepsCite, answerCite } = Astro.props;
+const stepsClaim = getClaim('filings.demo-step-times');
+const answerClaim = getClaim('filings.demo-answer');
+
+const steps = [
+  { label: 'Reading the conversation', ms: 2.1 },
+  { label: 'Finding the companies and years', ms: 2.8 },
+  { label: 'Choosing who answers', ms: 1212.1 },
+  { label: 'Combining figures and filings', ms: 17498 },
+  { label: 'Assembling the answer', ms: 2.1 },
+  { label: 'Checking every cited sentence', ms: 855 },
+  { label: 'Writing the reply', ms: 1.2 },
+  { label: 'Finishing', ms: 1.8 },
+];
+const total = steps.reduce((a, s) => a + s.ms, 0);
+const fmt = (ms: number) => (ms >= 1000 ? ms.toLocaleString('en-US') : Number.isInteger(ms) ? String(ms) : ms.toFixed(1)) + ' ms';
+---
+<section class="replay" aria-label="Recorded run of the filings copilot" data-replay data-total={total}>
+  <div class="replay-head">
+    <span>Recorded run · Filings Research Copilot · 25 Nov 2026</span>
+    <button type="button" class="btn btn-small" data-replay-btn>
+      <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2l7 4-7 4z"></path></svg>
+      <span data-replay-label>Replay this run</span>
+    </button>
+  </div>
+  <div class="replay-body">
+    <p class="replay-q">What was Boeing's research and development expense each year from 2018 to 2022, and what does its 2022 10-K say drove the 2022 increase?</p>
+    <ol class="steps" aria-label="Steps, with the time each took">
+      {steps.map((s) => (
+        <li data-ms={s.ms}>
+          <span class="step-label">{s.label}</span>
+          <span class="step-ms">{fmt(s.ms)}</span>
+          <span class="step-bar" aria-hidden="true"><span style={`width:${((s.ms / total) * 100).toFixed(2)}%`}></span></span>
+        </li>
+      ))}
+    </ol>
+    <p class="replay-meta">Route: hybrid, data agent (SQL over XBRL facts) + doc agent (10-K pages) · gpt-oss-120b on Groq</p>
+    <div class="replay-answer" data-replay-answer>
+      <p>Boeing's research and development expense was $3.269 billion for fiscal year 2018, $3.219 billion for fiscal year 2019, $2.476 billion for fiscal year 2020, $2.249 billion for fiscal year 2021, and $2.852 billion for fiscal year 2022 <sup>[1]</sup>. According to Boeing's 2022 Form 10-K, the increase in 2022 R&amp;D expense was primarily due to enterprise investments in product development <sup>[9]</sup>.</p>
+      <p class="fn">The copilot's sources: [1] SQL over XBRL facts · [9] Boeing 2022 Form 10-K <a class="cite" href={`#src-${answerCite}`} data-claim="filings.demo-answer" aria-label={`Evidence ${answerCite}: ${answerClaim.value}`}>[{answerCite}]</a></p>
+    </div>
+    <p class="replay-note">Step times from the UI's step table for this run <a class="cite" href={`#src-${stepsCite}`} data-claim="filings.demo-step-times" aria-label={`Evidence ${stepsCite}: ${stepsClaim.value}`}>[{stepsCite}]</a>. The replay is compressed; only the bar widths are to scale.</p>
+    <p class="visually-hidden" role="status" data-replay-status></p>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector('[data-replay]');
+  if (root) {
+    const btn = root.querySelector('[data-replay-btn]');
+    const label = root.querySelector('[data-replay-label]');
+    const answer = root.querySelector('[data-replay-answer]');
+    const status = root.querySelector('[data-replay-status]');
+    const items = Array.from(root.querySelectorAll('.steps li'));
+    const total = Number(root.getAttribute('data-total')) || 1;
+    let timers = [];
+    const clear = () => { timers.forEach((t) => clearTimeout(t)); timers = []; };
+    const scaled = (ms) => Math.min(2600, Math.max(220, (ms / total) * 5200));
+    const say = (t) => { if (status) status.textContent = t; };
+    const finish = () => {
+      items.forEach((li) => { li.classList.remove('pending', 'active'); const b = li.querySelector('.step-bar > span'); if (b) { b.style.transition = 'none'; b.style.width = `${((Number(li.dataset.ms) / total) * 100).toFixed(2)}%`; } });
+      if (answer) answer.hidden = false;
+      btn?.removeAttribute('aria-disabled');
+      if (label) label.textContent = 'Replay this run';
+      say('Replay finished. The answer is shown below the steps.');
+    };
+    btn?.addEventListener('click', () => {
+      if (btn.getAttribute('aria-disabled') === 'true') return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
+      clear();
+      btn.setAttribute('aria-disabled', 'true');
+      if (label) label.textContent = 'Replaying…';
+      say('Replaying the recorded run.');
+      if (answer) answer.hidden = true;
+      items.forEach((li) => {
+        li.classList.add('pending'); li.classList.remove('active');
+        const b = li.querySelector('.step-bar > span'); if (b) { b.style.transition = 'none'; b.style.width = '0%'; }
+      });
+      let t = 150;
+      items.forEach((li, i) => {
+        const ms = Number(li.dataset.ms);
+        const dur = scaled(ms);
+        timers.push(setTimeout(() => {
+          li.classList.remove('pending'); li.classList.add('active');
+          const b = li.querySelector('.step-bar > span');
+          if (b) { b.style.transition = `width ${Math.round(dur)}ms linear`; b.style.width = `${((ms / total) * 100).toFixed(2)}%`; }
+        }, t));
+        t += dur;
+        timers.push(setTimeout(() => { li.classList.remove('active'); }, t));
+        if (i === items.length - 1) timers.push(setTimeout(finish, t + 200));
+      });
+    });
+  }
+</script>

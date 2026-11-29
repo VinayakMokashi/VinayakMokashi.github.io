@@ -1,0 +1,244 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import HeroReplay from '../components/HeroReplay.astro';
+import Sources from '../components/Sources.astro';
+import { cardData, getClaim } from '../lib/claims.mjs';
+import { SITE, RESUME } from '../data/site.mjs';
+import { HERO, TILES, ROWS, LENSES, UPCOMING, GROUPS, EXPERIENCE, EDUCATION, HONORS, ABOUT } from '../data/home.mjs';
+
+const entries = await getCollection('caseStudies');
+const bySlug = new Map(entries.map((e) => [e.data.slug || e.id, e]));
+const defaultOrder = LENSES[0].order;
+
+// Citation numbers follow reading order: the hero replay, the tiles, then each row
+// (description, then metric) in the default lens order.
+const cited: string[] = [];
+const num = (id: string) => {
+  getClaim(id);
+  if (!cited.includes(id)) cited.push(id);
+  return cited.indexOf(id) + 1;
+};
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const citeLink = (id: string) => {
+  const n = num(id);
+  const c = getClaim(id);
+  return `<a class="cite" href="#src-${n}" data-claim="${esc(id)}" aria-label="Evidence ${n}: ${esc(String(c.value || ''))}">[${n}]</a>`;
+};
+// Row descriptions may carry [[claim.id]] markers, rendered as citations.
+const withCites = (text: string) => esc(text).replace(/\[\[([a-z0-9][a-z0-9._-]*)\]\]/gi, (_, id) => citeLink(id));
+
+const answerCite = num('filings.demo-answer');
+const stepsCite = num('filings.demo-step-times');
+const tiles = TILES.map((t) => ({ ...t, n: num(t.claim) }));
+const rows = defaultOrder.map((slug, i) => {
+  const e = bySlug.get(slug);
+  if (!e) throw new Error(`Missing case study: ${slug}`);
+  const r = ROWS[slug as keyof typeof ROWS];
+  const d = e.data;
+  const descHtml = withCites(r.desc);
+  const metric = d.home_metric
+    ? { claim: d.home_metric, value: d.home_metric_value || String(getClaim(d.home_metric).value), label: d.home_metric_label || '' }
+    : r.metric;
+  const claim = getClaim(metric.claim);
+  const links = [
+    d.links?.demo && { label: 'Live demo ↗', href: d.links.demo },
+    { label: 'Case study →', href: `/work/${slug}/` },
+    d.links?.project_page && { label: 'Project page ↗', href: d.links.project_page },
+    d.links?.code && { label: 'Code ↗', href: d.links.code },
+  ].filter(Boolean) as { label: string; href: string }[];
+  const status = [d.status, d.team && /group/i.test(d.team) ? 'group project' : ''].filter(Boolean).join(' · ');
+  return { slug, i, title: d.title, status, descHtml, flagship: r.flagship, stack: r.stack, metric, n: num(metric.claim), pending: claim.status === 'pending-rerun', links };
+});
+const evidence = cardData(cited);
+const lensData = JSON.stringify(Object.fromEntries(LENSES.map((l) => [l.id, l.order])));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: SITE.name,
+    description: SITE.description,
+    url: 'https://vinayakmokashi.github.io/',
+    email: `mailto:${SITE.emails[0]}`,
+    affiliation: { '@type': 'CollegeOrUniversity', name: 'Brown University' },
+    alumniOf: [
+      { '@type': 'CollegeOrUniversity', name: "SVKM's NMIMS" },
+      { '@type': 'CollegeOrUniversity', name: 'University of Mumbai' },
+    ],
+    sameAs: [SITE.github, SITE.linkedin],
+  },
+};
+---
+<Base evidence={evidence} jsonLd={jsonLd} home>
+  <section class="wrap hero" id="top" aria-label="Introduction">
+    <div class="hero-main">
+      <p class="pill"><span class="dot" aria-hidden="true"></span>{HERO.availability}</p>
+      <p class="eyebrow">{HERO.eyebrow}</p>
+      <h1>{HERO.headline}</h1>
+      <p class="lede">{HERO.sub}</p>
+      <ul class="facts">
+        {HERO.facts.map((f) => <li>{f}</li>)}
+        <li class="logistics">{HERO.logistics}</li>
+      </ul>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#work">See the work</a>
+        {RESUME && <a class="btn" href={RESUME}>Résumé (PDF)</a>}
+        {import.meta.env.PUBLIC_ASK_URL && <button type="button" class="btn btn-quiet" data-ask-open data-ask-skip>Ask this site</button>}
+      </div>
+    </div>
+    <HeroReplay stepsCite={stepsCite} answerCite={answerCite} />
+  </section>
+
+  <section class="wrap" aria-label="Measured results">
+    <div class="tiles">
+      {tiles.map((t) => (
+        <div class="tile">
+          <p class="tile-value">{t.value}</p>
+          <p class="tile-label">{t.label} <a class="cite" href={`#src-${t.n}`} data-claim={t.claim} aria-label={`Evidence ${t.n}: ${t.value}`}>[{t.n}]</a></p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 id="work-h">Case studies</h2>
+          <p>Five projects in depth, each measured against a baseline. Select a bracketed number to see its evidence.</p>
+        </div>
+        <div class="lens" role="group" aria-label="Order the case studies for a role" data-lenses={lensData}>
+          <span class="lens-label">Lens</span>
+          {LENSES.map((l, i) => <button type="button" data-lens={l.id} aria-pressed={i === 0 ? 'true' : 'false'}>{l.label}</button>)}
+        </div>
+      </div>
+      <ol class="rows" data-rows>
+        {rows.map((r) => (
+          <li class={`row${r.flagship ? ' flagship' : ''}`} data-slug={r.slug}>
+            <span class="row-num" data-row-num>0{r.i + 1}</span>
+            <div class="row-body">
+              <div class="row-title">
+                <h3><a href={`/work/${r.slug}/`}>{r.title}</a></h3>
+                <span class="badge" data-start-here hidden={r.i >= 3}>Start here</span>
+                <span class="status">{r.status}</span>
+              </div>
+              <p class="row-desc" set:html={r.descHtml} />
+              <p class="metric">
+                <span class="metric-value">{r.metric.value}</span>
+                <span class="metric-label">{r.metric.label} <a class="cite" href={`#src-${r.n}`} data-claim={r.metric.claim} aria-label={`Evidence ${r.n}: ${r.metric.value}`}>[{r.n}]</a></span>
+                {r.pending && <span class="pending-tag">pending re-run</span>}
+              </p>
+              <p class="stack">{r.stack}</p>
+              <p class="links">{r.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="upcoming">
+        <span>Upcoming</span>
+        <div>
+          <h3>{UPCOMING.title}</h3>
+          <p>{UPCOMING.text}</p>
+          <p class="links">{UPCOMING.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="more" aria-labelledby="more-h">
+    <div class="wrap">
+      <h2 id="more-h">More work</h2>
+      <div class="groups">
+        {GROUPS.map((g) => (
+          <div class="group">
+            <h3>{g.title}</h3>
+            <ul>
+              {g.items.map((it) => (
+                <li>
+                  <span><strong>{it.name}</strong> · <span class="line">{it.line}</span></span>
+                  {it.href && <a href={it.href} aria-label={`${it.name} on GitHub`}>GitHub ↗</a>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience" aria-labelledby="exp-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="exp-h">Experience</h2>
+        {RESUME && <a class="mono" href={RESUME}>Details in the résumé (PDF) →</a>}
+      </div>
+      <ul class="plain-list">
+        {EXPERIENCE.map((x) => (
+          <li>
+            <span><strong>{x.org}</strong> · {x.title} · <span class="line">{x.line}</span></span>
+            <span class="when">{x.when}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="education" aria-label="Education and honors">
+    <div class="wrap">
+      <div class="edu">
+        <div>
+          <h2>Education</h2>
+          <ul>
+            {EDUCATION.map((e) => (
+              <li><strong>{e.school}</strong>{e.unit && <>, {e.unit}</>} · {e.degree}{e.when && <> · {e.when}</>} · <span class="num">{e.grade}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2>Honors</h2>
+          <ul>{HONORS.map((h) => <li>{h}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <h2 id="about-h">Beyond work</h2>
+      <p class="about-text">{ABOUT}</p>
+    </div>
+  </section>
+
+  <div class="section">
+    <div class="wrap">
+      <Sources ids={cited} heading="Sources for the figures on this page" />
+    </div>
+  </div>
+</Base>
+
+<script>
+  const group = document.querySelector('[data-lenses]');
+  const list = document.querySelector('[data-rows]');
+  if (group && list) {
+    const orders = JSON.parse(group.getAttribute('data-lenses') || '{}');
+    group.addEventListener('click', (e) => {
+      const b = e.target instanceof Element ? e.target.closest('button[data-lens]') : null;
+      if (!b) return;
+      const order = orders[b.getAttribute('data-lens') || ''];
+      if (!order) return;
+      group.querySelectorAll('button[data-lens]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const items = new Map(Array.from(list.children).map((li) => [li.getAttribute('data-slug'), li]));
+      order.forEach((slug, i) => {
+        const li = items.get(slug);
+        if (!li) return;
+        list.append(li);
+        const numEl = li.querySelector('[data-row-num]');
+        if (numEl) numEl.textContent = `0${i + 1}`;
+        const badge = li.querySelector('[data-start-here]');
+        if (badge) badge.hidden = i >= 3;
+      });
+    });
+  }
+</script>

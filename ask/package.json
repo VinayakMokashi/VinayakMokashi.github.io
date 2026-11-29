@@ -1,0 +1,17 @@
+{
+  "name": "vinayakmokashi-ask",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Ask this site: a Cloudflare Worker that answers questions about the portfolio from its own pages, on Workers AI's free allocation.",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "corpus": "node ../scripts/build-ask-corpus.mjs",
+    "test": "node --test \"test/*.test.js\"",
+    "check": "wrangler deploy --dry-run --outdir .wrangler/dry",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.1"
+  }
+}

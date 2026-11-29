@@ -1,0 +1,14 @@
+---
+// Embeds the evidence for every cited claim on the page and wires up the cards.
+// Without JavaScript each citation is a plain link to the page's Sources list.
+interface Props { data: Record<string, unknown>; }
+const { data } = Astro.props;
+const hasData = Object.keys(data || {}).length > 0;
+---
+{hasData && <script type="application/json" id="evidence-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />}
+{hasData && (
+  <script>
+    import { initEvidence } from '../scripts/evidence.js';
+    initEvidence();
+  </script>
+)}

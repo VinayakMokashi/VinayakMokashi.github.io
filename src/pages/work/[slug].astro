@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Sources from '../../components/Sources.astro';
+import { cardData } from '../../lib/claims.mjs';
+import { processCaseStudyHtml } from '../../lib/cite-html.mjs';
+
+export async function getStaticPaths() {
+  const all = await getCollection('caseStudies');
+  const sorted = all.sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+  return sorted.map((entry, i) => ({
+    params: { slug: entry.data.slug || entry.id },
+    props: { entry, next: sorted[(i + 1) % sorted.length] },
+  }));
+}
+
+const { entry, next } = Astro.props;
+const d = entry.data;
+const rendered = entry.rendered?.html;
+if (!rendered) throw new Error(`No rendered HTML for ${entry.id}`);
+const { html, citations } = processCaseStudyHtml(rendered);
+const toc = [...html.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)]
+  .map((m) => ({ id: m[1], text: m[2].replace(/<[^>]+>/g, '').trim() }))
+  .filter((h) => !/^TL;?DR$/i.test(h.text));
+const evidence = cardData(citations);
+const links = d.links || {};
+const linkList = [
+  links.demo && { label: 'Live demo ↗', href: links.demo },
+  links.project_page && { label: 'Project page ↗', href: links.project_page },
+  links.code && { label: 'Code ↗', href: links.code },
+].filter(Boolean) as { label: string; href: string }[];
+const team = d.team && /group/i.test(d.team) ? d.team : '';
+const nextSlug = next.data.slug || next.id;
+---
+<Base title={d.title} description={d.one_line} evidence={evidence}>
+  <article class="wrap">
+    <header class="cs-head">
+      <p class="crumb"><a href="/#work">Work</a> / {d.title}</p>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.one_line}</p>
+      <p class="cs-meta">
+        <span>{d.status}</span>
+        {d.dates && <span>{d.dates}</span>}
+        {team && <span>{team}</span>}
+      </p>
+      {linkList.length > 0 && (
+        <p class="cs-links">{linkList.map((l) => <a href={l.href} rel="noopener">{l.label}</a>)}</p>
+      )}
+      {d.stack?.length > 0 && <p class="stack">{d.stack.join(' · ')}</p>}
+    </header>
+    <div class="cs-body">
+      <div class="prose">
+        <Fragment set:html={html} />
+        <Sources ids={citations} />
+        <p class="next-case"><a href={`/work/${nextSlug}/`}>Next case study: {next.data.title} →</a></p>
+      </div>
+      {toc.length > 2 && (
+        <nav class="toc" aria-label="On this page" data-ask-skip>
+          <p>On this page</p>
+          <ol>{toc.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}<li><a href="#sources-h">Sources</a></li></ol>
+        </nav>
+      )}
+    </div>
+  </article>
+</Base>

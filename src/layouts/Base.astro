@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import { SITE, RESUME } from '../data/site.mjs';
+import EvidenceLayer from '../components/EvidenceLayer.astro';
+import AskSlot from '../components/AskSlot.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  evidence?: Record<string, unknown>;
+  jsonLd?: Record<string, unknown> | null;
+  home?: boolean;
+}
+const { title, description = SITE.description, evidence = {}, jsonLd = null, home = false } = Astro.props;
+const pageTitle = title ? `${title} · ${SITE.name}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const hrefHome = (hash: string) => (home ? hash : `/${hash}`);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#FBFAF7" />
+    <meta property="og:type" content={home ? 'profile' : 'article'} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site).toString()} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">{SITE.name}</a>
+        <nav class="nav" aria-label="Primary">
+          <a href={hrefHome('#work')}>Work</a>
+          <a href={hrefHome('#experience')}>Experience</a>
+          <a href={hrefHome('#about')}>About</a>
+          {RESUME && <a href={RESUME}>Résumé (PDF)</a>}
+        </nav>
+        {import.meta.env.PUBLIC_ASK_URL && <button type="button" class="btn btn-small" data-ask-open data-ask-skip>Ask this site</button>}
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          {SITE.emails.map((e) => <a href={`mailto:${e}`}>{e}</a>)}
+          <a href={SITE.github}>GitHub</a>
+          <a href={SITE.linkedin}>LinkedIn</a>
+          {RESUME && <a href={RESUME}>Résumé (PDF)</a>}
+        </p>
+        <p class="note">Every result links to its evidence · last verified {SITE.lastVerified}</p>
+      </div>
+    </footer>
+    <EvidenceLayer data={evidence} />
+    <AskSlot />
+  </body>
+</html>

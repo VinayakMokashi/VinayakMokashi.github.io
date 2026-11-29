@@ -1,0 +1,28 @@
+---
+// Numbered sources for the claims cited on a page. Citation links point here (#src-n),
+// so the evidence stays reachable without JavaScript.
+import { getClaim, sourceLinks, statusLabel } from '../lib/claims.mjs';
+interface Props { ids: string[]; heading?: string; }
+const { ids, heading = 'Sources' } = Astro.props;
+const items = ids.map((id, i) => {
+  const c = getClaim(id);
+  const links = sourceLinks(c);
+  const paths = (c.source?.paths || []).map((p: string, j: number) => ({ text: p, href: links[j] }));
+  return { n: i + 1, id, c, paths, repo: (c.source?.repo || '').replace(/^github\.com\//, ''), commit: c.source?.commit || '' };
+});
+---
+{items.length > 0 && (
+  <section class="sources-section" aria-labelledby="sources-h" data-ask-skip>
+    <h2 id="sources-h">{heading}</h2>
+    <ol class="sources">
+      {items.map((s) => (
+        <li id={`src-${s.n}`}>
+          <span class="src-value">{s.c.value}</span>: {s.c.statement}
+          {s.repo && <> · {s.repo}{s.commit && <> @ {s.commit}</>}</>}
+          {s.paths.map((p) => <> · {p.href ? <a href={p.href} rel="noopener">{p.text}</a> : p.text}</>)}
+          {s.c.status !== 'verified' && <> · <em>{statusLabel(s.c.status)}</em></>}
+        </li>
+      ))}
+    </ol>
+  </section>
+)}

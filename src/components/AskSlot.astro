@@ -1,0 +1,8 @@
+---
+// Mounts the Ask drawer when its component exists and an Ask endpoint is configured.
+// Without PUBLIC_ASK_URL the Ask buttons stay hidden and nothing loads.
+const modules = import.meta.glob('./AskDrawer.astro', { eager: true });
+const Drawer = (modules['./AskDrawer.astro'] as { default?: any } | undefined)?.default;
+const enabled = Boolean(import.meta.env.PUBLIC_ASK_URL) && Boolean(Drawer);
+---
+{enabled && Drawer && <Drawer />}

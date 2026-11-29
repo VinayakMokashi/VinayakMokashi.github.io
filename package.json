@@ -1,0 +1,23 @@
+{
+  "name": "vinayakmokashi-site",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:site": "node scripts/check-site.mjs",
+    "ask:corpus": "node scripts/build-ask-corpus.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.6",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/source-serif-4": "5.3.1",
+    "astro": "7.4.13",
+    "yaml": "2.9.1"
+  }
+}

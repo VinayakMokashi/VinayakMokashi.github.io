@@ -1,0 +1,65 @@
+{
+  "generated": "2026-11-29",
+  "claims": [
+    {
+      "id": "example.routing-accuracy",
+      "project": "example-agent",
+      "status": "verified",
+      "statement": "On 40 held-out fixture questions, the router chose the right tool for 36: 0.90, 95% interval 0.80 to 0.95.",
+      "value": "0.90 [0.80–0.95] (36/40)",
+      "details": [{ "k": "n", "v": "40 questions" }],
+      "caveats": ["Fixture data, not a real result", "One run"],
+      "source": { "repo": "github.com/example/example-agent", "commit": "abc1234", "paths": ["main:eval/summary.md:3"] }
+    },
+    {
+      "id": "example.keyword-baseline",
+      "project": "example-agent",
+      "status": "verified",
+      "statement": "Keyword rules chose the right tool for 30 of the same 40 questions: 0.75.",
+      "value": "0.75 (30/40)",
+      "details": [],
+      "caveats": [],
+      "source": { "repo": "github.com/example/example-agent", "commit": "abc1234" }
+    },
+    {
+      "id": "example.uncited",
+      "project": "example-agent",
+      "status": "verified",
+      "statement": "The fixture agent's median latency was 2.4 seconds per question.",
+      "value": "2.4 s",
+      "details": [],
+      "caveats": [],
+      "source": {}
+    },
+    {
+      "id": "example.undecided",
+      "project": "example-agent",
+      "status": "needs-decision",
+      "statement": "An undecided headline that must not reach the corpus.",
+      "value": "UNDECIDED",
+      "details": [],
+      "caveats": [],
+      "source": {}
+    },
+    {
+      "id": "example.occupancy-error",
+      "project": "other-project",
+      "status": "pending-rerun",
+      "statement": "The kennel forecast's mean absolute error was 3.1 animals a day.",
+      "value": "3.1",
+      "details": [],
+      "caveats": [],
+      "source": {}
+    },
+    {
+      "id": "profile.availability",
+      "project": "profile",
+      "status": "self-reported",
+      "statement": "Open to Summer 2027 internships · full-time from January 2028",
+      "value": "Summer 2027 · Jan 2028",
+      "details": [],
+      "caveats": [],
+      "source": {}
+    }
+  ]
+}
