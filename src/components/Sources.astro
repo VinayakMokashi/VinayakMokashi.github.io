@@ -1,28 +1,48 @@
 ---
 // Numbered sources for the claims cited on a page. Citation links point here (#src-n),
 // so the evidence stays reachable without JavaScript.
+// `collapsible` renders only a <details> list (the home page and the case studies); the page supplies the heading.
+// The list opens by itself for a #src-n link (src/scripts/motion.js, and the browser's own
+// find-in-page and fragment handling).
 import { getClaim, sourceLinks, statusLabel } from '../lib/claims.mjs';
-interface Props { ids: string[]; heading?: string; }
-const { ids, heading = 'Sources' } = Astro.props;
+interface Props { ids: string[]; heading?: string; collapsible?: boolean; }
+const { ids, heading = 'Sources', collapsible = false } = Astro.props;
 const items = ids.map((id, i) => {
   const c = getClaim(id);
   const links = sourceLinks(c);
-  const paths = (c.source?.paths || []).map((p: string, j: number) => ({ text: p, href: links[j] }));
-  return { n: i + 1, id, c, paths, repo: (c.source?.repo || '').replace(/^github\.com\//, ''), commit: c.source?.commit || '' };
+  const repo = (c.source?.repo || '').replace(/^github\.com\//, '');
+  const commit = c.source?.commit || '';
+  // The meta line: repo @ commit · each source file · the status when it is not "verified".
+  const meta: { text: string; href?: string; em?: boolean }[] = [];
+  if (repo) meta.push({ text: commit ? `${repo} @ ${commit}` : repo });
+  (c.source?.paths || []).forEach((p: string, j: number) => meta.push({ text: p, href: links[j] }));
+  if (c.status !== 'verified') meta.push({ text: statusLabel(c.status), em: true });
+  return { n: i + 1, id, c, meta };
 });
+const Wrapper = collapsible ? 'details' : 'section';
+const attrs = collapsible
+  ? { class: 'sources-box', 'data-sources': '' }
+  : { class: 'sources-section', 'aria-labelledby': 'sources-h', 'data-ask-skip': '' };
 ---
 {items.length > 0 && (
-  <section class="sources-section" aria-labelledby="sources-h" data-ask-skip>
-    <h2 id="sources-h">{heading}</h2>
+  <Wrapper {...attrs}>
+    {collapsible
+      ? <summary><span>Show the source for each cited figure on this page</span><svg class="i" aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+      : <h2 id="sources-h">{heading}</h2>}
     <ol class="sources">
       {items.map((s) => (
         <li id={`src-${s.n}`}>
-          <span class="src-value">{s.c.value}</span>: {s.c.statement}
-          {s.repo && <> · {s.repo}{s.commit && <> @ {s.commit}</>}</>}
-          {s.paths.map((p) => <> · {p.href ? <a href={p.href} rel="noopener">{p.text}</a> : p.text}</>)}
-          {s.c.status !== 'verified' && <> · <em>{statusLabel(s.c.status)}</em></>}
+          <p class="src-value"><b>[{s.n}]</b> {s.c.value}</p>
+          <p class="src-statement">{s.c.statement}</p>
+          {s.meta.length > 0 && (
+            <p class="src-meta">
+              {s.meta.map((m, i) => (
+                <>{i > 0 && '\u00a0· '}{m.href ? <a href={m.href} rel="noopener">{m.text}</a> : m.em ? <em>{m.text}</em> : m.text}</>
+              ))}
+            </p>
+          )}
         </li>
       ))}
     </ol>
-  </section>
+  </Wrapper>
 )}

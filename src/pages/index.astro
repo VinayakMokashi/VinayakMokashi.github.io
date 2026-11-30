@@ -1,57 +1,99 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import HeroReplay from '../components/HeroReplay.astro';
+import RunFigure from '../components/RunFigure.astro';
 import Sources from '../components/Sources.astro';
+import Count from '../components/Count.astro';
 import { cardData, getClaim } from '../lib/claims.mjs';
+import { esc, dots, keepHyphens, partsHtml } from '../lib/text.mjs';
 import { SITE, RESUME } from '../data/site.mjs';
 import { HERO, TILES, ROWS, LENSES, UPCOMING, GROUPS, EXPERIENCE, EDUCATION, HONORS, ABOUT } from '../data/home.mjs';
 
 const entries = await getCollection('caseStudies');
 const bySlug = new Map(entries.map((e) => [e.data.slug || e.id, e]));
 const defaultOrder = LENSES[0].order;
+const ask = Boolean(import.meta.env.PUBLIC_ASK_URL);
 
-// Citation numbers follow reading order: the hero replay, the tiles, then each row
-// (description, then metric) in the default lens order.
+// Citation numbers follow reading order: the three tiles, then each case-study card (its metric,
+// then its description) in the default lens order, then the recorded run (steps, then answer).
 const cited: string[] = [];
 const num = (id: string) => {
   getClaim(id);
   if (!cited.includes(id)) cited.push(id);
   return cited.indexOf(id) + 1;
 };
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const citeLink = (id: string) => {
   const n = num(id);
   const c = getClaim(id);
   return `<a class="cite" href="#src-${n}" data-claim="${esc(id)}" aria-label="Evidence ${n}: ${esc(String(c.value || ''))}">[${n}]</a>`;
 };
-// Row descriptions may carry [[claim.id]] markers, rendered as citations.
-const withCites = (text: string) => esc(text).replace(/\[\[([a-z0-9][a-z0-9._-]*)\]\]/gi, (_, id) => citeLink(id));
+// Card descriptions may carry [[claim.id]] markers, rendered as citations. Each stays on the line of
+// the word before it, with the punctuation after it (as in src/lib/cite-html.mjs).
+const withCites = (text: string) =>
+  esc(text).replace(/(\s?)\[\[([a-z0-9][a-z0-9._-]*)\]\]([.,;:)]*)/gi, (_, sp, id, punct) => `<span class="nw">${sp ? '\u00a0' : ''}${citeLink(id)}${punct}</span>`);
 
-const answerCite = num('filings.demo-answer');
-const stepsCite = num('filings.demo-step-times');
-const tiles = TILES.map((t) => ({ ...t, n: num(t.claim) }));
+// Every number in a piece of home copy must still appear in its sources (the claim and, for a
+// case study, its front matter). If a re-export changes a figure, the build stops here until the
+// copy in src/data/home.mjs is updated, so a stale number can't go live.
+const numbersIn = (s: unknown) => (String(s ?? '').match(/\d+(?:[.,]\d+)*/g) || []).map((n) => n.replace(/,/g, ''));
+const checkNumbers = (copy: string, sources: unknown[], where: string) => {
+  const have = new Set(sources.flatMap((s) => numbersIn(typeof s === 'string' ? s : JSON.stringify(s ?? ''))));
+  const missing = numbersIn(copy).filter((n) => !have.has(n));
+  if (missing.length) throw new Error(`${where}: ${missing.join(', ')} no longer appear in its sources; update the home-page copy in src/data/home.mjs`);
+};
+
+const tiles = TILES.map((t) => {
+  const c = getClaim(t.claim);
+  checkNumbers(`${t.value} ${t.label}`, [c.value, c.statement, c.details, c.caveats], `TILES (${t.claim})`);
+  return { ...t, n: num(t.claim) };
+});
+
 const rows = defaultOrder.map((slug, i) => {
   const e = bySlug.get(slug);
   if (!e) throw new Error(`Missing case study: ${slug}`);
   const r = ROWS[slug as keyof typeof ROWS];
+  if (!r) throw new Error(`No home-page copy for ${slug} in src/data/home.mjs`);
   const d = e.data;
-  const descHtml = withCites(r.desc);
-  const metric = d.home_metric
-    ? { claim: d.home_metric, value: d.home_metric_value || String(getClaim(d.home_metric).value), label: d.home_metric_label || '' }
-    : r.metric;
-  const claim = getClaim(metric.claim);
+  const m = r.metric as { claim: string; value: string; vs?: string; label: string; reviewed?: string };
+  if (d.home_metric && d.home_metric !== m.claim) {
+    throw new Error(`${slug}: the case study's home_metric is ${d.home_metric}, but src/data/home.mjs shows ${m.claim}`);
+  }
+  // The card copy is written from the export's home_metric_label (kept in `reviewed`). If a
+  // re-export rewords it (a caveat, a qualifier), the build stops until the card copy is reviewed.
+  if (d.home_metric_label && m.reviewed !== d.home_metric_label) {
+    throw new Error(`${slug}: home_metric_label changed in the export; review the card copy in src/data/home.mjs (ROWS['${slug}'].metric), then set its \`reviewed\` to: ${d.home_metric_label}`);
+  }
+  const claim = getClaim(m.claim);
+  checkNumbers([m.value, m.vs, m.label].filter(Boolean).join(' '), [d.home_metric_value, d.home_metric_label, claim.value, claim.statement], `ROWS['${slug}'].metric`);
+  const n = num(m.claim); // the metric's citation comes before the description's
   const links = [
-    d.links?.demo && { label: 'Live demo ↗', href: d.links.demo },
-    { label: 'Case study →', href: `/work/${slug}/` },
-    d.links?.project_page && { label: 'Project page ↗', href: d.links.project_page },
-    d.links?.code && { label: 'Code ↗', href: d.links.code },
+    d.links?.demo && { label: 'Live demo', href: d.links.demo },
+    d.links?.code && { label: 'Code', href: d.links.code },
   ].filter(Boolean) as { label: string; href: string }[];
-  const status = [d.status, d.team && /group/i.test(d.team) ? 'group project' : ''].filter(Boolean).join(' · ');
-  return { slug, i, title: d.title, status, descHtml, flagship: r.flagship, stack: r.stack, metric, n: num(metric.claim), pending: claim.status === 'pending-rerun', links };
+  const statusHtml = partsHtml(d.status);
+  return {
+    slug,
+    i,
+    titleHtml: keepHyphens(d.title),
+    statusHtml,
+    group: Boolean(d.team && /group/i.test(d.team)),
+    metric: m,
+    n,
+    citeLabel: m.vs && m.vs.startsWith('vs ') ? `${m.value} ${m.vs}` : m.value,
+    pending: claim.status === 'pending-rerun',
+    descHtml: withCites(r.desc),
+    stack: r.stack.split(' · '),
+    links,
+  };
 });
+const stepsCite = num('filings.demo-step-times');
+const answerCite = num('filings.demo-answer');
 const evidence = cardData(cited);
 const lensData = JSON.stringify(Object.fromEntries(LENSES.map((l) => [l.id, l.order])));
+
+// The headline is split into words for the intro; its last words are set in italic.
+const words = HERO.headline.split(' ');
+const emFrom = HERO.emphasis && HERO.headline.endsWith(HERO.emphasis) ? words.length - HERO.emphasis.split(' ').length : words.length;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -72,95 +114,117 @@ const jsonLd = {
 };
 ---
 <Base evidence={evidence} jsonLd={jsonLd} home>
-  <section class="wrap hero" id="top" aria-label="Introduction">
-    <div class="hero-main">
-      <p class="pill"><span class="dot" aria-hidden="true"></span>{HERO.availability}</p>
-      <p class="eyebrow">{HERO.eyebrow}</p>
-      <h1>{HERO.headline}</h1>
-      <p class="lede">{HERO.sub}</p>
-      <ul class="facts">
-        {HERO.facts.map((f) => <li>{f}</li>)}
-        <li class="logistics">{HERO.logistics}</li>
-      </ul>
-      <div class="ctas">
-        <a class="btn btn-primary" href="#work">See the work</a>
-        {RESUME && <a class="btn" href={RESUME}>Résumé (PDF)</a>}
-        {import.meta.env.PUBLIC_ASK_URL && <button type="button" class="btn btn-quiet" data-ask-open data-ask-skip>Ask this site</button>}
+  <div class="hero-bleed" id="top">
+    <section class="wrap hero" id="hero" aria-labelledby="hero-h">
+      <p class="chip intro" style="--i:0"><span class="dot" aria-hidden="true"></span><span set:html={dots(keepHyphens(HERO.availability))} /></p>
+      <p class="eyebrow intro" style="--i:1">{dots(HERO.eyebrow)}</p>
+      <h1 class="display" id="hero-h"><span class="visually-hidden">{HERO.headline}</span><span class="h1-words" aria-hidden="true">{words.map((w, i) => (
+        <>{i > 0 && ' '}{i >= emFrom ? <em class="w" style={`--wi:${i}`}>{w}</em> : <span class="w" style={`--wi:${i}`}>{w}</span>}</>
+      ))}</span></h1>
+      <p class="lede intro" style="--i:5">{HERO.sub}</p>
+      <div class="cta intro" style="--i:6">
+        <a class="btn btn-primary" href="#work"><span>See the work</span><svg class="i" aria-hidden="true"><use href="#i-arrow-d"></use></svg></a>
+        {RESUME && <a class="btn btn-secondary" href={RESUME}>Résumé (PDF)</a>}
+        {ask && <button type="button" class="btn btn-secondary" data-ask-open data-ask-skip>Ask this site</button>}
       </div>
-    </div>
-    <HeroReplay stepsCite={stepsCite} answerCite={answerCite} />
-  </section>
+      <dl class="facts intro" style="--i:7">
+        {HERO.facts.map((f) => <div><dt>{f.label}</dt><dd>{dots(f.text)}</dd></div>)}
+      </dl>
+    </section>
+  </div>
 
-  <section class="wrap" aria-label="Measured results">
-    <div class="tiles">
-      {tiles.map((t) => (
-        <div class="tile">
-          <p class="tile-value">{t.value}</p>
-          <p class="tile-label">{t.label} <a class="cite" href={`#src-${t.n}`} data-claim={t.claim} aria-label={`Evidence ${t.n}: ${t.value}`}>[{t.n}]</a></p>
-        </div>
-      ))}
+  <section class="wrap highlights" id="highlights" aria-labelledby="hl-h">
+    <div class="hl-head" data-reveal>
+      <h2 class="kicker" id="hl-h">Measured results</h2>
+      <p class="hl-hint">Each <span class="cite-sample" aria-hidden="true">[n]</span><span class="visually-hidden">bracketed number</span> opens its evidence: source files, commit and caveats.</p>
     </div>
+    <ul class="tiles">
+      {tiles.map((t) => (
+        <li class="tile" data-reveal>
+          <p class="kicker">{t.kicker}</p>
+          <p class="tile-value"><Count value={t.value} /></p>
+          <p class="tile-label">{t.label}<span class="nw">{'\u00a0'}<a class="cite" href={`#src-${t.n}`} data-claim={t.claim} aria-label={`Evidence ${t.n}: ${t.value}`}>[{t.n}]</a></span></p>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <section class="section" id="work" aria-labelledby="work-h">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 id="work-h">Case studies</h2>
-          <p>Five projects in depth, each measured against a baseline. Select a bracketed number to see its evidence.</p>
+    <div class="wrap grid-2">
+      <header class="sec-head" data-reveal>
+        <h2 id="work-h">Case studies</h2>
+        <p class="sec-sub">Five projects in depth, each measured against a baseline.</p>
+        <div class="lens" role="group" aria-labelledby="lens-k" data-lenses={lensData}>
+          <span class="kicker" id="lens-k">Order for a role</span>
+          <div class="lens-track">
+            {LENSES.map((l, i) => <button type="button" data-lens={l.id} aria-pressed={i === 0 ? 'true' : 'false'}>{l.label}</button>)}
+            <span class="lens-ink" aria-hidden="true"></span>
+          </div>
         </div>
-        <div class="lens" role="group" aria-label="Order the case studies for a role" data-lenses={lensData}>
-          <span class="lens-label">Lens</span>
-          {LENSES.map((l, i) => <button type="button" data-lens={l.id} aria-pressed={i === 0 ? 'true' : 'false'}>{l.label}</button>)}
-        </div>
-      </div>
-      <ol class="rows" data-rows>
-        {rows.map((r) => (
-          <li class={`row${r.flagship ? ' flagship' : ''}`} data-slug={r.slug}>
-            <span class="row-num" data-row-num>0{r.i + 1}</span>
-            <div class="row-body">
-              <div class="row-title">
-                <h3><a href={`/work/${r.slug}/`}>{r.title}</a></h3>
-                <span class="badge" data-start-here hidden={r.i >= 3}>Start here</span>
-                <span class="status">{r.status}</span>
+        <p class="sec-note start-note">Start with the first three.</p>
+        <p class="visually-hidden" role="status" data-lens-status></p>
+      </header>
+
+      <div class="sec-body">
+        <ol class="cards" data-rows>
+          {rows.map((r) => (
+            <li class="card-item" data-slug={r.slug}>
+              <div class="card-reveal" data-reveal>
+                <div class="card">
+                  <h3 class="card-title"><a href={`/work/${r.slug}/`}><Fragment set:html={r.titleHtml} /><svg class="i" aria-hidden="true"><use href="#i-arrow-r"></use></svg></a></h3>
+                  <p class="card-meta"><span class="card-num" data-row-num>0{r.i + 1}</span><span set:html={r.statusHtml} />{r.group && <span class="tag">group project</span>}</p>
+                  <div class="metric">
+                    {r.pending && <p><span class="tag tag-pending">pending re-run</span></p>}
+                    <p class="metric-value"><Count value={r.metric.value} /></p>
+                    {r.metric.vs && <p class="metric-vs">{r.metric.vs}</p>}
+                    <p class="metric-label">{r.metric.label}<span class="nw">{'\u00a0'}<a class="cite" href={`#src-${r.n}`} data-claim={r.metric.claim} aria-label={`Evidence ${r.n}: ${r.citeLabel}`}>[{r.n}]</a></span></p>
+                  </div>
+                  <p class="card-desc" set:html={r.descHtml} />
+                  <p class="card-stack">{r.stack.map((s, k) => <>{k > 0 && '\u00a0· '}<span>{s}</span></>)}</p>
+                  <p class="card-links">
+                    {r.links.map((l) => <a class="link" href={l.href}><span class="u">{l.label}</span><svg class="i i-ne" aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>)}
+                  </p>
+                </div>
               </div>
-              <p class="row-desc" set:html={r.descHtml} />
-              <p class="metric">
-                <span class="metric-value">{r.metric.value}</span>
-                <span class="metric-label">{r.metric.label} <a class="cite" href={`#src-${r.n}`} data-claim={r.metric.claim} aria-label={`Evidence ${r.n}: ${r.metric.value}`}>[{r.n}]</a></span>
-                {r.pending && <span class="pending-tag">pending re-run</span>}
-              </p>
-              <p class="stack">{r.stack}</p>
-              <p class="links">{r.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <div class="upcoming">
-        <span>Upcoming</span>
-        <div>
-          <h3>{UPCOMING.title}</h3>
-          <p>{UPCOMING.text}</p>
-          <p class="links">{UPCOMING.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
-        </div>
+            </li>
+          ))}
+        </ol>
+
+        <aside class="upcoming" aria-labelledby="up-h" data-reveal>
+          <h3 id="up-h">{UPCOMING.title}</h3>
+          <p class="kicker">Upcoming</p>
+          <p class="text">{UPCOMING.text}</p>
+          {UPCOMING.links.map((l) => <a class="link" href={l.href}><span class="u">{l.label}</span><svg class="i i-ne" aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>)}
+        </aside>
       </div>
     </div>
   </section>
 
+  <RunFigure stepsCite={stepsCite} answerCite={answerCite} />
+
   <section class="section" id="more" aria-labelledby="more-h">
-    <div class="wrap">
-      <h2 id="more-h">More work</h2>
-      <div class="groups">
+    <div class="wrap grid-2">
+      <header class="sec-head" data-reveal>
+        <h2 id="more-h">More work</h2>
+        <p class="sec-sub">Each links to its code on GitHub.</p>
+      </header>
+      <div class="sec-body groups">
         {GROUPS.map((g) => (
-          <div class="group">
-            <h3>{g.title}</h3>
+          <div class="group" data-reveal>
+            <h3 class="kicker">{g.title}</h3>
             <ul>
-              {g.items.map((it) => (
-                <li>
-                  <span><strong>{it.name}</strong> · <span class="line">{it.line}</span></span>
-                  {it.href && <a href={it.href} aria-label={`${it.name} on GitHub`}>GitHub ↗</a>}
-                </li>
-              ))}
+              {g.items.map((it) => {
+                const line = <span class="mw-line">{it.line}{it.group && <> <span class="tag">group project</span></>}</span>;
+                return (
+                  <li>
+                    {it.href ? (
+                      <a class="mw" href={it.href}><span class="mw-name"><span class="u">{it.name}</span><svg class="i i-ne" aria-hidden="true"><use href="#i-arrow-ne"></use></svg></span><span class="visually-hidden">, on GitHub: </span>{line}</a>
+                    ) : (
+                      <div class="mw"><span class="mw-name">{it.name}</span>{line}</div>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ))}
@@ -169,76 +233,143 @@ const jsonLd = {
   </section>
 
   <section class="section" id="experience" aria-labelledby="exp-h">
-    <div class="wrap">
-      <div class="section-head">
+    <div class="wrap grid-2">
+      <header class="sec-head" data-reveal>
         <h2 id="exp-h">Experience</h2>
-        {RESUME && <a class="mono" href={RESUME}>Details in the résumé (PDF) →</a>}
+        {RESUME && <a class="link" href={RESUME}><span class="u">Details in the résumé (PDF)</span><svg class="i" aria-hidden="true"><use href="#i-arrow-r"></use></svg></a>}
+      </header>
+      <div class="sec-body">
+        <ol class="timeline">
+          {EXPERIENCE.map((x) => (
+            <li data-reveal>
+              <p class="tl-when">{x.when}</p>
+              <div><p class="tl-org">{x.org}</p><p class="tl-role">{x.title}</p><p class="tl-line">{x.line}</p></div>
+            </li>
+          ))}
+        </ol>
       </div>
-      <ul class="plain-list">
-        {EXPERIENCE.map((x) => (
-          <li>
-            <span><strong>{x.org}</strong> · {x.title} · <span class="line">{x.line}</span></span>
-            <span class="when">{x.when}</span>
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
 
-  <section class="section" id="education" aria-label="Education and honors">
-    <div class="wrap">
-      <div class="edu">
-        <div>
-          <h2>Education</h2>
-          <ul>
-            {EDUCATION.map((e) => (
-              <li><strong>{e.school}</strong>{e.unit && <>, {e.unit}</>} · {e.degree}{e.when && <> · {e.when}</>} · <span class="num">{e.grade}</span></li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2>Honors</h2>
-          <ul>{HONORS.map((h) => <li>{h}</li>)}</ul>
-        </div>
+  <section class="section" id="education" aria-labelledby="edu-h">
+    <div class="wrap grid-2">
+      <header class="sec-head" data-reveal>
+        <h2 id="edu-h">Education and honors</h2>
+      </header>
+      <div class="sec-body">
+        <ol class="timeline">
+          {EDUCATION.map((e) => (
+            <li data-reveal>
+              <p class="tl-when">{e.when}</p>
+              <div>
+                <p class="tl-org">{e.school}{e.place && `, ${e.place}`}</p>
+                <p class="tl-role">{e.degree}{e.unit && <>{'\u00a0'}· {e.unit}</>}</p>
+                <p class="tl-grade">{dots(e.grade)}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <h3 class="kicker honors-h" data-reveal>Honors</h3>
+        <ul class="honors" data-reveal>
+          {HONORS.map((h) => <li>{h}</li>)}
+        </ul>
       </div>
     </div>
   </section>
 
   <section class="section" id="about" aria-labelledby="about-h">
-    <div class="wrap">
-      <h2 id="about-h">Beyond work</h2>
-      <p class="about-text">{ABOUT}</p>
+    <div class="wrap grid-2">
+      <header class="sec-head" data-reveal>
+        <h2 id="about-h">Beyond work</h2>
+      </header>
+      <div class="sec-body">
+        <p class="about" data-reveal>{ABOUT}</p>
+      </div>
     </div>
   </section>
 
-  <div class="section">
-    <div class="wrap">
-      <Sources ids={cited} heading="Sources for the figures on this page" />
+  <section class="section section-last" id="sources" aria-labelledby="sources-h" data-ask-skip>
+    <div class="wrap grid-2">
+      <header class="sec-head" data-reveal>
+        <h2 id="sources-h">Sources</h2>
+      </header>
+      <div class="sec-body" data-reveal>
+        <Sources ids={cited} collapsible />
+      </div>
     </div>
-  </div>
-</Base>
+  </section>
 
 <script>
+  import { motionOK } from '../scripts/motion.js';
+
+  // Role lenses: reorder the case studies (FLIP) and slide the amber indicator to the choice.
   const group = document.querySelector('[data-lenses]');
   const list = document.querySelector('[data-rows]');
   if (group && list) {
     const orders = JSON.parse(group.getAttribute('data-lenses') || '{}');
+    const btns = Array.from(group.querySelectorAll('button[data-lens]'));
+    const ink = group.querySelector('.lens-ink');
+    const status = document.querySelector('[data-lens-status]');
+    const pressed = () => btns.find((b) => b.getAttribute('aria-pressed') === 'true');
+    const placeInk = (b, animate) => {
+      if (!ink || !b) return;
+      // Vertical list (phones, desktop sidebar) or a single row (tablets).
+      const vertical = btns.length > 1 && btns[0].offsetTop !== btns[1].offsetTop && btns[0].offsetLeft === btns[1].offsetLeft;
+      const x = vertical ? 0 : b.offsetLeft;
+      const y = vertical ? b.offsetTop + 8 : b.offsetTop + b.offsetHeight - 2;
+      const w = vertical ? 2 : b.offsetWidth;
+      const h = vertical ? b.offsetHeight - 16 : 2;
+      if (!animate) ink.style.transition = 'none';
+      ink.style.transform = `translate(${x}px,${y}px) scale(${w},${h})`;
+      if (!animate) {
+        void ink.offsetWidth;
+        ink.style.transition = '';
+      }
+    };
+    placeInk(pressed(), false);
+    window.addEventListener('resize', () => placeInk(pressed(), false));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => placeInk(pressed(), false));
+
     group.addEventListener('click', (e) => {
       const b = e.target instanceof Element ? e.target.closest('button[data-lens]') : null;
-      if (!b) return;
+      if (!b || b.getAttribute('aria-pressed') === 'true') return;
       const order = orders[b.getAttribute('data-lens') || ''];
       if (!order) return;
-      group.querySelectorAll('button[data-lens]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      const items = new Map(Array.from(list.children).map((li) => [li.getAttribute('data-slug'), li]));
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      placeInk(b, motionOK());
+      const items = Array.from(list.children);
+      const before = items.map((li) => li.getBoundingClientRect().top);
       order.forEach((slug, i) => {
-        const li = items.get(slug);
+        const li = list.querySelector(`[data-slug="${slug}"]`);
         if (!li) return;
         list.append(li);
-        const numEl = li.querySelector('[data-row-num]');
-        if (numEl) numEl.textContent = `0${i + 1}`;
-        const badge = li.querySelector('[data-start-here]');
-        if (badge) badge.hidden = i >= 3;
+        const n = li.querySelector('[data-row-num]');
+        if (n) n.textContent = `0${i + 1}`;
+      });
+      if (status) status.textContent = `Case studies ordered for ${b.textContent.trim()}.`;
+      if (!motionOK()) return;
+      const moved = [];
+      items.forEach((li, i) => {
+        const dy = before[i] - li.getBoundingClientRect().top;
+        if (Math.abs(dy) < 1) return;
+        li.style.transition = 'none';
+        li.style.transform = `translate3d(0,${dy}px,0)`;
+        moved.push(li);
+      });
+      void list.offsetHeight;
+      requestAnimationFrame(() => {
+        moved.forEach((li) => {
+          li.style.transition = 'transform 560ms cubic-bezier(.65,0,.35,1)';
+          li.style.transform = '';
+          const done = (ev) => {
+            if (ev.target !== li || ev.propertyName !== 'transform') return;
+            li.style.transition = '';
+            li.removeEventListener('transitionend', done);
+          };
+          li.addEventListener('transitionend', done);
+        });
       });
     });
   }
 </script>
+</Base>

@@ -287,7 +287,7 @@ const SECTION_ALIASES = [
   [/Results$/, 'evaluation evaluated accuracy accurate score performance baseline compared comparison'],
   [/Beyond work$/, 'hobby hobbies interests sport outside'],
   [/Honors$/, 'award awards prize achievement won win'],
-  [/Education$/, 'study studied degree university school college graduate'],
+  [/Education(?: and honors)?$/, 'study studied degree university school college graduate'],
   [/Experience$/, 'job jobs employer career company worked'],
 ];
 const aliasOf = (title) => (SECTION_ALIASES.find(([re]) => re.test(title)) || [null, ''])[1];
@@ -328,7 +328,7 @@ export function buildCorpus({ distDir, claimsFile, blocked = new Set(), log = ()
   }
   // For questions that match almost nothing: the home overview, with the sections a vague
   // question most often needs (experience, education, honors, interests) first.
-  const prio = (c) => (/— (Experience|Education|Honors|Beyond work)$/.test(c.title) ? 0 : c.url === `${home.url}#work` ? 1 : c.url === homeIntroUrl ? 2 : 3);
+  const prio = (c) => (/— (Experience|Education(?: and honors)?|Honors|Beyond work)$/.test(c.title) ? 0 : c.url === `${home.url}#work` ? 1 : c.url === homeIntroUrl ? 2 : 3);
   const fallback = chunks
     .map((c, i) => (c.url === home.url || c.url.startsWith(`${home.url}#`) ? i : -1))
     .filter((i) => i >= 0)

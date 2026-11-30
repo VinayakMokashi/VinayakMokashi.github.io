@@ -1,8 +1,16 @@
 ---
-import '../styles/global.css';
+// The stylesheet is linked by hand (not `import '../styles/global.css'`) so the theme script can
+// follow it in <head>. Chrome resolves a cross-document view transition when the new page's body
+// starts; a parser-blocking script after the stylesheet makes sure its @view-transition rule is
+// known by then (without it, transitions into some pages were skipped as "opt-in disabled").
+import cssHref from '../styles/global.css?url';
 import { SITE, RESUME } from '../data/site.mjs';
 import EvidenceLayer from '../components/EvidenceLayer.astro';
 import AskSlot from '../components/AskSlot.astro';
+// Preloaded so the first paint uses the real fonts (the same files global.css loads).
+import serif400 from '@fontsource/source-serif-4/files/source-serif-4-latin-400-normal.woff2?url';
+import serif400i from '@fontsource/source-serif-4/files/source-serif-4-latin-400-italic.woff2?url';
+import mono400 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -10,14 +18,18 @@ interface Props {
   evidence?: Record<string, unknown>;
   jsonLd?: Record<string, unknown> | null;
   home?: boolean;
+  /** Marks a primary-nav item as the current section (case studies belong to Work). */
+  section?: 'work';
 }
-const { title, description = SITE.description, evidence = {}, jsonLd = null, home = false } = Astro.props;
+const { title, description = SITE.description, evidence = {}, jsonLd = null, home = false, section } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE.name}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const hrefHome = (hash: string) => (home ? hash : `/${hash}`);
+const ask = Boolean(import.meta.env.PUBLIC_ASK_URL);
+const nbsp = (s: string) => s.replace(/ /g, '\u00a0');
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,7 +37,28 @@ const hrefHome = (hash: string) => (home ? hash : `/${hash}`);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#FBFAF7" />
+    <meta name="theme-color" content="#100F0D" />
+    <link rel="preload" href={serif400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serif400i} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={mono400} as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href={cssHref} />
+    <noscript><style is:inline>.site-header::before{opacity:1}[data-theme-toggle],.lens,[data-replay-btn]{display:none!important}</style></noscript>
+    <script is:inline>
+      /* Before first paint: the remembered theme (dark by default) and the motion flag. A page
+         entered through a view transition skips the header's fade-in (.vt-in), so the header holds
+         still under the cross-fade. */
+      (function () {
+        var d = document.documentElement, t = null;
+        try { t = localStorage.getItem('vm-theme'); } catch (e) {}
+        if (t === 'light') {
+          d.setAttribute('data-theme', 'light');
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', '#FAF8F3');
+        }
+        try { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('motion'); } catch (e) {}
+        addEventListener('pagereveal', function (e) { if (e.viewTransition) d.classList.add('vt-in'); });
+      })();
+    </script>
     <meta property="og:type" content={home ? 'profile' : 'article'} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -37,34 +70,68 @@ const hrefHome = (hash: string) => (home ? hash : `/${hash}`);
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="top-sentinel" data-top-sentinel aria-hidden="true"></div>
+    <a class="skip" href="#main">Skip to content</a>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-arrow-r" viewBox="0 0 16 16"><path d="M2.5 8h10.5M9 3.5L13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-arrow-ne" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-arrow-d" viewBox="0 0 16 16"><path d="M8 2.5v10.5M3.5 9L8 13.5 12.5 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-chevron" viewBox="0 0 16 16"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-close" viewBox="0 0 16 16"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></symbol>
+      <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.2v9.6l7.6-4.8z" fill="currentColor"></path></symbol>
+      <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.2 8.6l3 3 6.6-7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.8v2.1M12 19.1v2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M2.8 12h2.1M19.1 12h2.1M5.5 18.5L7 17M17 7l1.5-1.5"></path></g></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.9 7.9 0 0 1 9.4 4.5a7.9 7.9 0 1 0 10.1 10.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path></symbol>
+    </svg>
+
     <header class="site-header">
-      <div class="wrap">
+      <div class="wrap head-row">
         <a class="brand" href="/">{SITE.name}</a>
         <nav class="nav" aria-label="Primary">
-          <a href={hrefHome('#work')}>Work</a>
-          <a href={hrefHome('#experience')}>Experience</a>
-          <a href={hrefHome('#about')}>About</a>
-          {RESUME && <a href={RESUME}>Résumé (PDF)</a>}
+          <a href={hrefHome('#work')} aria-current={section === 'work' ? 'true' : undefined}><span class="u">Work</span></a>
+          <a href={hrefHome('#experience')}><span class="u">Experience</span></a>
+          <a href={hrefHome('#about')}><span class="u">About</span></a>
+          {RESUME && (
+            <a href={RESUME}><span class="u">Résumé</span><span class="nav-tag" aria-hidden="true">PDF</span><span class="visually-hidden"> (PDF)</span></a>
+          )}
         </nav>
-        {import.meta.env.PUBLIC_ASK_URL && <button type="button" class="btn btn-small" data-ask-open data-ask-skip>Ask this site</button>}
+        {ask && (
+          <button type="button" class:list={['btn btn-secondary btn-sm head-ask', { 'is-home': home }]} data-ask-open data-ask-skip>Ask<span class="head-ask-more"> this site</span></button>
+        )}
+        <button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Light theme">
+          <svg class="i i-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <svg class="i i-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        </button>
       </div>
     </header>
+
     <main id="main">
       <slot />
     </main>
+
     <footer class="site-footer">
       <div class="wrap">
-        <p>
-          {SITE.emails.map((e) => <a href={`mailto:${e}`}>{e}</a>)}
-          <a href={SITE.github}>GitHub</a>
-          <a href={SITE.linkedin}>LinkedIn</a>
-          {RESUME && <a href={RESUME}>Résumé (PDF)</a>}
-        </p>
-        <p class="note">Every result links to its evidence · last verified {SITE.lastVerified}</p>
+        <div class="foot" data-reveal>
+          <div>
+            <h2 class="kicker">Contact</h2>
+            <ul class="foot-mails">
+              {SITE.emails.map((e) => <li><a class="link" href={`mailto:${e}`}><span class="u">{e}</span></a></li>)}
+            </ul>
+          </div>
+          <ul class="foot-links">
+            <li><a class="link" href={SITE.github}><span class="u">GitHub</span><svg class="i i-ne" aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a></li>
+            <li><a class="link" href={SITE.linkedin}><span class="u">LinkedIn</span><svg class="i i-ne" aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a></li>
+            {RESUME && <li><a class="link" href={RESUME}><span class="u">Résumé (PDF)</span></a></li>}
+          </ul>
+        </div>
+        <p class="foot-note">Every result links to its evidence{'\u00a0'}· last verified {nbsp(SITE.lastVerified)}</p>
       </div>
     </footer>
     <EvidenceLayer data={evidence} />
     <AskSlot />
+    <script>
+      import { initSite } from '../scripts/motion.js';
+      initSite();
+    </script>
   </body>
 </html>

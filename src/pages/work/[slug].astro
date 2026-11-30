@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Sources from '../../components/Sources.astro';
 import { cardData } from '../../lib/claims.mjs';
 import { processCaseStudyHtml } from '../../lib/cite-html.mjs';
+import { esc, dots, keepHyphens, partsHtml, curly } from '../../lib/text.mjs';
 
 export async function getStaticPaths() {
   const all = await getCollection('caseStudies');
@@ -19,47 +20,71 @@ const d = entry.data;
 const rendered = entry.rendered?.html;
 if (!rendered) throw new Error(`No rendered HTML for ${entry.id}`);
 const { html, citations } = processCaseStudyHtml(rendered);
+const decode = (s: string) =>
+  s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const toc = [...html.matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)]
-  .map((m) => ({ id: m[1], text: m[2].replace(/<[^>]+>/g, '').trim() }))
+  .map((m) => ({ id: m[1], text: decode(m[2].replace(/<[^>]+>/g, '').trim()) }))
   .filter((h) => !/^TL;?DR$/i.test(h.text));
 const evidence = cardData(citations);
 const links = d.links || {};
 const linkList = [
-  links.demo && { label: 'Live demo ↗', href: links.demo },
-  links.project_page && { label: 'Project page ↗', href: links.project_page },
-  links.code && { label: 'Code ↗', href: links.code },
+  links.demo && { label: 'Live demo', href: links.demo },
+  links.project_page && { label: 'Project page', href: links.project_page },
+  links.code && { label: 'Code', href: links.code },
 ].filter(Boolean) as { label: string; href: string }[];
 const team = d.team && /group/i.test(d.team) ? d.team : '';
 const nextSlug = next.data.slug || next.id;
+// Titles keep hyphenated words whole (Change-aware); front-matter text gets the curly apostrophes
+// the prose below uses.
+const titleHtml = keepHyphens(curly(d.title));
+const nextTitleHtml = keepHyphens(curly(next.data.title));
+// Status and dates: each short part stays on one line, as on the home-page cards.
+const metaHtml = [d.status, d.dates].filter(Boolean).map((s) => partsHtml(String(s))).join('\u00a0· ');
+// Stack: short items never wrap; long ones wrap only between words, never at a hyphen.
+const stackHtml = (d.stack || []).map((s: string) => (s.length <= 28 ? `<span>${esc(s)}</span>` : keepHyphens(s))).join('\u00a0· ');
+const hasToc = toc.length > 2;
 ---
-<Base title={d.title} description={d.one_line} evidence={evidence}>
-  <article class="wrap">
-    <header class="cs-head">
-      <p class="crumb"><a href="/#work">Work</a> / {d.title}</p>
-      <h1>{d.title}</h1>
-      <p class="lede">{d.one_line}</p>
-      <p class="cs-meta">
-        <span>{d.status}</span>
-        {d.dates && <span>{d.dates}</span>}
-        {team && <span>{team}</span>}
-      </p>
+<Base title={d.title} description={d.one_line} evidence={evidence} section="work">
+  <article class="cs">
+    <header class="wrap cs-head">
+      <p class="crumb intro" style="--i:0"><a href="/#work"><span class="u">Work</span></a><span aria-hidden="true">/</span><span set:html={titleHtml} /></p>
+      <h1 class="cs-title" set:html={titleHtml} />
+      <p class="lede intro" style="--i:1">{curly(d.one_line)}</p>
+      <p class="cs-meta intro" style="--i:2" set:html={metaHtml} />
+      {team && <p class="cs-team intro" style="--i:2">{dots(team)}</p>}
       {linkList.length > 0 && (
-        <p class="cs-links">{linkList.map((l) => <a href={l.href} rel="noopener">{l.label}</a>)}</p>
+        <p class="cs-links intro" style="--i:3">
+          {linkList.map((l) => <a class="link" href={l.href} rel="noopener"><span class="u">{l.label}</span><svg class="i i-ne" aria-hidden="true"><use href="#i-arrow-ne"></use></svg></a>)}
+        </p>
       )}
-      {d.stack?.length > 0 && <p class="stack">{d.stack.join(' · ')}</p>}
+      {stackHtml && <p class="cs-stack intro" style="--i:4" set:html={stackHtml} />}
     </header>
-    <div class="cs-body">
-      <div class="prose">
-        <Fragment set:html={html} />
-        <Sources ids={citations} />
-        <p class="next-case"><a href={`/work/${nextSlug}/`}>Next case study: {next.data.title} →</a></p>
+    <div class="wrap">
+      <div class:list={['cs-body', { 'has-toc': hasToc }]}>
+        {hasToc && (
+          <nav class="toc" aria-label="On this page" data-ask-skip>
+            <p class="kicker">On this page</p>
+            <ol>{toc.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}<li><a href="#sources-h">Sources</a></li></ol>
+          </nav>
+        )}
+        <div class="prose">
+          <Fragment set:html={html} />
+          {citations.length > 0 && (
+            <section class="sources-section" aria-labelledby="sources-h" data-ask-skip>
+              <h2 id="sources-h">Sources</h2>
+              <Sources ids={citations} collapsible />
+            </section>
+          )}
+          <p class="next-case">
+            <a class="next-card" href={`/work/${nextSlug}/`}>
+              <span class="kicker">Next case study</span><span class="visually-hidden">: </span>
+              <span class="next-title"><Fragment set:html={nextTitleHtml} /><svg class="i" aria-hidden="true"><use href="#i-arrow-r"></use></svg></span>
+            </a>
+          </p>
+        </div>
       </div>
-      {toc.length > 2 && (
-        <nav class="toc" aria-label="On this page" data-ask-skip>
-          <p>On this page</p>
-          <ol>{toc.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}<li><a href="#sources-h">Sources</a></li></ol>
-        </nav>
-      )}
     </div>
   </article>
 </Base>

@@ -56,6 +56,8 @@ export function initAsk() {
   function open(from) {
     if (dlg.open) return;
     opener = from || document.activeElement;
+    // The width of a classic scrollbar, which the open drawer hides (see AskDrawer.astro).
+    document.documentElement.style.setProperty('--sbw', `${Math.max(0, window.innerWidth - document.documentElement.clientWidth)}px`);
     dlg.showModal();
     ta.focus();
     if (SITEKEY && !ts) loadTs();

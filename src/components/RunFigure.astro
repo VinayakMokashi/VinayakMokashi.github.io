@@ -1,0 +1,159 @@
+---
+// One recorded run of the filings copilot (25 Nov 2026), shown as its own figure after the case
+// studies. Step times come from the UI's step table for that run (claim filings.demo-step-times).
+// The bars are to scale; the replay is compressed (each step 160–700 ms, about 2 s in all).
+// It plays once when the figure scrolls into view (or at once, in its final state, if focus moves
+// into the answer first), and again from the Replay button. Without
+// JavaScript, or with reduced motion, the full bars and the answer are shown from the start.
+import { getClaim } from '../lib/claims.mjs';
+
+interface Props { stepsCite: number; answerCite: number; }
+const { stepsCite, answerCite } = Astro.props;
+const stepsClaim = getClaim('filings.demo-step-times');
+const answerClaim = getClaim('filings.demo-answer');
+
+const steps = [
+  { label: 'Reading the conversation', ms: 2.1 },
+  { label: 'Finding the companies and years', ms: 2.8 },
+  { label: 'Choosing who answers', ms: 1212.1 },
+  { label: 'Combining figures and filings', ms: 17498 },
+  { label: 'Assembling the answer', ms: 2.1 },
+  { label: 'Checking every cited sentence', ms: 855 },
+  { label: 'Writing the reply', ms: 1.2 },
+  { label: 'Finishing', ms: 1.8 },
+];
+const total = steps.reduce((a, s) => a + s.ms, 0);
+const fmt = (ms: number) => (ms >= 1000 ? ms.toLocaleString('en-US') : Number.isInteger(ms) ? String(ms) : ms.toFixed(1)) + ' ms';
+// Share of the run, with a 0.8% stub so the shortest steps still show a mark.
+const share = (ms: number) => Math.max(0.008, ms / total).toFixed(4);
+---
+<section class="section" id="run" aria-labelledby="run-h">
+  <div class="wrap grid-2">
+    <header class="sec-head" data-reveal>
+      <h2 id="run-h">Recorded run</h2>
+      <p class="sec-sub">One question put to the live Filings Research Copilot, step by step, with its cited answer.</p>
+      <p class="sec-note">Recorded 25&nbsp;Nov&nbsp;2026</p>
+      <button type="button" class="btn btn-secondary btn-sm" data-replay-btn>
+        <svg class="i" aria-hidden="true"><use href="#i-play"></use></svg><span data-replay-label>Replay this run</span>
+      </button>
+    </header>
+    <div class="sec-body">
+      <figure class="run" data-replay data-reveal aria-labelledby="run-h">
+        <div class="run-q">
+          <p class="kicker">Question</p>
+          <p class="run-q-text">What was Boeing's research and development expense each year from 2018 to 2022, and what does its 2022 10-K say drove the 2022 increase?</p>
+        </div>
+        <div class="run-steps">
+          <p class="kicker" id="steps-k">Steps, with the time each took</p>
+          <ol class="steps" aria-labelledby="steps-k">
+            {steps.map((s) => (
+              <li data-ms={s.ms} style={`--w:${share(s.ms)}`}>
+                <span class="step-label">{s.label}</span>
+                <span class="step-ms">{fmt(s.ms)}</span>
+                <span class="step-bar" aria-hidden="true"><span></span></span>
+              </li>
+            ))}
+          </ol>
+          <p class="run-note">Step times from the UI's step table for this run<span class="nw">&nbsp;<a class="cite" href={`#src-${stepsCite}`} data-claim="filings.demo-step-times" aria-label={`Evidence ${stepsCite}: ${stepsClaim.value}`}>[{stepsCite}]</a>.</span> The replay is compressed; only the bar widths are to scale.</p>
+        </div>
+        <div class="run-answer" data-replay-answer>
+          <p class="kicker">Answer</p>
+          <p class="run-route">Route: hybrid, data agent (SQL over XBRL facts) + doc agent (10-K pages)&nbsp;· <span class="nw">gpt-oss-120b</span> on Groq</p>
+          <p class="run-ans">Boeing's research and development expense was $3.269 billion for fiscal year 2018, $3.219 billion for fiscal year 2019, $2.476 billion for fiscal year 2020, $2.249 billion for fiscal year 2021, and $2.852 billion for fiscal year 2022 <sup>[1]</sup>. According to Boeing's 2022 Form 10-K, the increase in 2022 R&amp;D expense was primarily due to enterprise investments in product development <sup>[9]</sup>.</p>
+          <p class="run-fn">The copilot's sources: [1] SQL over XBRL facts&nbsp;· [9] Boeing 2022 Form <span class="nw">10-K&nbsp;<a class="cite" href={`#src-${answerCite}`} data-claim="filings.demo-answer" aria-label={`Evidence ${answerCite}: ${answerClaim.value}`}>[{answerCite}]</a></span></p>
+        </div>
+        <p class="visually-hidden" role="status" data-replay-status></p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { motionOK } from '../scripts/motion.js';
+
+  const root = document.querySelector('[data-replay]');
+  if (root) {
+    const btn = document.querySelector('[data-replay-btn]');
+    const label = document.querySelector('[data-replay-label]');
+    const answer = root.querySelector('[data-replay-answer]');
+    const status = root.querySelector('[data-replay-status]');
+    const items = Array.from(root.querySelectorAll('.steps li'));
+    const total = items.reduce((a, li) => a + Number(li.getAttribute('data-ms')), 0) || 1;
+    let timers = [];
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+    const say = (t) => { if (status) status.textContent = t; };
+    const bar = (li) => li.querySelector('.step-bar > span');
+    const finish = (announce) => {
+      clear();
+      items.forEach((li) => {
+        li.classList.remove('is-pending', 'is-active');
+        const b = bar(li);
+        b.style.transition = '';
+        b.style.transform = '';
+      });
+      root.classList.remove('is-running');
+      answer.classList.remove('is-hidden');
+      btn?.removeAttribute('aria-disabled');
+      if (label) label.textContent = 'Replay this run';
+      if (announce) say('Replay finished. The answer is shown below the steps.');
+    };
+    // Empty bars and a hidden answer, ready to play (opacity only, so nothing shifts).
+    const arm = () => {
+      root.classList.add('is-running');
+      answer.classList.add('is-hidden');
+      items.forEach((li) => {
+        li.classList.add('is-pending');
+        li.classList.remove('is-active');
+        const b = bar(li);
+        b.style.transition = 'none';
+        b.style.transform = 'scaleX(0)';
+      });
+    };
+    const play = (announce) => {
+      if (!motionOK()) { finish(announce); return; }
+      clear();
+      arm();
+      void root.offsetWidth;
+      btn?.setAttribute('aria-disabled', 'true');
+      if (label) label.textContent = 'Replaying…';
+      if (announce) say('Replaying the recorded run.');
+      let t = 180;
+      items.forEach((li) => {
+        const ms = Number(li.getAttribute('data-ms'));
+        const dur = Math.round(Math.min(700, Math.max(160, (ms / total) * 2600)));
+        timers.push(setTimeout(() => {
+          li.classList.remove('is-pending');
+          li.classList.add('is-active');
+          const b = bar(li);
+          b.style.transition = `transform ${dur}ms linear`;
+          b.style.transform = '';
+        }, t));
+        t += dur;
+        timers.push(setTimeout(() => li.classList.remove('is-active'), t));
+      });
+      timers.push(setTimeout(() => finish(announce), t + 160));
+    };
+    btn?.addEventListener('click', () => {
+      if (btn.getAttribute('aria-disabled') === 'true') return;
+      play(true);
+    });
+    // Play it once, the first time the figure's top passes 65% of the window. (A ratio threshold
+    // can't be met when the figure is taller than the window allows, as at 300-400% zoom.)
+    let io = null;
+    if (motionOK() && 'IntersectionObserver' in window) {
+      arm();
+      io = new IntersectionObserver((es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        timers.push(setTimeout(() => play(false), 420));
+      }, { threshold: 0, rootMargin: '0px 0px -35% 0px' });
+      io.observe(root);
+    }
+    // Focus never sits on a hidden answer: focus entering it shows the final state at once.
+    answer.addEventListener('focusin', () => {
+      if (!answer.classList.contains('is-hidden')) return;
+      io?.disconnect();
+      finish(false);
+    });
+  }
+</script>

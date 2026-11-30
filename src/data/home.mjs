@@ -1,68 +1,90 @@
 // Home-page copy. Numbers shown here come from claims (cited by id); the rest is plain description.
+// The build checks that every number in the tiles and the case-study metrics still appears in its
+// claim (and, for a case study, in its front matter), so a re-export that changes a figure fails
+// the build until this copy is updated.
 const gh = 'https://github.com/VinayakMokashi/';
+
+const LOGISTICS = 'Providence, RI · open to relocation · F-1: CPT for Summer 2027 internships; STEM OPT eligible for full-time';
 
 export const HERO = {
   availability: 'Open to Summer 2027 internships · full-time from January 2028',
   eyebrow: 'Vinayak Mokashi · AI engineer',
   headline: 'I build ML and LLM systems that show their work.',
+  // The end of the headline set in italic.
+  emphasis: 'show their work.',
   sub: 'RAG, agents, evaluation and guardrails, built with citations, cost caps and held-out tests against a simple baseline.',
   facts: [
-    'MS Data Science, Brown University (GPA 4.0) · graduating December 2027',
-    'Previously AI/ML Computational Science Analyst, Accenture (Jul 2023 – May 2025)',
+    { label: 'Education', text: 'MS Data Science, Brown University (GPA 4.0) · graduating December 2027' },
+    { label: 'Previously', text: 'AI/ML Computational Science Analyst, Accenture (Jul 2023 – May 2025)' },
+    { label: 'Location and visa', text: LOGISTICS },
   ],
-  logistics: 'Providence, RI · open to relocation · F-1: CPT for Summer 2027 internships; STEM OPT eligible for full-time',
+  logistics: LOGISTICS,
 };
 
-// Three stat tiles. `claim` is the registry id the bracketed number opens.
+// Three stat tiles. `claim` is the registry id the bracketed number opens; `kicker` names the project.
+// Each label keeps the qualifiers that bound its number (run dates, run design); the evidence card
+// has the rest.
 export const TILES = [
   {
     claim: 'filings.nov29-run-cost',
+    kicker: 'Filings Research Copilot',
     value: '$0.76',
-    label: 'per full 100-question regression run of the filings copilot (22 and 29 Nov 2026), under a hard $1.20 cap; it runs weekly',
+    label: 'per full 100-question regression run (22 and 29 Nov 2026), under a hard $1.20 cap; it runs weekly',
   },
   {
     claim: 'text2sql.unanswerable-declined',
+    kicker: 'Text2SQL Analyst',
     value: '10/10',
-    label: 'unanswerable questions declined by the Text-to-SQL pipeline before any SQL is written, with 0 of 77 answerable questions refused',
+    label: 'unanswerable questions declined before any SQL is written, with 0 of 77 answerable questions refused',
   },
   {
     claim: 'pricing.judge-vs-code',
+    kicker: 'Retail Pricing Agent',
     value: '104/108',
-    label: 'stage 4 pricing-agent runs (3 prompts × 12 questions × 3 runs) where an LLM judge’s accuracy verdict matched a code price check; in all 4 disagreements, the code had read the wrong number',
+    label: 'stage 4 runs (3 prompts × 12 questions × 3 runs) where an LLM judge’s accuracy verdict matched a code price check; in all 4 disagreements, the code had read the wrong number',
   },
 ];
 
-// Per-project row copy for the home page (keyed by case-study slug).
-// The metric falls back to these values when the case study's front matter has no home_metric.
+// Per-project card copy for the home page (keyed by case-study slug).
+// `metric` is the card's measured result: `value` is set large, `vs` sits under it (a baseline or an
+// interval), `label` says what was measured, keeping the qualifiers of the case study's
+// home_metric_label (interval, sample, run design). `claim` must match the case study's home_metric.
+// `reviewed` is the exported home_metric_label this copy was written from: when a re-export changes
+// it, the build stops until the copy here is reviewed again.
 export const ROWS = {
   'filings-research-copilot': {
     flagship: true,
     desc: 'Answers questions about public companies from XBRL figures for 40 of them [[filings.company-coverage]] and the text of 84 SEC filings from 32 [[filings.doc-corpus]]. Each answer cites a filing page or a SQL query, and each sentence that cites a page is checked against it before the answer is shown.',
-    metric: { claim: 'filings.heldout-correctness', value: '0.68 vs 0.66', label: 'held-out correctness (n = 50): level with a simpler single-agent baseline' },
+    metric: { claim: 'filings.heldout-correctness', value: '0.68', vs: 'vs 0.66', label: 'correct on 50 held-out FinanceBench questions (95% interval 0.56–0.80): level with a simpler single-agent baseline, the doc agent alone',
+      reviewed: 'correct on 50 held-out FinanceBench questions (95% interval 0.56–0.80); level with the doc agent alone at 0.66' },
     stack: 'LangGraph · Qdrant · Text-to-SQL · MCP · LiteLLM · Terraform',
   },
   'retail-pricing-agent': {
     flagship: true,
     desc: 'Built in six measured stages, from a prompt-only baseline to an agent where the model picks a price and code enforces the hard pricing rules.',
-    metric: { claim: 'pricing.stage6-attempts', value: '12/14', label: 'final-agent answers accepted on the first try (7 test cases × 2 runs)' },
+    metric: { claim: 'pricing.stage6-attempts', value: '12/14', label: 'stage 6 answers accepted on the first try (7 test cases × 2 runs); the grounding check sent the other 2 back once',
+      reviewed: 'stage 6 answers accepted on the first try (7 test cases × 2 runs); the grounding check sent the other 2 back once' },
     stack: 'LangGraph · RAG · tool calling · LLM-as-a-judge',
   },
   'text2sql-analyst': {
     flagship: false,
     desc: "Plain-English questions over SQL databases on open-weight models, with read-only guardrails. It declines what the data can't answer, and it powers the filings copilot's data agent.",
-    metric: { claim: 'text2sql.unanswerable-declined', value: '10/10', label: 'unanswerable questions declined before any SQL is written; 0 of 77 answerable questions refused by any of three SQL models' },
+    metric: { claim: 'text2sql.unanswerable-declined', value: '10/10', label: 'unanswerable questions declined before any SQL is written (exact 95% interval 0.69–1.00, n\u00a0=\u00a010); 0 of 77 answerable questions refused by any of three SQL models',
+      reviewed: 'unanswerable questions declined before any SQL is written (exact 95% interval 0.69–1.00, n = 10); 0 of 77 answerable questions refused by any of three SQL models' },
     stack: 'Retrieval-augmented Text-to-SQL · ChromaDB · SQLite · Groq · Streamlit',
   },
   'shelter-outcome-prediction': {
     flagship: false,
     desc: "Predicts a shelter cat or dog's outcome from intake-record fields: six imbalanced classes, five seeds, tuned models against an always-adoption baseline.",
-    metric: { claim: 'shelter.test-macro-f2-xgboost', value: '0.3746 vs 0.1365', label: 'test macro-F2, tuned XGBoost vs always predicting adoption (2.7× the baseline)' },
+    metric: { claim: 'shelter.ratio-vs-baseline', value: '0.375', vs: 'vs 0.136', label: 'test macro-F2, XGBoost vs always predicting adoption: mean of 5 seeds, 2.7× the baseline',
+      reviewed: 'test macro-F2, XGBoost vs always predicting adoption: mean of 5 seeds, 2.7× the baseline (pending re-run)' },
     stack: 'XGBoost · scikit-learn · SHAP',
   },
   'season-or-change': {
     flagship: false,
     desc: "Reproduces the component ablation of a CVPR 2023 satellite self-supervised method with the authors' checkpoints, then asks whether its change-awareness still helps at small scale.",
-    metric: { claim: 'caco.small-scale-caco-vs-teco', value: '+0.58 [−0.28, +1.43]', label: 'EuroSAT points, CACo − TeCo at small scale: no measurable gain' },
+    metric: { claim: 'caco.small-scale-caco-vs-teco', value: '+0.58', vs: '[−0.28, +1.43]', label: 'CACo − TeCo at small scale, in EuroSAT linear-probe points with a 95% interval (5,400 test images, one pretraining run each): no measurable gain',
+      reviewed: 'CACo − TeCo at small scale: EuroSAT linear-probe points, 95% interval −0.28 to +1.43 (5,400 test images, one pretraining run each); no measurable gain' },
     stack: 'PyTorch · self-supervised learning · Sentinel-2',
   },
 };
@@ -77,10 +99,11 @@ export const LENSES = [
 export const UPCOMING = {
   title: 'Lug to Lug',
   text: 'A true-to-scale watch try-on that will use the watch you already wear as a ruler. Built so far: camera geometry, synthetic training data and a Cloud Run skeleton. Sizing is not measured yet.',
-  links: [{ label: 'Code and status ↗', href: gh + 'lug-to-lug' }],
+  links: [{ label: 'Code and status', href: gh + 'lug-to-lug' }],
 };
 
-const it = (name, line, repo, href) => ({ name, line, href: href || (repo ? gh + repo : '') });
+// More work: each name links to its code. `group` marks a group project (shown as a tag).
+const it = (name, line, repo, href, group = false) => ({ name, line, href: href || (repo ? gh + repo : ''), group });
 
 export const GROUPS = [
   {
@@ -99,16 +122,16 @@ export const GROUPS = [
     items: [
       it('Diabetic retinopathy grading', 'EfficientNet-B0, patient-level split, Grad-CAM', 'diabetic-retinopathy-detection'),
       it('Gridworld Q-learning', 'tabular Q-learning from scratch', 'gridworld-q-learning'),
-      it('Image denoising', 'Gibbs sampling on an Ising model · group project', 'image-denoising-gibbs-sampling'),
+      it('Image denoising', 'Gibbs sampling on an Ising model', 'image-denoising-gibbs-sampling', '', true),
     ],
   },
   {
     title: 'Statistics coursework',
     items: [
-      it('Employee attrition', 'survival analysis in R · group project', 'attrition-survival-analysis'),
+      it('Employee attrition', 'survival analysis in R', 'attrition-survival-analysis', '', true),
       it('Nikkei 225', 'VAR and cointegration in R', 'nikkei-225-var-cointegration'),
       it('Disaster tweets', 'TF-IDF and Word2Vec classifiers', 'disaster-tweet-prediction'),
-      it('Election tweets', 'VADER sentiment and popularity scoring · group project', 'contender-popularity-analysis'),
+      it('Election tweets', 'VADER sentiment and popularity scoring', 'contender-popularity-analysis', '', true),
     ],
   },
   {
@@ -135,10 +158,11 @@ export const EXPERIENCE = [
   { org: 'Radhakrishna Foodland', title: 'Operations Intern', line: 'Logistics analysis and Excel automation.', when: 'May – Jun 2022' },
 ];
 
+// `place` is shown with the school's name; `unit` (a department) with the degree.
 export const EDUCATION = [
   { school: 'Brown University', unit: 'Data Science Institute', degree: 'MS in Data Science', when: 'Aug 2025 – Dec 2027 (expected)', grade: 'GPA 4.0' },
-  { school: "SVKM's NMIMS", unit: 'Mumbai', degree: 'M.Sc. Applied Statistics & Analytics', when: '2021 – 2023', grade: 'GPA 4.0 (US equivalent)' },
-  { school: 'University of Mumbai', unit: '', degree: 'B.Sc. Statistics', when: '', grade: 'ranked 1st of 120 · CGPA 10/10' },
+  { school: "SVKM's NMIMS", place: 'Mumbai', degree: 'M.Sc. Applied Statistics & Analytics', when: '2021 – 2023', grade: 'GPA 4.0 (US equivalent)' },
+  { school: 'University of Mumbai', degree: 'B.Sc. Statistics', when: '', grade: 'ranked 1st of 120 · CGPA 10/10' },
 ];
 
 export const HONORS = [

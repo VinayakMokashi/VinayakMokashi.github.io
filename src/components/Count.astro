@@ -1,0 +1,11 @@
+---
+// A measured value that counts up when it scrolls into view (src/scripts/motion.js).
+// The element's text is always the real value, which is what screen readers, search engines and
+// readers without JavaScript get; the count runs in an aria-hidden overlay on top of it.
+interface Props { value: string; }
+const { value } = Astro.props;
+const m = /^([^\d]*?)(\d+(?:\.\d+)?)(.*)$/.exec(value);
+---
+{m ? (
+  <span class="count" data-count={m[2]} data-dec={(m[2].split('.')[1] || '').length} data-pre={m[1] || undefined} data-suf={m[3] || undefined}><span class="count-final">{value}</span></span>
+) : value}

@@ -18,7 +18,7 @@ const LATER = ["Which results didn't go his way?"];
   <div class="ask-head">
     <div class="ask-top">
       <h2 id="ask-title">Ask about Vinayak's work</h2>
-      <button type="button" class="ask-x" aria-label="Close" data-ask-close>✕</button>
+      <button type="button" class="ask-x" aria-label="Close" data-ask-close><svg class="i" aria-hidden="true"><use href="#i-close"></use></svg></button>
     </div>
     <p class="ask-meta" id="ask-sub">Answers come only from this site's pages, with numbered sources you can check.</p>
   </div>
@@ -62,63 +62,80 @@ const LATER = ["Which results didn't go his way?"];
   .ask {
     position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0;
     width: min(480px, 100vw); max-width: 100vw; height: 100%; max-height: 100%;
-    border: 0; border-left: 1px solid var(--ink); background: var(--panel); color: var(--ink);
-    font-family: var(--serif); font-size: 16px; line-height: 1.55;
+    border: 0; border-left: 1px solid var(--line-strong); background: var(--surface); color: var(--text);
+    font-family: var(--serif); font-size: 16px; line-height: 1.55; box-shadow: var(--pop-shadow);
   }
   /* When the viewport is very short (200% zoom, a landscape phone), the log keeps a usable
      height and the whole drawer scrolls instead. */
-  .ask[open] { display: flex; flex-direction: column; overflow-y: auto; animation: ask-in 200ms ease-out; }
-  .ask::backdrop { background: rgba(23, 23, 27, 0.28); }
-  html:has(.ask[open]) { overflow: hidden; scrollbar-gutter: stable; }
-  @keyframes ask-in { from { transform: translateX(24px); opacity: 0; } }
-  @keyframes ask-up { from { transform: translateY(24px); opacity: 0; } }
+  .ask[open] { display: flex; flex-direction: column; overflow-y: auto; animation: ask-in 320ms var(--ease-out); }
+  /* ::backdrop inherits custom properties only in newer browsers, hence the fallback. */
+  .ask::backdrop { background: var(--scrim, rgba(5, 4, 3, 0.55)); }
+  .ask[open]::backdrop { animation: ask-fade 260ms ease; }
+  /* The page behind stops scrolling. Its scrollbar's width (--sbw, set by ask.js) goes to the body
+     as padding, so nothing shifts, and the drawer and its backdrop reach the window's right edge. */
+  html:has(.ask[open]) { overflow: hidden; }
+  html:has(.ask[open]) body { padding-right: var(--sbw, 0px); }
+  @keyframes ask-in { from { transform: translateX(32px); opacity: 0; } }
+  @keyframes ask-up { from { transform: translateY(32px); opacity: 0; } }
+  @keyframes ask-fade { from { opacity: 0; } }
 
-  .ask-head { padding: 18px 20px 14px; border-bottom: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 6px; }
+  .ask-head { padding: 18px 20px 14px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
   .ask-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .ask h2 { margin: 0; font-size: 20px; font-weight: 600; }
-  .ask-x { flex: none; width: 44px; height: 44px; border: 1px solid var(--hairline); background: var(--panel); cursor: pointer; font-size: 15px; }
-  .ask-x:hover { background: var(--soft); }
-  .ask-meta { margin: 0; font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--graphite); }
+  .ask h2 { margin: 0; font-size: 22px; font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; }
+  .ask-x {
+    flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0;
+    border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; color: var(--text-2); cursor: pointer;
+    transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
+  }
+  .ask-x .i { width: 16px; height: 16px; }
+  .ask-x:hover { background: var(--surface-2); color: var(--text); }
+  .ask-meta { margin: 0; font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--muted); }
 
   .ask-log { flex: 1 1 auto; min-height: min(14rem, 45vh); overflow: auto; overscroll-behavior: contain; padding: 18px 20px; display: flex; flex-direction: column; gap: 16px; }
   .ask-turn { display: flex; flex-direction: column; gap: 12px; }
-  .ask-q { margin: 0; align-self: flex-end; max-width: 88%; padding: 10px 14px; background: var(--soft); font-size: 15.5px; overflow-wrap: anywhere; }
-  .ask-a { display: flex; flex-direction: column; gap: 12px; }
+  .ask-q { margin: 0; align-self: flex-end; max-width: 88%; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: var(--surface-2); color: var(--text); font-size: 15.5px; overflow-wrap: anywhere; }
+  .ask-a { display: flex; flex-direction: column; gap: 12px; color: var(--text-2); }
   .ask-a p { margin: 0; overflow-wrap: anywhere; }
-  .ask-msg { margin: 0; padding: 10px 12px; border: 1px solid var(--hairline); background: var(--soft); font-size: 15px; }
+  .ask-msg { margin: 0; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 15px; }
   .ask-label { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
   .ask-srcs { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-family: var(--mono); font-size: 12.5px; }
-  .ask-srcs li { border: 1px solid var(--hairline); padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; }
+  .ask-srcs li { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; }
   .ask-srcs a { min-height: 24px; display: inline-flex; align-items: center; overflow-wrap: anywhere; }
 
   .ask-next { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }
   .ask-chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .ask-chip {
-    min-height: 44px; padding: 6px 12px; border: 1px solid var(--hairline); background: var(--panel);
-    cursor: pointer; font-family: var(--serif); font-size: 14.5px; line-height: 1.35; text-align: left;
+    min-height: 44px; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 14px; background: transparent;
+    color: var(--text-2); cursor: pointer; font-family: var(--serif); font-size: 14.5px; line-height: 1.35; text-align: left;
+    transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
   }
-  .ask-chip:hover { background: var(--soft); border-color: var(--dash); }
+  .ask-chip:hover { background: var(--surface-2); color: var(--text); }
 
-  .ask-form { border-top: 1px solid var(--hairline); padding: 14px 20px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .ask-form { border-top: 1px solid var(--line); padding: 14px 20px 16px; display: flex; flex-direction: column; gap: 8px; }
   .ask-form textarea {
-    width: 100%; resize: none; padding: 10px 12px; border: 1px solid var(--ink);
-    background: var(--panel); color: var(--ink); font-family: var(--serif); font-size: 16px; line-height: 1.45;
+    width: 100%; resize: none; padding: 10px 12px; border: 1px solid var(--muted); border-radius: 12px;
+    background: var(--bg); color: var(--text); font-family: var(--serif); font-size: 16px; line-height: 1.45;
   }
+  .ask-form textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .ask-form textarea::placeholder { color: var(--muted); opacity: 1; }
   .ask-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
   .ask-hint { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
-  .ask-hint.ask-full { color: var(--ink); font-weight: 500; }
+  .ask-hint.ask-full { color: var(--text); font-weight: 500; }
   /* The transparent border shows as an outline in forced-colours (high contrast) mode. */
-  .ask-go { flex: none; min-height: 44px; padding: 0 18px; border: 1px solid transparent; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 13.5px; cursor: pointer; }
-  .ask-go:hover { background: var(--ink-2); }
-  .ask-note { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--graphite); }
+  .ask-go {
+    flex: none; min-height: 44px; padding: 0 20px; border: 1px solid transparent; border-radius: 999px;
+    background: var(--text); color: var(--bg); font-family: var(--mono); font-size: 13.5px; font-weight: 500; cursor: pointer;
+    transition: background-color var(--t-base) ease;
+  }
+  .ask-go:hover { background: var(--accent); }
+  .ask-note { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
 
   @media (max-width: 640px) {
-    .ask { inset: auto 0 0 0; width: 100%; height: 88vh; height: min(88dvh, 760px); border-left: 0; border-top: 1px solid var(--ink); }
+    .ask { inset: auto 0 0 0; width: 100%; height: 88vh; height: min(88dvh, 760px); border-left: 0; border-top: 1px solid var(--line-strong); border-radius: 20px 20px 0 0; }
     .ask[open] { animation-name: ask-up; }
     .ask-head, .ask-log, .ask-form { padding-left: 16px; padding-right: 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .ask[open] { animation: none; }
+    .ask[open], .ask[open]::backdrop { animation: none; }
   }
 </style>
