@@ -27,6 +27,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const hrefHome = (hash: string) => (home ? hash : `/${hash}`);
 const ask = Boolean(import.meta.env.PUBLIC_ASK_URL);
 const nbsp = (s: string) => s.replace(/ /g, '\u00a0');
+// The footer's date is the latest check among the claims cited on this page; pages without
+// citations fall back to the site-wide date.
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const latestChecked = Object.values(evidence)
+  .map((c) => String((c as { checked?: string }).checked || ''))
+  .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))
+  .sort()
+  .at(-1);
+const lastVerified = latestChecked
+  ? `${Number(latestChecked.slice(8))} ${MONTHS[Number(latestChecked.slice(5, 7)) - 1]} ${latestChecked.slice(0, 4)}`
+  : SITE.lastVerified;
 ---
 <!doctype html>
 <html lang="en" data-theme="dark">
@@ -124,7 +135,7 @@ const nbsp = (s: string) => s.replace(/ /g, '\u00a0');
             {RESUME && <li><a class="link" href={RESUME}><span class="u">Résumé (PDF)</span></a></li>}
           </ul>
         </div>
-        <p class="foot-note">Every result links to its evidence{'\u00a0'}· last verified {nbsp(SITE.lastVerified)}</p>
+        <p class="foot-note">Every result links to its evidence{'\u00a0'}· last verified {nbsp(lastVerified)}</p>
       </div>
     </footer>
     <EvidenceLayer data={evidence} />

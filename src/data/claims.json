@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29",
+ "generated": "2026-12-01",
  "claims": [
   {
    "id": "filings.heldout-correctness",
@@ -2772,18 +2772,18 @@
     "repo": "VinayakMokashi/text2sql-analyst",
     "commit": "66b48dd",
     "paths": [
-     "eval/results/heldout/openai_gpt-oss-20b.jsonl:13 (at 624a725)",
+     "eval/results/heldout/openai_gpt-oss-20b.jsonl:13 (at 624a725, raw file)",
      "eval/results/heldout/openai_gpt-oss-20b.jsonl:13",
-     "eval/results/heldout/summary.md:4 (at 624a725)",
+     "eval/results/heldout/summary.md:4 (at 624a725, raw file)",
      "eval/results/heldout/summary.md:4",
      "eval/heldout.jsonl:13",
      "src/text2sql/llm/base.py:64-68",
      "README.md:666-672"
     ],
     "links": [
-     null,
+     "https://github.com/VinayakMokashi/text2sql-analyst/raw/624a725/eval/results/heldout/openai_gpt-oss-20b.jsonl",
      "https://github.com/VinayakMokashi/text2sql-analyst/blob/main/eval/results/heldout/openai_gpt-oss-20b.jsonl#L13",
-     null,
+     "https://github.com/VinayakMokashi/text2sql-analyst/raw/624a725/eval/results/heldout/summary.md",
      "https://github.com/VinayakMokashi/text2sql-analyst/blob/main/eval/results/heldout/summary.md?plain=1#L4",
      "https://github.com/VinayakMokashi/text2sql-analyst/blob/main/eval/heldout.jsonl#L13",
      "https://github.com/VinayakMokashi/text2sql-analyst/blob/main/src/text2sql/llm/base.py#L64-L68",
@@ -3303,7 +3303,7 @@
     "paths": [
      "README.md:640-644",
      "eval/results/summary.md:7",
-     "pyproject.toml:7 (at b11722b)",
+     "pyproject.toml:7 (at b11722b, raw file)",
      "pyproject.toml:7",
      "src/text2sql/prompts.py",
      "tests/test_library_use.py:86-94"
@@ -3311,7 +3311,7 @@
     "links": [
      "https://github.com/VinayakMokashi/text2sql-analyst/blob/main/README.md?plain=1#L640-L644",
      "https://github.com/VinayakMokashi/text2sql-analyst/blob/main/eval/results/summary.md?plain=1#L7",
-     null,
+     "https://github.com/VinayakMokashi/text2sql-analyst/raw/b11722b/pyproject.toml",
      "https://github.com/VinayakMokashi/text2sql-analyst/blob/main/pyproject.toml#L7",
      "https://github.com/VinayakMokashi/text2sql-analyst/blob/main/src/text2sql/prompts.py",
      "https://github.com/VinayakMokashi/text2sql-analyst/blob/main/tests/test_library_use.py#L86-L94"
@@ -3437,449 +3437,474 @@
   {
    "id": "shelter.test-macro-f2-xgboost",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "Tuned XGBoost reaches test macro-F2 0.3746 ± 0.0154 (mean ± SD over 5 seeds, range 0.3603–0.4028), with 2,705 test rows per seed.",
-   "value": "0.3746 ± 0.0154 (SD over 5 seeds; min 0.3603, max 0.4028)",
+   "status": "verified",
+   "statement": "Tuned XGBoost reaches test macro-F2 0.3813 ± 0.0129 (mean ± SD over 5 seeds, range 0.3597–0.3940), with 2,910 test rows per seed.",
+   "value": "0.3813 ± 0.0129 (SD over 5 seeds; min 0.3597, max 0.3940)",
    "details": [
     {
      "k": "n",
-     "v": "5 seeds × 2,705 test rows"
+     "v": "5 seeds × 2,910 test rows"
     },
     {
      "k": "Per-seed test",
-     "v": "0.3610, 0.4028, 0.3603, 0.3733, 0.3755"
+     "v": "0.3929, 0.3858, 0.3597, 0.3940, 0.3743"
     },
     {
      "k": "Baseline",
-     "v": "0.1365"
+     "v": "0.1390"
     }
    ],
    "caveats": [
-    "Pre-fix run: the data predate the age-filter fix in dc44a54; to be replaced with the re-run's results.",
-    "± is the population SD across 5 seeds (np.std, ddof=0), not a confidence interval; the sample SD would be 0.0172.",
-    "Averages each seed's own best setting (depths 5, 10, 20, 5, 3), not one fixed model; the single setting chosen on mean validation is depth 3.",
-    "Fit and tested on a 10% random sample (13,521 rows), not the full table."
+    "± is the population SD across 5 seeds (np.std, ddof=0), not a confidence interval; the sample SD would be 0.0144.",
+    "Averages each seed's own best setting (max_depth 10, 20, 10, 20, 5), not one fixed model; the single setting chosen on mean validation is depth 20.",
+    "Fit and tested on a 10% random sample (14,547 rows), not the full table."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Finals_XGB.ipynb:1499-1508 (cell 4 output, AGGREGATE RESULTS)",
-     "README.md:81"
+     "src/Finals_XGB.ipynb:13294-13304 (In [5] output, AGGREGATE RESULTS)",
+     "src/Finals_XGB.ipynb:2986,5561,8136,10711,13286 (In [5] output, one test score per seed)",
+     "README.md:83"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L1499-L1508",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L81"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L13294-L13304",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L2986",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L83"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.baseline-macro-f2",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "A baseline that always predicts Adoption scores macro-F2 0.1365 on test and 0.1364 on validation, identical for every seed.",
-   "value": "0.1365 test, 0.1364 validation (exact test value 0.13646)",
-   "details": [],
+   "status": "verified",
+   "statement": "A baseline that always predicts Adoption scores macro-F2 0.1390 on test and 0.1391 on validation, the same for every seed.",
+   "value": "0.1390 test, 0.1391 validation",
+   "details": [
+    {
+     "k": "n",
+     "v": "2,910 test rows per seed; 1,460 of them adoptions on the final model's split"
+    }
+   ],
    "caveats": [
-    "The exact test value is 0.13646 (1,284 adoptions among 2,705 test rows), which rounds to 0.136 at three decimals.",
-    "Will move after the re-run: the fixed table's adoption share is about 50%, against 48% before.",
-    "Pre-fix run."
+    "Predicting adoption for everyone scores F2 0 on the five other classes, so macro-F2 is Adoption's F2 divided by six.",
+    "Before the fix it was 0.1365 (shelter.prefix-headline)."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "939fe05",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Finals_XGB.ipynb:397-400 (cell 4 output, seed 1)",
-     "src/Finals_XGB.ipynb:1508",
-     "src/Global_Feature_Importance_XGB.ipynb:426-433 (test class counts behind the exact value)"
+     "src/Finals_XGB.ipynb:432-435 (In [5] output, baseline)",
+     "src/Finals_XGB.ipynb:13303",
+     "src/Finals_XGB.ipynb:422 (In [5] output: Data splits)",
+     "src/Global_Feature_Importance_XGB.ipynb:469-477 (In [5] output, test class counts)",
+     "README.md:87"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L397-L400",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L1508",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L426-L433"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L432-L435",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L13303",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L422",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L469-L477",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L87"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.ratio-vs-baseline",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "XGBoost's mean test macro-F2 (0.3746) is 2.7 times the always-adoption baseline's (0.1365): 2.7× the baseline, or 0.375 vs 0.136 at three decimals.",
-   "value": "2.74× (0.3746 / 0.1365)",
+   "status": "verified",
+   "statement": "XGBoost's mean test macro-F2 (0.3813) is 2.74 times the always-adoption baseline's (0.1390): 2.7× the baseline, or 0.381 vs 0.139 at three decimals.",
+   "value": "2.74× (0.3813 / 0.1390)",
    "details": [],
    "caveats": [
     "Derived from two logged values.",
-    "Pre-fix run."
+    "Random forest (2.76×) and SVM (2.71×) are as far above the baseline (shelter.family-ratios)."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Finals_XGB.ipynb:1503",
-     "src/Finals_XGB.ipynb:1508",
-     "README.md:89"
+     "src/Finals_XGB.ipynb:13298",
+     "src/Finals_XGB.ipynb:13303",
+     "README.md:93"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L1503",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L1508",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L89"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L13298",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L13303",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L93"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "derived",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.test-macro-f2-svm",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "The SVM pipeline (linear and RBF kernels tuned; all five per-seed winners were RBF) reaches test macro-F2 0.3747 ± 0.0136 over 5 seeds, level with XGBoost.",
-   "value": "0.3747 ± 0.0136 (min 0.3478, max 0.3832)",
-   "details": [],
+   "status": "verified",
+   "statement": "The SVM pipeline (linear and RBF kernels tuned; all five per-seed winners were RBF) reaches test macro-F2 0.3770 ± 0.0198 over 5 seeds (range 0.3518–0.4080).",
+   "value": "0.3770 ± 0.0198 (min 0.3518, max 0.4080)",
+   "details": [
+    {
+     "k": "Per-seed test",
+     "v": "0.3905, 0.3693, 0.3518, 0.4080, 0.3656"
+    }
+   ],
    "caveats": [
-    "Level with XGBoost (0.3746).",
-    "± is the population SD across 5 seeds.",
-    "Pre-fix run."
+    "± is the population SD across 5 seeds (np.std, ddof=0), not a confidence interval."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Finals_SVM.ipynb:1501-1510 (cell 4 output)",
-     "README.md:82"
+     "src/Finals_SVM.ipynb:5274-5284 (In [5] output, AGGREGATE RESULTS)",
+     "src/Finals_SVM.ipynb:1362,2340,3312,4282,5260 (In [5] output, per-seed winners)",
+     "README.md:85"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_SVM.ipynb?plain=1#L1501-L1510",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L82"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_SVM.ipynb?plain=1#L5274-L5284",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_SVM.ipynb?plain=1#L1362",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L85"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.test-macro-f2-rf",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "Random forest reaches test macro-F2 0.3723 ± 0.0065 over 5 seeds.",
-   "value": "0.3723 ± 0.0065 (min 0.3649, max 0.3816)",
-   "details": [],
+   "status": "verified",
+   "statement": "Random forest reaches test macro-F2 0.3842 ± 0.0185 over 5 seeds (range 0.3570–0.4061), the highest test mean of the four families.",
+   "value": "0.3842 ± 0.0185 (min 0.3570, max 0.4061)",
+   "details": [
+    {
+     "k": "Per-seed test",
+     "v": "0.4006, 0.4061, 0.3570, 0.3879, 0.3694"
+    }
+   ],
    "caveats": [
-    "The report (Table 3) and slides still print ± 0.070, a typed-in value 10× the logged SD; the README chart was fixed in dc44a54, the PDFs were not.",
-    "Pre-fix run.",
-    "± is the population SD across 5 seeds."
+    "± is the population SD across 5 seeds (np.std, ddof=0), not a confidence interval.",
+    "XGBoost, not random forest, was chosen on validation; on test the two are within the seed-to-seed spread (shelter.selection-margin).",
+    "The report and slides are the original Dec 2025 submission: they print a typed-in ± 0.070 and pre-fix numbers."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Finals_RF.ipynb:1145-1154 (cell 4 output)",
-     "README.md:83"
+     "src/Finals_RF.ipynb:5107-5117 (In [5] output, AGGREGATE RESULTS)",
+     "README.md:84"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_RF.ipynb?plain=1#L1145-L1154",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L83"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_RF.ipynb?plain=1#L5107-L5117",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L84"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.test-macro-f2-elasticnet",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "ElasticNet logistic regression reaches test macro-F2 0.3410 ± 0.0221 over 5 seeds.",
-   "value": "0.3410 ± 0.0221 (min 0.3106, max 0.3724)",
-   "details": [],
+   "status": "verified",
+   "statement": "ElasticNet logistic regression reaches test macro-F2 0.3228 ± 0.0108 over 5 seeds (range 0.3105–0.3415).",
+   "value": "0.3228 ± 0.0108 (min 0.3105, max 0.3415)",
+   "details": [
+    {
+     "k": "Per-seed test",
+     "v": "0.3105, 0.3415, 0.3163, 0.3186, 0.3271"
+    }
+   ],
    "caveats": [
-    "Pre-fix run.",
-    "± is the population SD across 5 seeds."
+    "± is the population SD across 5 seeds (np.std, ddof=0), not a confidence interval.",
+    "143 of its 240 tuning fits stopped at the iteration limit without converging (shelter.elasticnet-nonconvergence)."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Finals_LogisticRegression.ipynb:1395-1404 (cell 4 output)",
-     "README.md:84"
+     "src/Finals_LogisticRegression.ipynb:5138-5161 (In [5] output, AGGREGATE RESULTS)",
+     "README.md:86"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_LogisticRegression.ipynb?plain=1#L1395-L1404",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L84"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_LogisticRegression.ipynb?plain=1#L5138-L5161",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L86"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.val-macro-f2-xgboost",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "The XGBoost setting with the best mean validation macro-F2 across 5 seeds scores 0.3867 ± 0.0060.",
-   "value": "0.3867 ± 0.0060 (depth 3, reg_alpha 0, reg_lambda 0)",
+   "status": "verified",
+   "statement": "The XGBoost setting with the best mean validation macro-F2 across 5 seeds (max_depth 20, reg_alpha 1, reg_lambda 1) scores 0.3991 ± 0.0158.",
+   "value": "0.3991 ± 0.0158 (depth 20, reg_alpha 1, reg_lambda 1)",
    "details": [],
    "caveats": [
     "One fixed setting averaged over 5 seeds, unlike the test column (per-seed winners).",
-    "Validation SDs use pandas std (ddof=1); the test SDs use np.std (ddof=0).",
-    "Pre-fix run."
+    "± is the sample SD across 5 seeds (pandas std, ddof=1); the test SDs use np.std (ddof=0).",
+    "Somewhat optimistic: early stopping picks the number of trees on the same validation set (shelter.early-stopping-optimism)."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Finals_XGB.ipynb:2176-2180 (cell 9 output)",
-     "README.md:81"
+     "src/Finals_XGB.ipynb:14036-14044 (In [9] output)",
+     "README.md:83"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L2176-L2180",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L81"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L14036-L14044",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L83"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.val-macro-f2-svm",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "The best SVM setting by mean validation macro-F2 across 5 seeds scores 0.3811 ± 0.0175.",
-   "value": "0.3811 ± 0.0175",
+   "status": "verified",
+   "statement": "The best SVM setting by mean validation macro-F2 across 5 seeds (RBF kernel, C 1, gamma 0.1) scores 0.3780 ± 0.0180.",
+   "value": "0.3780 ± 0.0180",
    "details": [],
    "caveats": [
-    "One fixed setting averaged over 5 seeds (sample SD).",
-    "Pre-fix run."
+    "One fixed setting averaged over 5 seeds.",
+    "± is the sample SD across 5 seeds (pandas std, ddof=1)."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Finals_SVM.ipynb:2785-2789",
-     "README.md:82"
+     "src/Finals_SVM.ipynb:6615-6623 (In [12] output)",
+     "README.md:85"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_SVM.ipynb?plain=1#L2785-L2789",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L82"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_SVM.ipynb?plain=1#L6615-L6623",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L85"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.val-macro-f2-rf",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "The best random-forest setting by mean validation macro-F2 across 5 seeds scores 0.3761 ± 0.0061.",
-   "value": "0.3761 ± 0.0061",
+   "status": "verified",
+   "statement": "The best random-forest setting by mean validation macro-F2 across 5 seeds (max_depth 10, max_features 0.7) scores 0.3917 ± 0.0160.",
+   "value": "0.3917 ± 0.0160",
    "details": [],
    "caveats": [
-    "One fixed setting averaged over 5 seeds (sample SD).",
-    "Pre-fix run."
+    "One fixed setting averaged over 5 seeds.",
+    "± is the sample SD across 5 seeds (pandas std, ddof=1)."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Finals_RF.ipynb:1755-1759",
-     "README.md:83"
+     "src/Finals_RF.ipynb:5754-5761 (In [9] output)",
+     "README.md:84"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_RF.ipynb?plain=1#L1755-L1759",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L83"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_RF.ipynb?plain=1#L5754-L5761",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L84"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.val-macro-f2-elasticnet",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "The best ElasticNet setting by mean validation macro-F2 across 5 seeds scores 0.3425 ± 0.0098.",
-   "value": "0.3425 ± 0.0098",
+   "status": "verified",
+   "statement": "The best ElasticNet setting by mean validation macro-F2 across 5 seeds (C 1, l1_ratio 0.6) scores 0.3276 ± 0.0114.",
+   "value": "0.3276 ± 0.0114",
    "details": [],
    "caveats": [
-    "One fixed setting averaged over 5 seeds (sample SD).",
-    "Pre-fix run."
+    "One fixed setting averaged over 5 seeds.",
+    "± is the sample SD across 5 seeds (pandas std, ddof=1)."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Finals_LogisticRegression.ipynb:1946-1950",
-     "README.md:84"
+     "src/Finals_LogisticRegression.ipynb:5733-5740 (In [9] output)",
+     "README.md:86"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_LogisticRegression.ipynb?plain=1#L1946-L1950",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L84"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_LogisticRegression.ipynb?plain=1#L5733-L5740",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L86"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.selection-margin",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "XGBoost was selected for the best mean validation macro-F2, but its lead over SVM (0.3867 vs 0.3811, a gap of 0.0056) is smaller than SVM's seed-to-seed SD (0.0175); on test the two are level (0.3746 vs 0.3747).",
-   "value": "0.0056 lead vs 0.0175 SD",
+   "status": "verified",
+   "statement": "XGBoost was chosen for the best mean validation macro-F2, but its lead over random forest (0.3991 vs 0.3917, a gap of 0.0074) is smaller than either model's seed-to-seed SD (0.0158 and 0.0160). On test, random forest's mean is 0.003 higher (0.3842 vs 0.3813).",
+   "value": "0.0074 validation lead vs 0.016 SD",
    "details": [],
    "caveats": [
     "Derived from logged values.",
-    "Pre-fix run; the ranking may change after the re-run."
+    "XGBoost's validation score is also somewhat optimistic (shelter.early-stopping-optimism)."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Finals_XGB.ipynb:2176-2177",
-     "src/Finals_SVM.ipynb:2785-2786",
-     "README.md:89"
+     "src/Finals_XGB.ipynb:14040-14041",
+     "src/Finals_RF.ipynb:5757-5758",
+     "README.md:93"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L2176-L2177",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_SVM.ipynb?plain=1#L2785-L2786",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L89"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L14040-L14041",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_RF.ipynb?plain=1#L5757-L5758",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L93"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "derived",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.best-config",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "The XGBoost setting with the best mean validation macro-F2 over 5 seeds is max_depth 3 with reg_alpha 0 and reg_lambda 0 (mean train F2 0.7912, mean validation 0.3867, about 2,102 trees with early stopping). The final model is retrained with it.",
-   "value": "depth 3, reg_alpha 0, reg_lambda 0",
+   "status": "verified",
+   "statement": "The XGBoost setting with the best mean validation macro-F2 over 5 seeds is max_depth 20 with reg_alpha 1 and reg_lambda 1 (mean train F2 0.9243, mean validation 0.3991, 354 trees on average with early stopping). The final model is retrained with it.",
+   "value": "depth 20, reg_alpha 1, reg_lambda 1",
    "details": [],
    "caveats": [
-    "Global_Feature_Importance_XGB.ipynb cell 5 hard-codes this setting (BEST_MAX_DEPTH = 3). If the re-run selects a different setting, that notebook's final model, per-class recall and SHAP will not match the selection unless the cell is updated and re-run.",
     "Learning rate 0.03, subsample 0.66 and colsample_bytree 0.9 are fixed; early stopping after 50 rounds.",
-    "Pre-fix run."
+    "The feature-importance notebook's BEST_* constants match this setting."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Finals_XGB.ipynb:1948-1954 (cell 5 output)",
-     "src/Global_Feature_Importance_XGB.ipynb cell 5 source"
+     "src/Finals_XGB.ipynb:13756-13762 (In [6] output)",
+     "src/Finals_XGB.ipynb:14036-14039 (In [9] output)",
+     "src/Global_Feature_Importance_XGB.ipynb:636-638 (In [5] source: BEST_* constants)",
+     "src/Global_Feature_Importance_XGB.ipynb:409-420 (In [5] output)"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L1948-L1954",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L13756-L13762",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L14036-L14039",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L636-L638",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L409-L420"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.per-seed-configs-differ",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "The test column averages each seed's own best XGBoost model, and their max_depth values were 5, 10, 20, 5 and 3.",
-   "value": "depths 5, 10, 20, 5, 3",
+   "status": "verified",
+   "statement": "The test column averages each seed's own best XGBoost model, and their max_depth values were 10, 20, 10, 20 and 5.",
+   "value": "depths 10, 20, 10, 20, 5",
    "details": [],
-   "caveats": [
-    "Pre-fix run."
-   ],
+   "caveats": [],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Finals_XGB.ipynb:594,817,1040,1263,1486 (cell 4 output, one line per seed)"
+     "src/Finals_XGB.ipynb:2975,5550,8125,10700,13275 (In [5] output, one line per seed)",
+     "README.md:91"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L594"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L2975",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L91"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.rare-class-recall",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "On one held-out split (seed 42, 2,705 test rows), the final XGBoost caught 4 of 26 deaths (recall 0.154) and 0 of 5 'Other' outcomes (recall 0.000).",
-   "value": "Died 4/26 (0.154); Other 0/5 (0.000)",
+   "status": "verified",
+   "statement": "On one held-out split (seed 42, 2,910 test rows), the final XGBoost caught 1 of 26 deaths (recall 0.038) and 0 of 7 'Other' outcomes (recall 0.000).",
+   "value": "Died 1/26 (0.038); Other 0/7 (0.000)",
    "details": [],
    "caveats": [
     "From the single final model retrained on one split (seed 42), not from the 5-seed evaluation.",
     "That model's setting was chosen on validation sets that overlap this split, so its scores are not a clean held-out estimate.",
-    "26 and 5 cases: recall for these classes is very noisy.",
-    "Pre-fix run."
+    "26 and 7 cases: recall for these classes is very noisy."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "939fe05",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Global_Feature_Importance_XGB.ipynb:487-492 (cell 5 output, classification report)",
-     "src/Global_Feature_Importance_XGB.ipynb:502,504 (confusion matrix rows)"
+     "src/Global_Feature_Importance_XGB.ipynb:545-557 (In [5] output, classification report)",
+     "src/Global_Feature_Importance_XGB.ipynb:563,565 (In [5] output, confusion matrix rows)"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L487-L492",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L502"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L545-L557",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L563"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.per-class-recall",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "Per-class test recall of the final XGBoost on the seed-42 split: Return to Owner 0.792 (395 rows), Adoption 0.643 (1,284), Transfer 0.512 (905), Euthanasia 0.400 (36 of 90).",
-   "value": "RTO 0.792; Adoption 0.643; Transfer 0.512; Euthanasia 0.400 (36/90)",
+   "status": "verified",
+   "statement": "Per-class test recall of the final XGBoost on the seed-42 split: Adoption 0.697 (1,460 rows), Return to Owner 0.649 (396), Transfer 0.531 (929), Euthanasia 0.337 (31 of 92).",
+   "value": "Adoption 0.697; RTO 0.649; Transfer 0.531; Euthanasia 0.337 (31/92)",
    "details": [],
    "caveats": [
-    "Single split and the same model as the rare-class figures; accuracy 0.607.",
-    "Pre-fix run."
+    "Single split and the same model as the rare-class figures; accuracy 0.618."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "939fe05",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Global_Feature_Importance_XGB.ipynb:487-492 (cell 5 output)",
-     "src/Global_Feature_Importance_XGB.ipynb:503 (True Euthanasia row)"
+     "src/Global_Feature_Importance_XGB.ipynb:545-557 (In [5] output, classification report)",
+     "src/Global_Feature_Importance_XGB.ipynb:564 (True Euthanasia row)"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L487-L492",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L503"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L545-L557",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L564"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.final-model-test-f2",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "The final XGBoost retrained on the seed-42 split scores test macro-F2 0.3932. It is not used as a result: its setting was picked on validation sets that overlap this split.",
-   "value": "0.3932",
+   "status": "verified",
+   "statement": "The final XGBoost retrained on the seed-42 split (309 trees with early stopping) scores test macro-F2 0.3702 and validation 0.3687. It is not used as a result: its setting was picked on validation sets that overlap this split.",
+   "value": "0.3702",
    "details": [],
    "caveats": [
-    "May be optimistic: its setting was chosen on validation sets from seeds 1-5 that overlap this split. It sits inside the 5-seed range (0.3603–0.4028).",
-    "Do not quote as a headline.",
-    "Pre-fix run."
+    "It sits inside the 5-seed range (0.3597–0.3940)."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "939fe05",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Global_Feature_Importance_XGB.ipynb:482 (cell 5 output)"
+     "src/Global_Feature_Importance_XGB.ipynb:528 (In [5] output, trees)",
+     "src/Global_Feature_Importance_XGB.ipynb:540-543 (In [5] output)"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L482"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L528",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L540-L543"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.capacity-plateau",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "Across the 120 XGBoost settings with max_depth 3–20 and reg_alpha ≤ 10, mean validation macro-F2 (averaged over 5 seeds) ranged 0.3670–0.3867 while mean training macro-F2 ranged 0.5683–0.9748.",
-   "value": "validation 0.367–0.387 vs training 0.568–0.975 (120 settings)",
+   "status": "verified",
+   "statement": "Across the 120 XGBoost settings with max_depth 3–20 and reg_alpha ≤ 10, mean validation macro-F2 (averaged over 5 seeds) ranged 0.3689–0.3991 while mean training macro-F2 ranged 0.5458–0.9678. The best mean validation score was 0.3861 at depth 3 and 0.3991 at depth 20.",
+   "value": "validation 0.369–0.399 vs training 0.546–0.968 (120 settings)",
    "details": [
     {
      "k": "Filter",
@@ -3887,271 +3912,285 @@
     },
     {
      "k": "All 180 settings",
-     "v": "validation 0.3038–0.3867; training 0.3217–0.9748"
+     "v": "validation 0.2937–0.3991; training 0.3157–0.9678"
+    },
+    {
+     "k": "Best mean validation by depth",
+     "v": "depth 1: 0.3448; 3: 0.3861; 5: 0.3959; 10: 0.3975; 20: 0.3991 (training F2 of those settings 0.4045, 0.7551, 0.8550, 0.8987, 0.9243)"
     }
    ],
    "caveats": [
-    "Derived: parsed the 900 per-setting lines (180 settings × 5 seeds) in cell 4 output and averaged each setting over seeds.",
-    "Pre-fix run; recompute from the re-run's output."
+    "Derived: parsed the 900 per-setting lines (180 settings × 5 seeds) and averaged each setting over seeds.",
+    "Depth 20's lead over depth 3 (0.0130) is smaller than the chosen setting's seed-to-seed SD (0.0158)."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Finals_XGB.ipynb:413-1484 (cell 4 output, '[k/180] Testing' lines)"
+     "src/Finals_XGB.ipynb:454-13275 (In [5] output, '[k/180] Testing' lines)"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L413-L1484"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L454-L13275"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "derived",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.family-spread",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "XGBoost, SVM and random forest mean test macro-F2 lie within 0.0024 of each other (0.3723–0.3747).",
-   "value": "0.0024",
+   "status": "verified",
+   "statement": "XGBoost, random forest and SVM mean test macro-F2 lie within 0.0072 of each other (0.3770–0.3842), inside the seed-to-seed spread (SDs 0.0129–0.0198).",
+   "value": "0.0072",
    "details": [],
    "caveats": [
-    "Derived from three logged means.",
-    "Pre-fix run."
+    "Derived from three logged means and SDs."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Finals_XGB.ipynb:1503",
-     "src/Finals_SVM.ipynb:1505",
-     "src/Finals_RF.ipynb:1149"
+     "src/Finals_XGB.ipynb:13298-13299",
+     "src/Finals_RF.ipynb:5111-5112",
+     "src/Finals_SVM.ipynb:5278-5279"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L1503",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_SVM.ipynb?plain=1#L1505",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_RF.ipynb?plain=1#L1149"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L13298-L13299",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_RF.ipynb?plain=1#L5111-L5112",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_SVM.ipynb?plain=1#L5278-L5279"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "derived",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.class-weights",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "Balanced class weights give each 'Other' training row a weight of 79.53 and each 'Died' row 17.33, against 0.3511 for an adoption.",
-   "value": "Other 79.53; Died 17.33; Euthanasia 4.99; Adoption 0.35",
+   "status": "verified",
+   "statement": "Balanced class weights give each 'Other' training row a weight of 72.73 and each 'Died' row 18.41, against 0.33 for an adoption.",
+   "value": "Other 72.73; Died 18.41; Euthanasia 5.23; Adoption 0.33",
    "details": [],
    "caveats": [
-    "Logged for the seed-42 final-model split; seeds 1-5 print the same training counts and weights.",
-    "Will change slightly with the re-run's class counts."
+    "Logged for the final model's split (8,728 training rows). The XGBoost, SVM and ElasticNet notebooks print the same weights for their seed splits; random forest uses class_weight='balanced' on the same class counts."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "939fe05",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Global_Feature_Importance_XGB.ipynb:453-456 (cell 5 output)",
-     "src/Finals_XGB.ipynb cell 4 output (per seed)"
+     "src/Global_Feature_Importance_XGB.ipynb:495-501 (In [5] output)",
+     "src/Finals_XGB.ipynb:438-443 (In [5] output, seed 1)",
+     "src/Finals_SVM.ipynb:422-428 (In [5] output, seed 1)",
+     "src/Finals_LogisticRegression.ipynb:427-433 (In [5] output, seed 1)",
+     "src/Finals_RF.ipynb:421-427 (In [5] output, seed 1 class counts)",
+     "src/Finals_RF.ipynb:5281 (In [5] source: class_weight='balanced')"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L453-L456",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L495-L501",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L438-L443",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_SVM.ipynb?plain=1#L422-L428",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_LogisticRegression.ipynb?plain=1#L427-L433",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_RF.ipynb?plain=1#L421-L427",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_RF.ipynb?plain=1#L5281"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.permutation-importance",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "Permutation importance on the final model's test split (10 repeats, drop in macro-F2): age_days_intake +0.0585, HasName_0 +0.0489, intake_condition_Normal +0.0331, intake_type_Owner Surrender +0.0275. The only time term in the top 20 is intake_hour_sin, 17th (+0.0014 ± 0.0046).",
-   "value": "age 1st (+0.0585); HasName_0 2nd (+0.0489); Normal 3rd (+0.0331); one time term in top 20 (17th)",
+   "status": "verified",
+   "statement": "Permutation importance on the final model's test split (10 repeats, drop in macro-F2): age_days_intake +0.0666, HasName_0 +0.0474, intake_condition_Normal +0.0296, intake_type_Owner Surrender +0.0199. Three time terms make its top 20 (intake_weekday_num_cos 6th, intake_month_num_cos 10th, intake_hour_cos 15th), and animal_type_Cat is 14th.",
+   "value": "age 1st (+0.0666); HasName_0 2nd (+0.0474); Normal 3rd (+0.0296); time terms 6th, 10th, 15th",
    "details": [],
    "caveats": [
-    "Computed on the seed-42 split's 2,705 test rows with the final model.",
-    "intake_hour_sin's SD (0.0046) exceeds its mean (0.0014).",
-    "HasName_0 may carry post-intake information (see shelter.hasname-caveat).",
-    "Pre-fix run."
+    "Computed on the seed-42 split's 2,910 test rows with the final model.",
+    "Some later ranks are noisy: intake_hour_cos's SD (0.0048) exceeds its mean (0.0031), and animal_type_Cat's (0.0077) exceeds its mean (0.0033).",
+    "HasName_0 may carry post-intake information (see shelter.hasname-caveat)."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Global_Feature_Importance_XGB.ipynb:1131-1158 (cell 9 output)",
-     "figures/permutation_importance_plot.png"
+     "src/Global_Feature_Importance_XGB.ipynb:1243-1265 (In [9] output)",
+     "figures/permutation_importance_plot.png",
+     "README.md:104"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L1131-L1158",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/figures/permutation_importance_plot.png"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L1243-L1265",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/figures/permutation_importance_plot.png",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L104"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.shap-ranking",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "Global SHAP (sum of |SHAP| over 2,705 test rows and 6 classes) ranks age_days_intake 1st, intake_condition_Normal 2nd and HasName_0 3rd, then four time-of-intake terms 4th–7th (weekday sin, hour sin, month sin, month cos); intactness ranks 14th and 16th.",
-   "value": "age 1st; Normal 2nd; HasName_0 3rd; time terms 4th–7th",
+   "status": "verified",
+   "statement": "Global SHAP (sum of |SHAP| over 2,910 test rows and 6 classes) ranks age_days_intake 1st, HasName_0 2nd and intake_condition_Normal 3rd, then animal_type_Cat 4th and five time-of-intake terms 5th–9th (weekday sin, month cos, month sin, hour sin, hour cos), ahead of owner-surrender intake (10th); intactness ranks 15th (not intact) and 17th (intact).",
+   "value": "age 1st; HasName_0 2nd; Normal 3rd; Cat 4th; time terms 5th–9th",
    "details": [],
    "caveats": [
     "Final model on the seed-42 split.",
-    "SHAP and XGBoost total gain (not average gain) favour the time terms far more than permutation importance does.",
-    "Pre-fix run."
+    "SHAP and XGBoost total gain (not average gain) favour the time terms far more than permutation importance does: total gain ranks all six time terms in its top 9."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Global_Feature_Importance_XGB.ipynb:1672-1694 (cell 13 output)",
+     "src/Global_Feature_Importance_XGB.ipynb:1817-1839 (In [11] output)",
+     "src/Global_Feature_Importance_XGB.ipynb:1507-1529 (In [10] output, XGBoost total gain)",
      "figures/global_shap_importance.png",
-     "README.md:98"
+     "README.md:104"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L1672-L1694",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L1817-L1839",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L1507-L1529",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/figures/global_shap_importance.png",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L98"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L104"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
-   "id": "shelter.sample-split-prefix",
+   "id": "shelter.sample-split",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "Models are fit on a 10% simple random sample of the modelling table (13,521 rows); each seed splits it 8,112 / 2,704 / 2,705 (stratified 60/20/20).",
-   "value": "13,521 rows; 8,112 / 2,704 / 2,705",
+   "status": "verified",
+   "statement": "Models are fit on a 10% simple random sample of the modelling table (14,547 rows); each seed splits it 8,728 / 2,909 / 2,910 (stratified 60/20/20).",
+   "value": "14,547 rows; 8,728 / 2,909 / 2,910",
    "details": [],
    "caveats": [
-    "Pre-fix sample. With the fix the sample is 14,547 rows, split 8,728 / 2,909 / 2,910 (train and validation logged by the re-run benchmark, test derived).",
     "df.sample(frac=0.1, random_state=42) is a simple random sample; only the 60/20/20 splits are stratified."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Finals_XGB.ipynb:303 (cell 1 output)",
-     "src/Finals_XGB.ipynb:387 (cell 4 output)",
-     "README.md:69"
+     "src/Finals_XGB.ipynb:326 (In [2] source: df.sample)",
+     "src/Finals_XGB.ipynb:347-354 (In [3] output: the sample's class counts)",
+     "src/Finals_XGB.ipynb:422 (In [5] output: Data splits)",
+     "README.md:71"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L303",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L387",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L69"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L326",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L347-L354",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L422",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L71"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.modelling-rows-prefix",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
+   "status": "verified",
    "statement": "Before the fix, the modelling table had 135,206 rows (one per animal), with 13 predictors and the target.",
-   "value": "135,206 rows",
+   "value": "135,206 rows (pre-fix)",
    "details": [],
    "caveats": [
-    "Superseded: with the fix the table has 145,471 rows.",
-    "Models are fit on a 10% random sample of it."
+    "Pre-fix: from the original run, before the filter fix; with the fix the table has 145,471 rows (shelter.modelling-rows-fixed)."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Exploration.ipynb:1256 (cell 19 output; raw file: search '[135206 rows x 14 columns]')",
-     "README.md:27",
-     "data/README.md"
+     "src/Exploration.ipynb:1256 (pre-fix output; raw file: search '[135206 rows x 14 columns]') (at dc44a54)",
+     "README.md:73"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/dc44a54/src/Exploration.ipynb",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L27",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/data/README.md"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L73"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.modelling-rows-fixed",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
+   "status": "verified",
    "statement": "With the fixed filter, the modelling table has 145,471 rows.",
    "value": "145,471 rows",
    "details": [],
    "caveats": [
-    "Logged by the in-progress re-run (Exploration.ipynb finished 2026-11-28 16:34); not committed to the repo yet.",
     "The fixed filter keeps 145,504 of 145,603 merged rows; Exploration's cleaning then leaves 145,471.",
     "Models are fit on a 10% random sample of this table (14,547 rows)."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "re-run output, not yet committed: src/Exploration.ipynb (cell 19 output)",
-     "re-run output, not yet committed: src/Data_Extraction.ipynb (cell 47 output)"
+     "src/Exploration.ipynb:1396 (In [20] output; raw file: search '[145471 rows x 14 columns]')",
+     "src/Data_Extraction.ipynb:1632 (In [45] output)",
+     "README.md:27",
+     "data/README.md:18"
     ],
     "links": [
-     null,
-     null
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/eec3ea2/src/Exploration.ipynb",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L1632",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L27",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/data/README.md?plain=1#L18"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.train-rows-fixed",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "With the fix, the 10% sample has 14,547 rows, so each seed trains on 8,728 rows (validation 2,909, test 2,910 derived), up from 8,112.",
-   "value": "8,728 train / 2,909 validation (seed-1 split)",
+   "status": "verified",
+   "statement": "With the fix, the 10% sample has 14,547 rows, so each seed trains on 8,728 rows (validation 2,909, test 2,910), up from 8,112 before the fix (validation 2,704, test 2,705).",
+   "value": "8,728 / 2,909 / 2,910 (pre-fix 8,112 / 2,704 / 2,705)",
    "details": [],
-   "caveats": [
-    "Logged by a timing benchmark that rebuilt the seed-1 split with the notebooks' own preprocessing; to be confirmed by the re-run's 'Data splits:' lines.",
-    "Test size 2,910 is derived (14,547 − 8,728 − 2,909)."
-   ],
+   "caveats": [],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "re-run timing benchmark (seed-1 split, 29 Nov 2026), not in the repo"
+     "src/Finals_XGB.ipynb:422 (In [5] output: Data splits)",
+     "src/Finals_XGB.ipynb:387 (pre-fix output: Data splits) (at dc44a54, raw file)",
+     "README.md:71"
     ],
     "links": [
-     null
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L422",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/dc44a54/src/Finals_XGB.ipynb",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L71"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.encoded-features",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "One-hot encoding, fit on each training split, gives 952–978 columns across the five seed splits and 979 on the final model's split before the fix; the re-run's seed-1 split has 1,007.",
-   "value": "952–979 before the fix; 1,007 after (seed 1)",
+   "status": "verified",
+   "statement": "After one-hot encoding (fit on each training split), scaling and the sine/cosine terms, the five seed splits have 976–1,007 columns each and the final model's split has 990.",
+   "value": "976–1,007 (5 seed splits); 990 (final model)",
    "details": [],
    "caveats": [
-    "Varies by split because the encoder is fit on each training set.",
-    "The post-fix count comes from the re-run benchmark and is not committed yet."
+    "This is the notebooks' 'Features after preprocessing' count: the one-hot columns plus the scaled visit_count and age_days_intake and the sine and cosine of intake month, weekday and hour.",
+    "Varies by split because the encoder is fit on each training set."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "939fe05",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Finals_XGB.ipynb:410,633,856,1079,1302 (cell 4 output)",
-     "src/Global_Feature_Importance_XGB.ipynb:464",
-     "re-run timing benchmark (seed-1 split, 29 Nov 2026), not in the repo"
+     "src/Finals_XGB.ipynb:451,3026,5601,8176,10751 (In [5] output)",
+     "src/Global_Feature_Importance_XGB.ipynb:513 (In [5] output)",
+     "src/Finals_XGB.ipynb:13391-13417 (In [5] source: the one-hot, scaling and sine/cosine transformers)"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L410",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L464",
-     null
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L451",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L513",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L13391-L13417"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.merged-rows",
@@ -4161,21 +4200,21 @@
    "value": "145,603",
    "details": [],
    "caveats": [
-    "Unchanged by the fix (the re-run logs the same count).",
+    "Unchanged by the fix.",
     "Counted before the intake/outcome filter."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Data_Extraction.ipynb:1074 (cell 36 output)"
+     "src/Data_Extraction.ipynb:1310 (In [34] output)"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L1074"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L1310"
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.date-range",
@@ -4189,20 +4228,20 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Data_Extraction.ipynb:785 (cell 28 output, earliest intake)",
-     "src/Data_Extraction.ipynb:376 (cell 19 output)",
+     "src/Data_Extraction.ipynb:972 (In [27] output, earliest intake)",
+     "src/Data_Extraction.ipynb:508 (In [19] output)",
      "report/data1030_report.pdf p.3"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L785",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L376",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L972",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L508",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/report/data1030_report.pdf"
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.filter-bug-dropped",
@@ -4212,76 +4251,84 @@
    "value": "10,368 of 145,603 (7.1%)",
    "details": [],
    "caveats": [
-    "Derived: 145,603 merged rows minus the 135,235 kept, both logged in the committed outputs.",
-    "Non-random: it dropped age transitions such as 9 to 10 months and 4 weeks to 1 month."
+    "Derived: 145,603 merged rows minus the 135,235 the old filter kept.",
+    "Not random: it dropped age transitions such as 9 to 10 months and 4 weeks to 1 month."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Data_Extraction.ipynb:1074 and :1313 (cell 36 and 47 outputs, pre-fix)",
-     "src/Data_Extraction.ipynb (cell 46, pre-fix code) (at 38ac3ad)",
-     "README.md:71"
+     "README.md:73",
+     "src/Data_Extraction.ipynb:1310 (In [34] output: 145,603 merged rows)",
+     "src/Data_Extraction.ipynb:1313 (pre-fix output: (135235, 12)) (at dc44a54, raw file)",
+     "src/Data_Extraction.ipynb (pre-fix filter code) (at 38ac3ad, raw file)"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L1074",
-     null,
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L71"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L73",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L1310",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/dc44a54/src/Data_Extraction.ipynb",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/38ac3ad/src/Data_Extraction.ipynb"
     ]
    },
    "evidence_grade": "derived",
-   "checked": "2026-11-29"
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.restored-rows-adoptions",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "The fixed modelling table has 10,265 more rows than the pre-fix one, and 7,861 of them are adoptions (77%, against a 48% adoption share before the fix).",
+   "status": "verified",
+   "statement": "The fixed table has 10,265 more rows than the pre-fix one at the same step, and 7,861 of them are adoptions (77%, against a 48% adoption share before the fix).",
    "value": "+10,265 rows, +7,861 adoptions",
    "details": [],
    "caveats": [
-    "Net difference between the pre-fix (committed) and re-run (not yet committed) class counts at the same cell.",
-    "The re-run outputs are not committed yet."
+    "Derived: the class counts at the same cell before (135,210 rows) and after (145,475 rows) the fix, before Exploration's last cleaning step."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Exploration.ipynb:484-489 (cell 11 output, committed; raw file: search '65225')",
-     "re-run output, not yet committed: src/Exploration.ipynb (cell 11 output)"
+     "src/Exploration.ipynb:568-573 (In [12] output; raw file: search '73086')",
+     "src/Exploration.ipynb:484-489 (pre-fix output; raw file: search '65225') (at dc44a54)"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/dc44a54/src/Exploration.ipynb",
-     null
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/eec3ea2/src/Exploration.ipynb",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/dc44a54/src/Exploration.ipynb"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "derived",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.fix-commit",
    "project": "shelter-outcome-prediction",
    "status": "verified",
-   "statement": "Commit dc44a54 (28 Nov 2026) replaces the age-string comparison with a comparison of intake and outcome dates, still dropping rows with no intake age.",
-   "value": "dc44a54, 2026-11-28",
+   "statement": "Commit dc44a54 (28 Nov 2026) replaced the age-string comparison with a comparison of intake and outcome dates, still dropping rows with no intake age. Every notebook was then re-run on the fixed data between 28 and 30 Nov 2026 and committed as eec3ea2 on 30 Nov.",
+   "value": "dc44a54 (fix); eec3ea2 (re-run)",
    "details": [],
    "caveats": [
-    "The notebooks' saved outputs at dc44a54 still come from the pre-fix run (README line 71)."
+    "The re-run used the same seeds and grids as the original run.",
+    "The re-run dates come from the cell execution times saved in the notebooks (UTC): the first cell ran on 28 Nov 2026 and the last on 30 Nov 2026, the day of the commit."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Data_Extraction.ipynb:1288 (cell 46 source)",
-     "git log"
+     "src/Data_Extraction.ipynb:1594-1602 (In [44] source)",
+     "README.md:73",
+     "git log main (dc44a54, 28 Nov 2026; eec3ea2, 30 Nov 2026)",
+     "src/Data_Extraction.ipynb:17 (In [1] metadata: started 2026-11-28T11:00:25Z, the re-run's first cell)",
+     "src/Finals_LogisticRegression.ipynb:5812 (In [10] metadata: finished 2026-11-30T17:20:36Z, the re-run's last cell)"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L1288",
-     null
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L1594-L1602",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L73",
+     null,
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L17",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_LogisticRegression.ipynb?plain=1#L5812"
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.sex-intactness-changes",
@@ -4291,21 +4338,21 @@
    "value": "63,010",
    "details": [],
    "caveats": [
-    "Counted on the 145,603 merged rows before filtering; the re-run logs the same count.",
+    "Counted on the 145,603 merged rows before filtering; unchanged by the fix.",
     "Counts any label difference, not only spay or neuter."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Data_Extraction.ipynb:1139 (cell 40 output)"
+     "src/Data_Extraction.ipynb:1403 (In [38] output)"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L1139"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L1403"
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.hasname-caveat",
@@ -4316,51 +4363,57 @@
    "details": [],
    "caveats": [
     "The evidence is the author's code comment, not a logged check.",
-    "HasName_0 ranks 2nd by permutation importance and 3rd by SHAP; no run without it exists."
+    "HasName_0 ranks 2nd by both permutation importance and SHAP; no run without it exists."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Data_Extraction.ipynb:1115 (cell 38 comment)",
+     "src/Data_Extraction.ipynb:1365 (In [36] comment)",
      "README.md:18",
-     "data/Dataset Description.txt (HasName)"
+     "README.md:106",
+     "data/Dataset Description.txt:43"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L1115",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L1365",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L18",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/data/Dataset%20Description.txt"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L106",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/data/Dataset%20Description.txt#L43"
     ]
    },
    "evidence_grade": "self-reported",
-   "checked": "2026-11-29"
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.intake-only-features",
    "project": "shelter-outcome-prediction",
    "status": "verified",
-   "statement": "Predictors come from the intake record: outcome age, outcome datetime and outcome sex are dropped after the merge. The name flag may still carry later information, because intake and outcome names match for every animal.",
-   "value": "intake-record fields (the name flag may carry later information)",
+   "statement": "Predictors are intake-time fields: all but visit_count come from the intake record, and visit_count (how many times the animal has come in) is counted from the outcome table. Outcome age, outcome datetime and outcome sex are dropped after the merge. The name flag may still carry later information, because intake and outcome names match for every animal.",
+   "value": "intake-time fields (the name flag may carry later information)",
    "details": [],
    "caveats": [
     "HasName may still carry post-intake information (see shelter.hasname-caveat)."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Data_Extraction.ipynb:1293-1296 (cell 46 source)",
-     "src/Data_Extraction.ipynb:1309-1311 (cell 47 output)",
-     "README.md:17"
+     "src/Data_Extraction.ipynb:1604-1608 (In [44] source)",
+     "src/Data_Extraction.ipynb:1628-1632 (In [45] output)",
+     "src/Data_Extraction.ipynb:346-352 (In [16] source: visit_count counted from the outcome table)",
+     "README.md:17",
+     "README.md:31 (visit_count)"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L1293-L1296",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L1309-L1311",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L17"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L1604-L1608",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L1628-L1632",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L346-L352",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L17",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L31"
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.grid-sizes",
@@ -4375,22 +4428,22 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Finals_LogisticRegression.ipynb:672",
-     "src/Finals_SVM.ipynb:672-673",
-     "src/Finals_RF.ipynb:672",
-     "src/Finals_XGB.ipynb:381"
+     "src/Finals_LogisticRegression.ipynb:408",
+     "src/Finals_SVM.ipynb:408-409",
+     "src/Finals_RF.ipynb:408",
+     "src/Finals_XGB.ipynb:416"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_LogisticRegression.ipynb?plain=1#L672",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_SVM.ipynb?plain=1#L672-L673",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_RF.ipynb?plain=1#L672",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L381"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_LogisticRegression.ipynb?plain=1#L408",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_SVM.ipynb?plain=1#L408-L409",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_RF.ipynb?plain=1#L408",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L416"
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.predictors-13",
@@ -4404,45 +4457,47 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "939fe05",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Global_Feature_Importance_XGB.ipynb:385-386 (cell 5 output)",
+     "src/Global_Feature_Importance_XGB.ipynb:428-429 (In [5] output)",
      "README.md:27"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L385-L386",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L428-L429",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L27"
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.class-mix",
    "project": "shelter-outcome-prediction",
-   "status": "pending-rerun",
-   "statement": "Six outcome classes, heavily imbalanced. The final model's test split (2,705 rows) held 1,284 adoptions, 905 transfers, 395 returns to owner, 90 euthanasias, 26 deaths and 5 'Other'. In the full pre-fix table, Died is 1,178 rows (0.9%) and Other 304 (0.2%).",
-   "value": "test split 1,284 / 905 / 395 / 90 / 26 / 5",
+   "status": "verified",
+   "statement": "Six outcome classes, heavily imbalanced. The final model's test split (2,910 rows) held 1,460 adoptions, 929 transfers, 396 returns to owner, 92 euthanasias, 26 deaths and 7 'Other'. In the merged table before Exploration's last cleaning step (145,475 rows), Died is 1,398 rows (1.0%) and Other 341 (0.2%).",
+   "value": "test split 1,460 / 929 / 396 / 92 / 26 / 7",
    "details": [],
    "caveats": [
     "'Other' groups disposal, missing, relocate, stolen and lost; Rto-Adopt is merged into Adoption.",
     "Counts are for the seed-42 split used by the final model.",
-    "Pre-fix counts; the re-run table has 1,398 Died and 341 Other."
+    "Exploration's last cleaning step then leaves the 145,471-row modelling table; the notebooks print no class counts for that table."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "939fe05",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Global_Feature_Importance_XGB.ipynb:426-433 (cell 5 output)",
-     "src/Exploration.ipynb:484-489 (cell 11 output; raw file: search '65225')"
+     "src/Global_Feature_Importance_XGB.ipynb:469-477 (In [5] output)",
+     "src/Exploration.ipynb:568-573 (In [12] output; raw file: search '73086')",
+     "src/Exploration.ipynb:857 (In [13] output; raw file: search '[145475 rows x 12 columns]')"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L426-L433",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/939fe05/src/Exploration.ipynb"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L469-L477",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/eec3ea2/src/Exploration.ipynb",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/eec3ea2/src/Exploration.ipynb"
     ]
    },
-   "evidence_grade": "pending-rerun",
-   "checked": "2026-11-29"
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.not-deployment-ready",
@@ -4452,46 +4507,53 @@
    "value": "Not deployment-ready for risk flagging",
    "details": [],
    "caveats": [
-    "The report's verdict on the pre-fix model; re-check after the re-run.",
-    "The same report still carries the typed-in ± 0.070 and the pre-fix numbers."
+    "The report is the original Dec 2025 submission, from before the fix; in the re-run the final model catches 1 of 26 deaths and 0 of 7 'Other' outcomes (shelter.rare-class-recall), so the verdict stands.",
+    "The report also carries the pre-fix numbers and a typed-in ± 0.070."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
      "report/data1030_report.pdf p.11",
-     "report/data1030_report.pdf p.16 (Outlook)"
+     "report/data1030_report.pdf p.16 (Outlook)",
+     "README.md:8-9"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/report/data1030_report.pdf",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/report/data1030_report.pdf"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/report/data1030_report.pdf",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L8-L9"
     ]
    },
    "evidence_grade": "self-reported",
-   "checked": "2026-11-29"
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.dates",
    "project": "shelter-outcome-prediction",
    "status": "verified",
-   "statement": "The notebooks were published to the repo on 12 Dec 2025 (report 22 Dec 2025), the docs were refreshed on 12 Jul 2026, and the filter fix landed on 28 Nov 2026.",
-   "value": "Dec 2025, fix Nov 2026",
+   "statement": "The notebooks were published to the repo in Dec 2025 (report 22 Dec 2025), the docs were refreshed on 12 Jul 2026, the filter fix landed on 28 Nov 2026, and every notebook was re-run on the fixed data between 28 and 30 Nov 2026 (published 30 Nov, eec3ea2).",
+   "value": "Dec 2025; fixed and re-run Nov 2026",
    "details": [],
    "caveats": [
-    "Commit dates mark publication, not when the analysis ran; the course ran in Fall 2025."
+    "Commit dates mark publication, not when the analysis ran; the course ran in Fall 2025.",
+    "The re-run dates come from the cell execution times saved in the notebooks (UTC): the first cell ran on 28 Nov 2026 and the last on 30 Nov 2026, the day of the commit."
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "git log --format='%h %ad %s' --date=short"
+     "git log main (38ac3ad, 12 Jul 2026; dc44a54, 28 Nov 2026; eec3ea2, 30 Nov 2026)",
+     "src/Data_Extraction.ipynb:17 (In [1] metadata: started 2026-11-28T11:00:25Z, the re-run's first cell)",
+     "src/Finals_LogisticRegression.ipynb:5812 (In [10] metadata: finished 2026-11-30T17:20:36Z, the re-run's last cell)"
     ],
     "links": [
-     null
+     null,
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L17",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_LogisticRegression.ipynb?plain=1#L5812"
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.protocol",
@@ -4505,18 +4567,18 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
-     "src/Finals_XGB.ipynb:369-370 (cell 4 output)",
-     "src/Finals_XGB.ipynb:1768-1772 (train_test_split with stratify and shuffle=True)"
+     "src/Finals_XGB.ipynb:404-405 (In [5] output)",
+     "src/Finals_XGB.ipynb:13562-13567 (In [5] source: train_test_split with stratify and shuffle=True)"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L369-L370",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L1768-L1772"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L404-L405",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L13562-L13567"
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-11-30"
   },
   {
    "id": "shelter.course",
@@ -4530,7 +4592,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "dc44a54",
+    "commit": "eec3ea2",
     "paths": [
      "README.md:7",
      "report/data1030_report.pdf p.1"
@@ -4541,7 +4603,137 @@
     ]
    },
    "evidence_grade": "self-reported",
-   "checked": "2026-11-29"
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "shelter.family-ratios",
+   "project": "shelter-outcome-prediction",
+   "status": "verified",
+   "statement": "On test, XGBoost, random forest and SVM reach 2.74×, 2.76× and 2.71× the always-adoption baseline's macro-F2 (0.3813, 0.3842 and 0.3770 against 0.1390).",
+   "value": "XGBoost 2.74×, random forest 2.76×, SVM 2.71×",
+   "details": [
+    {
+     "k": "ElasticNet",
+     "v": "2.32× (0.3228)"
+    }
+   ],
+   "caveats": [
+    "Derived from the logged test means and baseline; the three are within the seed-to-seed spread (shelter.family-spread)."
+   ],
+   "source": {
+    "repo": "VinayakMokashi/shelter-outcome-prediction",
+    "commit": "eec3ea2",
+    "paths": [
+     "README.md:93",
+     "src/Finals_XGB.ipynb:13298",
+     "src/Finals_RF.ipynb:5111",
+     "src/Finals_SVM.ipynb:5278",
+     "src/Finals_XGB.ipynb:13303"
+    ],
+    "links": [
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L93",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L13298",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_RF.ipynb?plain=1#L5111",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_SVM.ipynb?plain=1#L5278",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L13303"
+    ]
+   },
+   "evidence_grade": "derived",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "shelter.early-stopping-optimism",
+   "project": "shelter-outcome-prediction",
+   "status": "verified",
+   "statement": "XGBoost's validation score is somewhat optimistic: early stopping picks each model's number of trees on the same validation set that ranks the settings.",
+   "value": "XGBoost validation score optimistic (early stopping on the validation set)",
+   "details": [
+    {
+     "k": "Early stopping",
+     "v": "50 rounds, evaluated on the validation split (eval_set=[(X_val_prep, y_val)])"
+    }
+   ],
+   "caveats": [
+    "The test column is not affected: each seed's test split is scored once, after the setting is chosen."
+   ],
+   "source": {
+    "repo": "VinayakMokashi/shelter-outcome-prediction",
+    "commit": "eec3ea2",
+    "paths": [
+     "README.md:93",
+     "src/Finals_XGB.ipynb:13497-13505 (In [5] source: early_stopping_rounds and eval_set)"
+    ],
+    "links": [
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L93",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L13497-L13505"
+    ]
+   },
+   "evidence_grade": "committed-file",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "shelter.elasticnet-nonconvergence",
+   "project": "shelter-outcome-prediction",
+   "status": "verified",
+   "statement": "In the ElasticNet search, 143 of the 240 fits (5 seeds × 48 settings), including all five per-seed best models, stopped at max_iter = 1000 without converging.",
+   "value": "143 of 240 fits",
+   "details": [
+    {
+     "k": "Logged",
+     "v": "143 ConvergenceWarning lines across the 240 fits in the tuning output"
+    }
+   ],
+   "caveats": [
+    "That the five per-seed winners are among them is stated in the README; the output logs the warnings in run order."
+   ],
+   "source": {
+    "repo": "VinayakMokashi/shelter-outcome-prediction",
+    "commit": "eec3ea2",
+    "paths": [
+     "README.md:95",
+     "src/Finals_LogisticRegression.ipynb:5310 (In [5] source: max_iter=1000)",
+     "src/Finals_LogisticRegression.ipynb (In [5] output: ConvergenceWarning lines)"
+    ],
+    "links": [
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L95",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_LogisticRegression.ipynb?plain=1#L5310",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_LogisticRegression.ipynb"
+    ]
+   },
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
+  },
+  {
+   "id": "shelter.prefix-headline",
+   "project": "shelter-outcome-prediction",
+   "status": "verified",
+   "statement": "Before the fix, in the original run, tuned XGBoost scored test macro-F2 0.3746 ± 0.0154 against 0.1365 for always predicting adoption; on the fixed data it scores 0.3813 ± 0.0129 against 0.1390.",
+   "value": "0.3746 vs 0.1365 → 0.3813 vs 0.1390",
+   "details": [
+    {
+     "k": "Pre-fix run",
+     "v": "13,521-row sample; 2,705 test rows per seed"
+    }
+   ],
+   "caveats": [
+    "The pre-fix figures come from the run before the filter fix and are kept only to show what changed."
+   ],
+   "source": {
+    "repo": "VinayakMokashi/shelter-outcome-prediction",
+    "commit": "eec3ea2",
+    "paths": [
+     "src/Finals_XGB.ipynb:1499-1508 (pre-fix output, AGGREGATE RESULTS) (at dc44a54, raw file)",
+     "src/Finals_XGB.ipynb:13294-13304 (In [5] output, AGGREGATE RESULTS)",
+     "README.md:73"
+    ],
+    "links": [
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/dc44a54/src/Finals_XGB.ipynb",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L13294-L13304",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L73"
+    ]
+   },
+   "evidence_grade": "logged-output",
+   "checked": "2026-11-30"
   },
   {
    "id": "caco.small-scale-caco-vs-teco",

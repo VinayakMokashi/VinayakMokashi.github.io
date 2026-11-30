@@ -75,9 +75,9 @@ export const ROWS = {
   },
   'shelter-outcome-prediction': {
     flagship: false,
-    desc: "Predicts a shelter cat or dog's outcome from intake-record fields: six imbalanced classes, five seeds, tuned models against an always-adoption baseline.",
-    metric: { claim: 'shelter.ratio-vs-baseline', value: '0.375', vs: 'vs 0.136', label: 'test macro-F2, XGBoost vs always predicting adoption: mean of 5 seeds, 2.7× the baseline',
-      reviewed: 'test macro-F2, XGBoost vs always predicting adoption: mean of 5 seeds, 2.7× the baseline (pending re-run)' },
+    desc: "Predicts a shelter cat or dog's outcome from intake-time fields: six imbalanced classes, five seeds, tuned models against an always-adoption baseline.",
+    metric: { claim: 'shelter.ratio-vs-baseline', value: '0.381', vs: 'vs 0.139', label: 'test macro-F2, XGBoost vs always predicting adoption: mean of 5 seeds, 2.7× the baseline',
+      reviewed: 'test macro-F2, XGBoost vs always predicting adoption: mean of 5 seeds, 2.7× the baseline' },
     stack: 'XGBoost · scikit-learn · SHAP',
   },
   'season-or-change': {
