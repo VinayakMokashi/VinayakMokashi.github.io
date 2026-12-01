@@ -180,5 +180,5 @@ export const ABOUT = {
   lead: 'Winner of the Thane Open Snooker Championship (September 2024), against the district’s top 64 players.',
   photoAlt: 'Vinayak holding the Thane Open trophy beside a snooker table, with another player.',
   caption: 'Thane Open Snooker Championship, September 2024',
-  more: 'Off the table: watch collector, fragrance addict and cricket nerd.',
+  more: 'Off the table: watch collector, fragrance addict and cricket nerd; I also sing and play the guitar.',
 };

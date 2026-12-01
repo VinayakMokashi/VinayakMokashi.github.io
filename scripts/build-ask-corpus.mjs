@@ -285,7 +285,7 @@ const SECTION_ALIASES = [
   [/Limits$/, 'limitation weakness caveat'],
   [/Correction$/, 'bug mistake error fix wrong'],
   [/Results$/, 'evaluation evaluated accuracy accurate score performance baseline compared comparison'],
-  [/Beyond work$/, 'hobby hobbies interests sport outside'],
+  [/Beyond work$/, 'hobby hobbies interests sport outside fun music musical musician instrument singer guitarist'],
   [/Honors$/, 'award awards prize achievement won win'],
   [/Education(?: and honors)?$/, 'study studied degree university school college graduate'],
   [/Experience$/, 'job jobs employer career company worked'],

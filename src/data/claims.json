@@ -5805,8 +5805,8 @@
    "id": "profile.interests",
    "project": "profile",
    "status": "self-reported",
-   "statement": "Interests outside work: watch collector, fragrance addict, cricket nerd",
-   "value": "watches, fragrances, cricket",
+   "statement": "Interests outside work: watch collector, fragrance addict, cricket nerd; sings and plays the guitar",
+   "value": "watches, fragrances, cricket, singing, guitar",
    "details": [],
    "caveats": [],
    "source": {
