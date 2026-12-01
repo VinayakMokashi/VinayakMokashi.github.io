@@ -418,7 +418,31 @@ body::before {
 .honors li:last-child { border-bottom: 1px solid var(--line); }
 
 /* ================= Beyond work ================= */
-.about { max-width: 30em; font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem); line-height: 1.5; color: var(--text); text-wrap: pretty; }
+/* The snooker win beside its photo once the column is wide enough (a container query, as on the
+   cards; about 360 px of photo on desktop), its first line level with the section title like every
+   other section; stacked on phones: the sentence, the photo, then the interests line. The image's
+   width and height attributes reserve its box, so nothing moves when it loads. */
+.about-body { container-type: inline-size; }
+.about-feature { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'lead' 'photo' 'more'; gap: 28px; }
+.about-lead { grid-area: lead; max-width: 30em; font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem); line-height: 1.5; color: var(--text); text-wrap: pretty; }
+.about-photo { grid-area: photo; width: 100%; max-width: 420px; }
+.about-frame { isolation: isolate; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+.about-frame picture { display: block; }
+.about-frame img { display: block; width: 100%; height: auto; }
+.about-photo figcaption { margin-top: 12px; font: 400 0.75rem/1.6 var(--mono); color: var(--muted); text-wrap: balance; }
+.about-more { grid-area: more; max-width: 34em; padding-top: 18px; border-top: 1px solid var(--line); font-size: 1.0625rem; line-height: 1.55; color: var(--text-2); text-wrap: pretty; }
+@container (min-width: 620px) {
+  .about-feature {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); grid-template-rows: auto auto 1fr;
+    grid-template-areas: 'lead photo' 'more photo' '. photo'; gap: 0 clamp(32px, 6cqi, 56px);
+  }
+  .about-photo { justify-self: end; max-width: 380px; }
+  .about-more { margin-top: 32px; }
+}
+/* As the photo's block rises in, the photo settles inside its frame (transform only, clipped). */
+.motion .about-photo[data-reveal] img { transform: scale(1.06); transition: transform 1400ms var(--ease-out) var(--d, 0ms); }
+.motion .about-photo[data-reveal].is-in img { transform: none; }
+.motion:not(.js-ready) .about-photo img { animation: show 1ms linear 2500ms forwards; }
 
 /* ================= Sources (collapsed on every page; a #src-n link opens the list) ================= */
 .sources-box { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -656,6 +680,6 @@ body::before {
   .site-header, .cta, .lens, .toc, .theme-btn, [data-replay-btn], [data-ask-open] { display: none !important; }
   :root { --bg: #fff; --surface: #fff; --surface-2: #fff; --text: #000; --text-2: #222; --muted: #444; --accent: #000; }
   body::before { display: none; }
-  .motion [data-reveal], .motion .intro, .motion .h1-words .w { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .motion [data-reveal], .motion .intro, .motion .h1-words .w, .motion .about-photo img { opacity: 1 !important; transform: none !important; animation: none !important; }
   .sources-box > * { display: block; }
 }

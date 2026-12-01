@@ -106,6 +106,6 @@ The bug did not drop rows at random: the fixed table has 10,265 more rows, 7,861
 ## Reproduce
 
 - **Code:** `main` at `eec3ea2`, the re-run on the fixed data; the filter fix is commit `dc44a54` [[shelter.fix-commit]].
-- **Data:** Austin Animal Center intakes and outcomes, City of Austin open data (data.austintexas.gov); the raw CSVs are linked from the README, and running the first two notebooks on them writes the fixed tables. The processed CSVs and saved models in the README's Drive folders are still the pre-fix versions, so start from the raw CSVs.
+- **Data:** Austin Animal Center intakes and outcomes, City of Austin open data (data.austintexas.gov); the raw CSVs are linked from the README, and running the first two notebooks on them writes the fixed tables.
 - **Environment:** `conda env create -f data1030.yml`, or `pip install -r requirements.txt`.
 - **Run:** the eight notebooks in `src/`, in the README's order. Each `Finals_*` notebook prints its scores under "AGGREGATE RESULTS".

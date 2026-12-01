@@ -8,13 +8,12 @@ const LOGISTICS = 'Providence, RI · open to relocation · F-1: CPT for Summer 2
 
 export const HERO = {
   availability: 'Open to Summer 2027 internships · full-time from January 2028',
-  eyebrow: 'Vinayak Mokashi · AI engineer',
+  eyebrow: 'Vinayak Mokashi · AI/ML engineer · Data scientist',
   headline: 'I build ML and LLM systems that show their work.',
   // The end of the headline set in italic.
   emphasis: 'show their work.',
-  sub: 'RAG, agents, evaluation and guardrails, built with citations, cost caps and held-out tests against a simple baseline.',
   facts: [
-    { label: 'Education', text: 'MS Data Science, Brown University (GPA 4.0) · graduating December 2027' },
+    { label: 'Education', text: 'MS Data Science, Brown University (GPA\u00a04.0/4.0) · graduating December 2027' },
     { label: 'Previously', text: 'AI/ML Computational Science Analyst, Accenture (Jul 2023 – May 2025)' },
     { label: 'Location and visa', text: LOGISTICS },
   ],
@@ -159,16 +158,27 @@ export const EXPERIENCE = [
 ];
 
 // `place` is shown with the school's name; `unit` (a department) with the degree.
+// Every grade is on the 4.0 scale; the Indian degrees' CGPAs are shown as their US equivalents.
 export const EDUCATION = [
-  { school: 'Brown University', unit: 'Data Science Institute', degree: 'MS in Data Science', when: 'Aug 2025 – Dec 2027 (expected)', grade: 'GPA 4.0' },
-  { school: "SVKM's NMIMS", place: 'Mumbai', degree: 'M.Sc. Applied Statistics & Analytics', when: '2021 – 2023', grade: 'GPA 4.0 (US equivalent)' },
-  { school: 'University of Mumbai', degree: 'B.Sc. Statistics', when: '', grade: 'ranked 1st of 120 · CGPA 10/10' },
+  { school: 'Brown University', unit: 'Data Science Institute', degree: 'MS in Data Science', when: 'Aug 2025 – Dec 2027 (expected)', grade: 'GPA 4.0/4.0' },
+  { school: "SVKM's NMIMS", place: 'Mumbai', degree: 'M.Sc. Applied Statistics & Analytics', when: '2021 – 2023', grade: 'GPA 4.0/4.0 (US equivalent)' },
+  { school: 'University of Mumbai', degree: 'B.Sc. Statistics', when: '2018 – 2021', grade: 'GPA 4.0/4.0 (US equivalent)' },
 ];
 
+// Honors from his LinkedIn (added at his request, 1 Dec 2026); the snooker win leads "Beyond work" instead.
 export const HONORS = [
-  'Selected for the national Madhava Mathematics Competition (TIFR), 2019',
+  'Ranked 1st of 120 in B.Sc. Statistics, University of Mumbai, 2021',
   'TECHNOHACK 2022 hackathon, rank 3 (NMIMS Analytics Cell)',
+  'Mathtrix 19-20 mathematical relay, 1st place (Ramnarain Ruia College), 2020',
+  'National-level debate, 2nd place, 2021',
+  'Poetry recitation, 1st place (Excalibur, NMIMS), 2023',
 ];
 
-export const ABOUT =
-  'Winner of the Thane Open Snooker Championship in 2024, against the district’s top 64 players. Sports photographer: in 2023 I covered sporting events in Mumbai on a photography internship.';
+// Beyond work: the snooker win leads, beside his photo (src/assets/photos/, rendered in
+// src/pages/index.astro); then one line of interests.
+export const ABOUT = {
+  lead: 'Winner of the Thane Open Snooker Championship (September 2024), against the district’s top 64 players.',
+  photoAlt: 'Vinayak holding the Thane Open trophy beside a snooker table, with another player.',
+  caption: 'Thane Open Snooker Championship, September 2024',
+  more: 'Off the table: watch collector, fragrance addict and cricket nerd.',
+};

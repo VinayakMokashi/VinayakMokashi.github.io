@@ -9,7 +9,7 @@ export async function GET() {
   const lines = [
     `# ${SITE.name}`,
     '',
-    `> ${HERO.headline} ${HERO.sub}`,
+    `> ${SITE.description}`,
     '',
     `${HERO.availability}. ${HERO.logistics}.`,
     '',

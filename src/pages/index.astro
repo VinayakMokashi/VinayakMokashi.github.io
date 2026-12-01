@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import RunFigure from '../components/RunFigure.astro';
 import Sources from '../components/Sources.astro';
@@ -8,6 +9,9 @@ import { cardData, getClaim } from '../lib/claims.mjs';
 import { esc, dots, keepHyphens, partsHtml } from '../lib/text.mjs';
 import { SITE, RESUME } from '../data/site.mjs';
 import { HERO, TILES, ROWS, LENSES, UPCOMING, GROUPS, EXPERIENCE, EDUCATION, HONORS, ABOUT } from '../data/home.mjs';
+// Beyond work: his photo (960x1280, no EXIF). Only the optimized AVIF, WebP and JPEG versions are
+// published; the image service strips metadata.
+import snookerPhoto from '../assets/photos/snooker-thane-open-2024.jpg';
 
 const entries = await getCollection('caseStudies');
 const bySlug = new Map(entries.map((e) => [e.data.slug || e.id, e]));
@@ -117,11 +121,10 @@ const jsonLd = {
   <div class="hero-bleed" id="top">
     <section class="wrap hero" id="hero" aria-labelledby="hero-h">
       <p class="chip intro" style="--i:0"><span class="dot" aria-hidden="true"></span><span set:html={dots(keepHyphens(HERO.availability))} /></p>
-      <p class="eyebrow intro" style="--i:1">{dots(HERO.eyebrow)}</p>
+      <p class="eyebrow intro" style="--i:1" set:html={partsHtml(HERO.eyebrow)} />
       <h1 class="display" id="hero-h"><span class="visually-hidden">{HERO.headline}</span><span class="h1-words" aria-hidden="true">{words.map((w, i) => (
         <>{i > 0 && ' '}{i >= emFrom ? <em class="w" style={`--wi:${i}`}>{w}</em> : <span class="w" style={`--wi:${i}`}>{w}</span>}</>
       ))}</span></h1>
-      <p class="lede intro" style="--i:5">{HERO.sub}</p>
       <div class="cta intro" style="--i:6">
         <a class="btn btn-primary" href="#work"><span>See the work</span><svg class="i" aria-hidden="true"><use href="#i-arrow-d"></use></svg></a>
         {RESUME && <a class="btn btn-secondary" href={RESUME}>Résumé (PDF)</a>}
@@ -282,8 +285,26 @@ const jsonLd = {
       <header class="sec-head" data-reveal>
         <h2 id="about-h">Beyond work</h2>
       </header>
-      <div class="sec-body">
-        <p class="about" data-reveal>{ABOUT}</p>
+      <div class="sec-body about-body">
+        <div class="about-feature">
+          <p class="about-lead" data-reveal>{ABOUT.lead}</p>
+          <figure class="about-photo" data-reveal>
+            <div class="about-frame">
+              <Picture
+                src={snookerPhoto}
+                formats={['avif', 'webp']}
+                fallbackFormat="jpg"
+                widths={[360, 540, 720, 960]}
+                sizes="(min-width: 1200px) 360px, (min-width: 950px) 380px, (min-width: 690px) 40vw, (min-width: 460px) 420px, calc(100vw - 32px)"
+                alt={ABOUT.photoAlt}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>{ABOUT.caption}</figcaption>
+          </figure>
+          <p class="about-more" data-reveal>{ABOUT.more}</p>
+        </div>
       </div>
     </div>
   </section>

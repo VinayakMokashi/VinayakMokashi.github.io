@@ -1,6 +1,7 @@
 // Renders public/og.png (1200x630), the link-preview image, in the site's dark theme with its own
 // fonts (Source Serif 4 and IBM Plex Mono, inlined from node_modules). The text comes from
-// src/data/home.mjs. It needs a local Google Chrome (headless); nothing is fetched from the network.
+// src/data/home.mjs: the name and role line, then the headline. It needs a local Google Chrome
+// (headless); nothing is fetched from the network.
 // Run after a copy or design change: node scripts/make-og.mjs   (set CHROME=<path> if needed)
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -38,15 +39,14 @@ body { position: relative; background: #100F0D; color: #ECE6DB; font-family: 'So
 body::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 62% 58% at 80% 26%, rgba(232, 184, 109, 0.1), transparent 72%); }
 .page { position: absolute; inset: 70px 80px 62px; display: flex; flex-direction: column; }
 .kicker { font: 500 21px/1.4 'IBM Plex Mono', monospace; letter-spacing: 0.09em; text-transform: uppercase; color: #9D9588; }
-h1 { margin: 34px 0 0; max-width: 1040px; font-weight: 400; font-size: 74px; line-height: 1.04; letter-spacing: -0.024em; }
+/* The headline sits midway between the role line and the footer. */
+h1 { margin: auto 0; max-width: 1040px; font-weight: 400; font-size: 80px; line-height: 1.04; letter-spacing: -0.024em; text-wrap: balance; }
 h1 em { letter-spacing: -0.018em; }
-.sub { margin: 32px 0 0; max-width: 940px; font-size: 28px; line-height: 1.45; color: #C8C0B3; }
-.foot { margin-top: auto; padding-top: 22px; border-top: 1px solid rgba(232, 184, 109, 0.5); display: flex; justify-content: space-between; font: 400 22px/1 'IBM Plex Mono', monospace; color: #C8C0B3; }
+.foot { margin-top: 0; padding-top: 22px; border-top: 1px solid rgba(232, 184, 109, 0.5); display: flex; justify-content: space-between; font: 400 22px/1 'IBM Plex Mono', monospace; color: #C8C0B3; }
 .cites { font-weight: 500; color: #E8B86D; }
 </style></head><body><div class="page">
 <p class="kicker">${esc(HERO.eyebrow)}</p>
 <h1>${head}</h1>
-<p class="sub">${esc(HERO.sub)}</p>
 <p class="foot"><span>vinayakmokashi.github.io</span><span class="cites">[1] [2] [3]</span></p>
 </div></body></html>`;
 

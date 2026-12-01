@@ -5652,8 +5652,8 @@
    "id": "profile.brown-ms",
    "project": "profile",
    "status": "self-reported",
-   "statement": "Brown University, MS Data Science, Aug 2025 – Dec 2027, GPA 4.0",
-   "value": "GPA 4.0",
+   "statement": "Brown University, MS Data Science, Aug 2025 – Dec 2027 (expected), GPA 4.0/4.0",
+   "value": "GPA 4.0/4.0",
    "details": [],
    "caveats": [],
    "source": {
@@ -5663,14 +5663,14 @@
     "links": []
    },
    "evidence_grade": "self-reported",
-   "checked": "2026-11-29"
+   "checked": "2026-12-01"
   },
   {
    "id": "profile.nmims-msc",
    "project": "profile",
    "status": "self-reported",
-   "statement": "NMIMS, M.Sc. Applied Statistics & Analytics, 2021–23, GPA 4.0 (US equivalent)",
-   "value": "4.0 (US equivalent)",
+   "statement": "SVKM's NMIMS, Mumbai, M.Sc. Applied Statistics & Analytics, 2021–2023, GPA 4.0/4.0 (US equivalent)",
+   "value": "GPA 4.0/4.0 (US equivalent)",
    "details": [],
    "caveats": [],
    "source": {
@@ -5680,14 +5680,14 @@
     "links": []
    },
    "evidence_grade": "self-reported",
-   "checked": "2026-11-29"
+   "checked": "2026-12-01"
   },
   {
    "id": "profile.mumbai-bsc",
    "project": "profile",
    "status": "self-reported",
-   "statement": "University of Mumbai, B.Sc. Statistics: ranked 1st of 120, CGPA 10/10",
-   "value": "1st of 120; CGPA 10/10",
+   "statement": "University of Mumbai, B.Sc. Statistics, 2018–2021, GPA 4.0/4.0 (US equivalent)",
+   "value": "GPA 4.0/4.0 (US equivalent)",
    "details": [],
    "caveats": [],
    "source": {
@@ -5697,14 +5697,14 @@
     "links": []
    },
    "evidence_grade": "self-reported",
-   "checked": "2026-11-29"
+   "checked": "2026-12-01"
   },
   {
-   "id": "profile.madhava",
+   "id": "profile.bsc-rank",
    "project": "profile",
    "status": "self-reported",
-   "statement": "Selected for the national Madhava Mathematics Competition (TIFR), 2019",
-   "value": "selected, 2019",
+   "statement": "Ranked 1st of 120 in B.Sc. Statistics, University of Mumbai, 2021",
+   "value": "1st of 120, 2021",
    "details": [],
    "caveats": [],
    "source": {
@@ -5714,7 +5714,7 @@
     "links": []
    },
    "evidence_grade": "self-reported",
-   "checked": "2026-11-29"
+   "checked": "2026-12-01"
   },
   {
    "id": "profile.technohack",
@@ -5734,6 +5734,57 @@
    "checked": "2026-11-29"
   },
   {
+   "id": "profile.mathtrix",
+   "project": "profile",
+   "status": "self-reported",
+   "statement": "Mathtrix 19-20 mathematical relay (Ramnarain Ruia College): 1st place, Jan 2020",
+   "value": "1st place, Jan 2020",
+   "details": [],
+   "caveats": [],
+   "source": {
+    "repo": "",
+    "commit": "",
+    "paths": [],
+    "links": []
+   },
+   "evidence_grade": "self-reported",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "profile.debate",
+   "project": "profile",
+   "status": "self-reported",
+   "statement": "National-level debate: 2nd place, Mar 2021",
+   "value": "2nd place, Mar 2021",
+   "details": [],
+   "caveats": [],
+   "source": {
+    "repo": "",
+    "commit": "",
+    "paths": [],
+    "links": []
+   },
+   "evidence_grade": "self-reported",
+   "checked": "2026-12-01"
+  },
+  {
+   "id": "profile.poetry-recitation",
+   "project": "profile",
+   "status": "self-reported",
+   "statement": "Poetry recitation at Excalibur (NMIMS): 1st place, Mar 2023",
+   "value": "1st place, Mar 2023",
+   "details": [],
+   "caveats": [],
+   "source": {
+    "repo": "",
+    "commit": "",
+    "paths": [],
+    "links": []
+   },
+   "evidence_grade": "self-reported",
+   "checked": "2026-12-01"
+  },
+  {
    "id": "profile.snooker",
    "project": "profile",
    "status": "self-reported",
@@ -5751,11 +5802,11 @@
    "checked": "2026-11-29"
   },
   {
-   "id": "profile.photography",
+   "id": "profile.interests",
    "project": "profile",
    "status": "self-reported",
-   "statement": "Photography internship, Aug 2023: covered sporting events in Mumbai",
-   "value": "internship, Aug 2023",
+   "statement": "Interests outside work: watch collector, fragrance addict, cricket nerd",
+   "value": "watches, fragrances, cricket",
    "details": [],
    "caveats": [],
    "source": {
@@ -5765,7 +5816,7 @@
     "links": []
    },
    "evidence_grade": "self-reported",
-   "checked": "2026-11-29"
+   "checked": "2026-12-01"
   },
   {
    "id": "profile.availability",
