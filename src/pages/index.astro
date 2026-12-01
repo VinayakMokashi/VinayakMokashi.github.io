@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import RunFigure from '../components/RunFigure.astro';
 import Sources from '../components/Sources.astro';
@@ -12,6 +12,8 @@ import { HERO, TILES, ROWS, LENSES, UPCOMING, GROUPS, EXPERIENCE, EDUCATION, HON
 // Beyond work: his photo (960x1280, no EXIF). Only the optimized AVIF, WebP and JPEG versions are
 // published; the image service strips metadata.
 import snookerPhoto from '../assets/photos/snooker-thane-open-2024.jpg';
+// His profile photo (from his GitHub avatar, cropped to 256x256, no metadata).
+import profilePhoto from '../assets/photos/profile.jpg';
 
 const entries = await getCollection('caseStudies');
 const bySlug = new Map(entries.map((e) => [e.data.slug || e.id, e]));
@@ -113,6 +115,7 @@ const jsonLd = {
       { '@type': 'CollegeOrUniversity', name: "SVKM's NMIMS" },
       { '@type': 'CollegeOrUniversity', name: 'University of Mumbai' },
     ],
+    image: new URL((await getImage({ src: profilePhoto, width: 256, format: 'jpg' })).src, Astro.site).toString(),
     sameAs: [SITE.github, SITE.linkedin],
   },
 };
@@ -120,8 +123,13 @@ const jsonLd = {
 <Base evidence={evidence} jsonLd={jsonLd} home>
   <div class="hero-bleed" id="top">
     <section class="wrap hero" id="hero" aria-labelledby="hero-h">
-      <p class="chip intro" style="--i:0"><span class="dot" aria-hidden="true"></span><span set:html={dots(keepHyphens(HERO.availability))} /></p>
-      <p class="eyebrow intro" style="--i:1" set:html={partsHtml(HERO.eyebrow)} />
+      <div class="hero-id">
+        <Picture src={profilePhoto} formats={['avif', 'webp']} widths={[104, 208, 256]} sizes="104px" width={104} height={104} loading="eager" fetchpriority="high" alt="Portrait of Vinayak Mokashi" class="hero-avatar intro" style="--i:0" />
+        <div class="hero-id-text">
+          <p class="chip intro" style="--i:0"><span class="dot" aria-hidden="true"></span><span set:html={partsHtml(HERO.availability, 28)} /></p>
+          <p class="eyebrow intro" style="--i:1" set:html={partsHtml(HERO.eyebrow)} />
+        </div>
+      </div>
       <h1 class="display" id="hero-h"><span class="visually-hidden">{HERO.headline}</span><span class="h1-words" aria-hidden="true">{words.map((w, i) => (
         <>{i > 0 && ' '}{i >= emFrom ? <em class="w" style={`--wi:${i}`}>{w}</em> : <span class="w" style={`--wi:${i}`}>{w}</span>}</>
       ))}</span></h1>

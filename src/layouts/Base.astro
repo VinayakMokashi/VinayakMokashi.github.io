@@ -5,6 +5,8 @@
 // known by then (without it, transitions into some pages were skipped as "opt-in disabled").
 import cssHref from '../styles/global.css?url';
 import { SITE, RESUME } from '../data/site.mjs';
+import { Image } from 'astro:assets';
+import profilePhoto from '../assets/photos/profile.jpg';
 import EvidenceLayer from '../components/EvidenceLayer.astro';
 import AskSlot from '../components/AskSlot.astro';
 // Preloaded so the first paint uses the real fonts (the same files global.css loads).
@@ -97,7 +99,7 @@ const lastVerified = latestChecked
 
     <header class="site-header">
       <div class="wrap head-row">
-        <a class="brand" href="/">{SITE.name}</a>
+        <a class="brand" href="/"><Image src={profilePhoto} width={30} height={30} densities={[1, 2, 3]} alt="" loading="eager" class="brand-avatar" />{SITE.name}</a>
         <nav class="nav" aria-label="Primary">
           <a href={hrefHome('#work')} aria-current={section === 'work' ? 'true' : undefined}><span class="u">Work</span></a>
           <a href={hrefHome('#experience')}><span class="u">Experience</span></a>
