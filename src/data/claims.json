@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "claims": [
   {
    "id": "filings.heldout-correctness",
@@ -3461,16 +3461,16 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_XGB.ipynb:13294-13304 (In [5] output, AGGREGATE RESULTS)",
      "src/Finals_XGB.ipynb:2986,5561,8136,10711,13286 (In [5] output, one test score per seed)",
-     "README.md:83"
+     "README.md:81"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L13294-L13304",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L2986",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L83"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L81"
     ]
    },
    "evidence_grade": "logged-output",
@@ -3494,20 +3494,20 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_XGB.ipynb:432-435 (In [5] output, baseline)",
      "src/Finals_XGB.ipynb:13303",
      "src/Finals_XGB.ipynb:422 (In [5] output: Data splits)",
      "src/Global_Feature_Importance_XGB.ipynb:469-477 (In [5] output, test class counts)",
-     "README.md:87"
+     "README.md:85"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L432-L435",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L13303",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L422",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L469-L477",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L87"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L85"
     ]
    },
    "evidence_grade": "logged-output",
@@ -3526,16 +3526,16 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_XGB.ipynb:13298",
      "src/Finals_XGB.ipynb:13303",
-     "README.md:93"
+     "README.md:91"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L13298",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L13303",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L93"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L91"
     ]
    },
    "evidence_grade": "derived",
@@ -3558,16 +3558,16 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_SVM.ipynb:5274-5284 (In [5] output, AGGREGATE RESULTS)",
      "src/Finals_SVM.ipynb:1362,2340,3312,4282,5260 (In [5] output, per-seed winners)",
-     "README.md:85"
+     "README.md:83"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_SVM.ipynb?plain=1#L5274-L5284",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_SVM.ipynb?plain=1#L1362",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L85"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L83"
     ]
    },
    "evidence_grade": "logged-output",
@@ -3592,14 +3592,14 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_RF.ipynb:5107-5117 (In [5] output, AGGREGATE RESULTS)",
-     "README.md:84"
+     "README.md:82"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_RF.ipynb?plain=1#L5107-L5117",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L84"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L82"
     ]
    },
    "evidence_grade": "logged-output",
@@ -3623,14 +3623,14 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_LogisticRegression.ipynb:5138-5161 (In [5] output, AGGREGATE RESULTS)",
-     "README.md:86"
+     "README.md:84"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_LogisticRegression.ipynb?plain=1#L5138-L5161",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L86"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L84"
     ]
    },
    "evidence_grade": "logged-output",
@@ -3650,14 +3650,14 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_XGB.ipynb:14036-14044 (In [9] output)",
-     "README.md:83"
+     "README.md:81"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L14036-L14044",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L83"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L81"
     ]
    },
    "evidence_grade": "logged-output",
@@ -3676,14 +3676,14 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_SVM.ipynb:6615-6623 (In [12] output)",
-     "README.md:85"
+     "README.md:83"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_SVM.ipynb?plain=1#L6615-L6623",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L85"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L83"
     ]
    },
    "evidence_grade": "logged-output",
@@ -3702,14 +3702,14 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_RF.ipynb:5754-5761 (In [9] output)",
-     "README.md:84"
+     "README.md:82"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_RF.ipynb?plain=1#L5754-L5761",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L84"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L82"
     ]
    },
    "evidence_grade": "logged-output",
@@ -3728,14 +3728,14 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_LogisticRegression.ipynb:5733-5740 (In [9] output)",
-     "README.md:86"
+     "README.md:84"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_LogisticRegression.ipynb?plain=1#L5733-L5740",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L86"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L84"
     ]
    },
    "evidence_grade": "logged-output",
@@ -3754,16 +3754,16 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_XGB.ipynb:14040-14041",
      "src/Finals_RF.ipynb:5757-5758",
-     "README.md:93"
+     "README.md:91"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L14040-L14041",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_RF.ipynb?plain=1#L5757-L5758",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L93"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L91"
     ]
    },
    "evidence_grade": "derived",
@@ -3782,7 +3782,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_XGB.ipynb:13756-13762 (In [6] output)",
      "src/Finals_XGB.ipynb:14036-14039 (In [9] output)",
@@ -3809,14 +3809,14 @@
    "caveats": [],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_XGB.ipynb:2975,5550,8125,10700,13275 (In [5] output, one line per seed)",
-     "README.md:91"
+     "README.md:89"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L2975",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L91"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L89"
     ]
    },
    "evidence_grade": "logged-output",
@@ -3836,7 +3836,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Global_Feature_Importance_XGB.ipynb:545-557 (In [5] output, classification report)",
      "src/Global_Feature_Importance_XGB.ipynb:563,565 (In [5] output, confusion matrix rows)"
@@ -3861,7 +3861,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Global_Feature_Importance_XGB.ipynb:545-557 (In [5] output, classification report)",
      "src/Global_Feature_Importance_XGB.ipynb:564 (True Euthanasia row)"
@@ -3886,7 +3886,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Global_Feature_Importance_XGB.ipynb:528 (In [5] output, trees)",
      "src/Global_Feature_Importance_XGB.ipynb:540-543 (In [5] output)"
@@ -3925,7 +3925,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_XGB.ipynb:454-13275 (In [5] output, '[k/180] Testing' lines)"
     ],
@@ -3948,7 +3948,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_XGB.ipynb:13298-13299",
      "src/Finals_RF.ipynb:5111-5112",
@@ -3975,7 +3975,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Global_Feature_Importance_XGB.ipynb:495-501 (In [5] output)",
      "src/Finals_XGB.ipynb:438-443 (In [5] output, seed 1)",
@@ -4010,16 +4010,16 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Global_Feature_Importance_XGB.ipynb:1243-1265 (In [9] output)",
      "figures/permutation_importance_plot.png",
-     "README.md:104"
+     "README.md:102"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L1243-L1265",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/figures/permutation_importance_plot.png",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L104"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L102"
     ]
    },
    "evidence_grade": "logged-output",
@@ -4038,18 +4038,18 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Global_Feature_Importance_XGB.ipynb:1817-1839 (In [11] output)",
      "src/Global_Feature_Importance_XGB.ipynb:1507-1529 (In [10] output, XGBoost total gain)",
      "figures/global_shap_importance.png",
-     "README.md:104"
+     "README.md:102"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L1817-L1839",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L1507-L1529",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/figures/global_shap_importance.png",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L104"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L102"
     ]
    },
    "evidence_grade": "logged-output",
@@ -4067,18 +4067,18 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_XGB.ipynb:326 (In [2] source: df.sample)",
      "src/Finals_XGB.ipynb:347-354 (In [3] output: the sample's class counts)",
      "src/Finals_XGB.ipynb:422 (In [5] output: Data splits)",
-     "README.md:71"
+     "README.md:69"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L326",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L347-L354",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L422",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L71"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L69"
     ]
    },
    "evidence_grade": "logged-output",
@@ -4096,14 +4096,14 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Exploration.ipynb:1256 (pre-fix output; raw file: search '[135206 rows x 14 columns]') (at dc44a54)",
-     "README.md:73"
+     "README.md:71"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/dc44a54/src/Exploration.ipynb",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L73"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L71"
     ]
    },
    "evidence_grade": "logged-output",
@@ -4122,18 +4122,18 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Exploration.ipynb:1396 (In [20] output; raw file: search '[145471 rows x 14 columns]')",
      "src/Data_Extraction.ipynb:1632 (In [45] output)",
      "README.md:27",
-     "data/README.md:18"
+     "data/README.md:17"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/eec3ea2/src/Exploration.ipynb",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/9a6b7c7/src/Exploration.ipynb",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L1632",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L27",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/data/README.md?plain=1#L18"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/data/README.md?plain=1#L17"
     ]
    },
    "evidence_grade": "logged-output",
@@ -4149,16 +4149,16 @@
    "caveats": [],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_XGB.ipynb:422 (In [5] output: Data splits)",
      "src/Finals_XGB.ipynb:387 (pre-fix output: Data splits) (at dc44a54, raw file)",
-     "README.md:71"
+     "README.md:69"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L422",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/dc44a54/src/Finals_XGB.ipynb",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L71"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L69"
     ]
    },
    "evidence_grade": "logged-output",
@@ -4177,7 +4177,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_XGB.ipynb:451,3026,5601,8176,10751 (In [5] output)",
      "src/Global_Feature_Importance_XGB.ipynb:513 (In [5] output)",
@@ -4205,7 +4205,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Data_Extraction.ipynb:1310 (In [34] output)"
     ],
@@ -4228,7 +4228,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Data_Extraction.ipynb:972 (In [27] output, earliest intake)",
      "src/Data_Extraction.ipynb:508 (In [19] output)",
@@ -4256,15 +4256,15 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
-     "README.md:73",
+     "README.md:71",
      "src/Data_Extraction.ipynb:1310 (In [34] output: 145,603 merged rows)",
      "src/Data_Extraction.ipynb:1313 (pre-fix output: (135235, 12)) (at dc44a54, raw file)",
      "src/Data_Extraction.ipynb (pre-fix filter code) (at 38ac3ad, raw file)"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L73",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L71",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L1310",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/dc44a54/src/Data_Extraction.ipynb",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/38ac3ad/src/Data_Extraction.ipynb"
@@ -4285,13 +4285,13 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Exploration.ipynb:568-573 (In [12] output; raw file: search '73086')",
      "src/Exploration.ipynb:484-489 (pre-fix output; raw file: search '65225') (at dc44a54)"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/eec3ea2/src/Exploration.ipynb",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/9a6b7c7/src/Exploration.ipynb",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/dc44a54/src/Exploration.ipynb"
     ]
    },
@@ -4311,17 +4311,17 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Data_Extraction.ipynb:1594-1602 (In [44] source)",
-     "README.md:73",
+     "README.md:71",
      "git log main (dc44a54, 28 Nov 2026; eec3ea2, 30 Nov 2026)",
      "src/Data_Extraction.ipynb:17 (In [1] metadata: started 2026-11-28T11:00:25Z, the re-run's first cell)",
      "src/Finals_LogisticRegression.ipynb:5812 (In [10] metadata: finished 2026-11-30T17:20:36Z, the re-run's last cell)"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L1594-L1602",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L73",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L71",
      null,
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L17",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_LogisticRegression.ipynb?plain=1#L5812"
@@ -4343,7 +4343,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Data_Extraction.ipynb:1403 (In [38] output)"
     ],
@@ -4367,17 +4367,17 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Data_Extraction.ipynb:1365 (In [36] comment)",
      "README.md:18",
-     "README.md:106",
+     "README.md:104",
      "data/Dataset Description.txt:43"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Data_Extraction.ipynb?plain=1#L1365",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L18",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L106",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L104",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/data/Dataset%20Description.txt#L43"
     ]
    },
@@ -4396,7 +4396,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Data_Extraction.ipynb:1604-1608 (In [44] source)",
      "src/Data_Extraction.ipynb:1628-1632 (In [45] output)",
@@ -4428,7 +4428,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_LogisticRegression.ipynb:408",
      "src/Finals_SVM.ipynb:408-409",
@@ -4457,7 +4457,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Global_Feature_Importance_XGB.ipynb:428-429 (In [5] output)",
      "README.md:27"
@@ -4484,7 +4484,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Global_Feature_Importance_XGB.ipynb:469-477 (In [5] output)",
      "src/Exploration.ipynb:568-573 (In [12] output; raw file: search '73086')",
@@ -4492,8 +4492,8 @@
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Global_Feature_Importance_XGB.ipynb?plain=1#L469-L477",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/eec3ea2/src/Exploration.ipynb",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/eec3ea2/src/Exploration.ipynb"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/9a6b7c7/src/Exploration.ipynb",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/9a6b7c7/src/Exploration.ipynb"
     ]
    },
    "evidence_grade": "logged-output",
@@ -4512,7 +4512,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "report/data1030_report.pdf p.11",
      "report/data1030_report.pdf p.16 (Outlook)",
@@ -4540,7 +4540,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "git log main (38ac3ad, 12 Jul 2026; dc44a54, 28 Nov 2026; eec3ea2, 30 Nov 2026)",
      "src/Data_Extraction.ipynb:17 (In [1] metadata: started 2026-11-28T11:00:25Z, the re-run's first cell)",
@@ -4567,7 +4567,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_XGB.ipynb:404-405 (In [5] output)",
      "src/Finals_XGB.ipynb:13562-13567 (In [5] source: train_test_split with stratify and shuffle=True)"
@@ -4592,7 +4592,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "README.md:7",
      "report/data1030_report.pdf p.1"
@@ -4622,16 +4622,16 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
-     "README.md:93",
+     "README.md:91",
      "src/Finals_XGB.ipynb:13298",
      "src/Finals_RF.ipynb:5111",
      "src/Finals_SVM.ipynb:5278",
      "src/Finals_XGB.ipynb:13303"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L93",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L91",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L13298",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_RF.ipynb?plain=1#L5111",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_SVM.ipynb?plain=1#L5278",
@@ -4658,13 +4658,13 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
-     "README.md:93",
+     "README.md:91",
      "src/Finals_XGB.ipynb:13497-13505 (In [5] source: early_stopping_rounds and eval_set)"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L93",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L91",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L13497-L13505"
     ]
    },
@@ -4688,14 +4688,14 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
-     "README.md:95",
+     "README.md:93",
      "src/Finals_LogisticRegression.ipynb:5310 (In [5] source: max_iter=1000)",
      "src/Finals_LogisticRegression.ipynb (In [5] output: ConvergenceWarning lines)"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L95",
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L93",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_LogisticRegression.ipynb?plain=1#L5310",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_LogisticRegression.ipynb"
     ]
@@ -4720,16 +4720,16 @@
    ],
    "source": {
     "repo": "VinayakMokashi/shelter-outcome-prediction",
-    "commit": "eec3ea2",
+    "commit": "9a6b7c7",
     "paths": [
      "src/Finals_XGB.ipynb:1499-1508 (pre-fix output, AGGREGATE RESULTS) (at dc44a54, raw file)",
      "src/Finals_XGB.ipynb:13294-13304 (In [5] output, AGGREGATE RESULTS)",
-     "README.md:73"
+     "README.md:71"
     ],
     "links": [
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/raw/dc44a54/src/Finals_XGB.ipynb",
      "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/src/Finals_XGB.ipynb?plain=1#L13294-L13304",
-     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L73"
+     "https://github.com/VinayakMokashi/shelter-outcome-prediction/blob/main/README.md?plain=1#L71"
     ]
    },
    "evidence_grade": "logged-output",
