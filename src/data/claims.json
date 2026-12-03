@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02",
+ "generated": "2026-12-04",
  "claims": [
   {
    "id": "filings.heldout-correctness",
@@ -29,26 +29,33 @@
     "Judged by Qwen3.8 27B on Cerebras with rubric prompt 2; the rubric counts figures as equal within 1% or at the reference's precision, reading figure distances computed in code",
     "Judge validated against 41 labels from a Claude model, not a person",
     "Percentile bootstrap (10,000 resamples); the exact Clopper-Pearson interval for 34/50 is 0.53–0.80",
-    "One run of each system; systems as built at commit fb4158f"
+    "One run of each system; systems as built at commit fb4158f. The live service has since taken the code fixes of 3 Dec 2026 (deployed as a3a25d6); the test split is spent, so later changes are measured on dev and in the scheduled evaluation",
+    "Judged before the 3 Dec 2026 fixes to how the judge's code reads and compares figures (signs kept, '$1.5B' read whole, a percentage scaled only the way a fraction is written, the numbers of forms, notes and pages left out); the test split was not judged again"
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "eval/results/correctness/copilot-v2--qwen-3.8-27b-p2/test/summary.md:7",
      "eval/results/correctness/copilot-v2--qwen-3.8-27b-p2/test/summary.json:15",
      "eval/results/correctness/doc-agent-v4-cerebras--qwen-3.8-27b-p2/test/summary.md:7",
-     "docs/eval/financebench-test.md:94"
+     "docs/eval/financebench-test.md:94",
+     "docs/decisions/0014-answer-judge.md:25",
+     "docs/eval/financebench-test.md:119",
+     "docs/BUILD_LOG.md (its 2026-12-03 entry)"
     ],
     "links": [
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/results/correctness/copilot-v2--qwen-3.8-27b-p2/test/summary.md?plain=1#L7",
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/results/correctness/copilot-v2--qwen-3.8-27b-p2/test/summary.json#L15",
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/results/correctness/doc-agent-v4-cerebras--qwen-3.8-27b-p2/test/summary.md?plain=1#L7",
-     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/eval/financebench-test.md?plain=1#L94"
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/eval/financebench-test.md?plain=1#L94",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/decisions/0014-answer-judge.md?plain=1#L25",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/eval/financebench-test.md?plain=1#L119",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/BUILD_LOG.md"
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.heldout-baseline",
@@ -63,12 +70,12 @@
     }
    ],
    "caveats": [
-    "Same judge and providers as the copilot run",
+    "Same judge and providers as the copilot run, and likewise judged before the 3 Dec 2026 fixes to how the judge's code reads and compares figures (see filings.heldout-correctness)",
     "A tuned single-agent RAG baseline, not a naive one"
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "eval/results/correctness/doc-agent-v4-cerebras--qwen-3.8-27b-p2/test/summary.md:7",
      "eval/results/correctness/doc-agent-v4-cerebras--qwen-3.8-27b-p2/test/summary.json:15"
@@ -79,7 +86,7 @@
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.heldout-paired",
@@ -99,11 +106,12 @@
    ],
    "caveats": [
     "The paired test is stated in the eval report, not in a committed result file; it was reproduced exactly from the two committed items.jsonl files with the repo's paired_test (seed 0, 10,000 sign flips, ids sorted as compare_runs does)",
-    "Exact sign test on 4 vs 3 discordant questions also gives p = 1.0"
+    "Exact sign test on 4 vs 3 discordant questions also gives p = 1.0",
+    "Both runs were judged before the 3 Dec 2026 fixes to how the judge's code reads and compares figures (see filings.heldout-correctness)"
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "docs/eval/financebench-test.md:94",
      "docs/eval/financebench-test.md:40",
@@ -120,7 +128,7 @@
     ]
    },
    "evidence_grade": "derived",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.heldout-split",
@@ -140,7 +148,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "eval/financebench/splits.json:21-56",
      "eval/financebench/splits.json:113",
@@ -153,7 +161,7 @@
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.heldout-figure-questions",
@@ -178,11 +186,12 @@
    "caveats": [
     "'Correct' means the judge's verdict with figures within 1% or equal at the reference's precision, not an exact match",
     "4 gained, 1 lost; exact sign test p = 0.375",
-    "All 17 were routed to the data agent (SQL over XBRL facts)"
+    "All 17 were routed to the data agent (SQL over XBRL facts)",
+    "Judged before the 3 Dec 2026 fixes to how the judge's code reads and compares figures (see filings.heldout-correctness)"
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "eval/results/correctness/copilot-v2--qwen-3.8-27b-p2/test/summary.md:16",
      "eval/results/correctness/doc-agent-v4-cerebras--qwen-3.8-27b-p2/test/summary.md:16",
@@ -195,13 +204,13 @@
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.heldout-faithfulness",
    "project": "filings-research-copilot",
    "status": "verified",
-   "statement": "On the 27 answered doc and hybrid held-out questions, 0.74 (0.56–0.89) of the copilot's answers had every sentence supported by the pages they cite, against 0.56 (0.37–0.74) for the doc agent alone on the same questions: +0.19 (+0.04 to +0.33), p = 0.06; 5 questions favoured the copilot and none the baseline.",
+   "statement": "On the 27 answered doc and hybrid held-out questions, 0.74 (0.56–0.89) of the copilot's answers had every sentence supported by the sources they cite, against 0.56 (0.37–0.74) for the doc agent alone on the same questions: +0.19 (+0.04 to +0.33), p = 0.06; 5 questions favoured the copilot and none the baseline.",
    "value": "0.74 [0.56–0.89] vs 0.56 [0.37–0.74], n = 27, p = 0.06",
    "details": [
     {
@@ -217,58 +226,68 @@
     "Derived by joining committed faithfulness items with route items; the committed all-answer summary reads 0.447 over 47 because SQL answers score 0",
     "The bootstrap interval of the difference excludes zero, but with only 5 discordant questions the smallest possible two-sided sign/permutation p is 0.0625",
     "7 of the 27 copilot text answers still had at least one unsupported sentence",
-    "Model-judged (Qwen3.8 27B, faithfulness prompt 1)"
+    "Model-judged (Qwen3.8 27B, faithfulness prompt 1). Since 3 Dec 2026 the check is prompt 2, which lists each calculation by id with its full value and no longer folds an uncited sentence into a cited one (folding could only raise 'faithful'); the committed test results are prompt 1's",
+    "The 27 are the answers routed to doc or hybrid; counted as dev's 55 were, with the one answer the data agent handed on to the doc agent, test has 28: 0.75 against 0.57, +0.179 (+0.036 to +0.321), p = 0.067"
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "docs/eval/financebench-test.md:75",
      "docs/eval/financebench-test.md:108",
      "eval/results/faithfulness/copilot-v2--qwen-3.8-27b-f1/test/items.jsonl",
      "eval/results/faithfulness/doc-agent-v4-cerebras--qwen-3.8-27b-f1/test/items.jsonl",
-     "eval/results/copilot/copilot-v2/test/items.jsonl"
+     "eval/results/copilot/copilot-v2/test/items.jsonl",
+     "docs/eval/financebench-test.md:71",
+     "docs/concepts/validator-loop.md:33"
     ],
     "links": [
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/eval/financebench-test.md?plain=1#L75",
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/eval/financebench-test.md?plain=1#L108",
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/results/faithfulness/copilot-v2--qwen-3.8-27b-f1/test/items.jsonl",
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/results/faithfulness/doc-agent-v4-cerebras--qwen-3.8-27b-f1/test/items.jsonl",
-     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/results/copilot/copilot-v2/test/items.jsonl"
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/results/copilot/copilot-v2/test/items.jsonl",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/eval/financebench-test.md?plain=1#L71",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/concepts/validator-loop.md?plain=1#L33"
     ]
    },
    "evidence_grade": "derived",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.dev-faithfulness",
    "project": "filings-research-copilot",
    "status": "verified",
-   "statement": "On dev, 0.82 (0.71–0.91) of the copilot's 55 doc and hybrid answers were fully supported by their cited pages, against 0.49 for the doc agent alone (18 questions for, 0 against; p = 0.0001).",
+   "statement": "On dev, 0.82 (0.71–0.91) of the copilot's 55 doc and hybrid answers were fully supported by their cited sources, against 0.49 for the doc agent alone (18 questions for, 0 against; p = 0.0001).",
    "value": "0.82 [0.71–0.91] vs 0.49, n = 55",
    "details": [],
    "caveats": [
-    "Dev split, where the validator and v2 rules were developed, so optimistic; held out the gap shrank to 0.74 vs 0.56",
-    "Includes the 4 questions handed on from the data agent"
+    "Dev split, where the validator and v2 rules were developed, so optimistic; held out the gap shrank to 0.74 vs 0.56 (n = 27, answers routed to doc or hybrid), or 0.75 vs 0.57 (n = 28) counted as dev's 55 are, with the one handed-on answer",
+    "Includes the 4 questions handed on from the data agent",
+    "Model-judged (Qwen3.8 27B, faithfulness prompt 1); since 3 Dec 2026 the check is prompt 2, which no longer folds an uncited sentence into a cited one (folding could only raise 'faithful'); this run keeps its prompt-1 result"
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "README.md:35",
      "docs/eval/copilot-v2.md (Faithfulness)",
      "eval/results/faithfulness/copilot-v2--qwen-3.8-27b-f1/dev/items.jsonl",
-     "eval/results/copilot/copilot-v2/dev/items.jsonl"
+     "eval/results/copilot/copilot-v2/dev/items.jsonl",
+     "docs/eval/financebench-test.md:71",
+     "docs/eval/copilot-v2.md:24"
     ],
     "links": [
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/README.md?plain=1#L35",
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/eval/copilot-v2.md",
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/results/faithfulness/copilot-v2--qwen-3.8-27b-f1/dev/items.jsonl",
-     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/results/copilot/copilot-v2/dev/items.jsonl"
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/results/copilot/copilot-v2/dev/items.jsonl",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/eval/financebench-test.md?plain=1#L71",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/eval/copilot-v2.md?plain=1#L24"
     ]
    },
    "evidence_grade": "derived",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.eval-method",
@@ -278,24 +297,27 @@
    "value": "within 1%; 95% bootstrap, 10,000 resamples",
    "details": [],
    "caveats": [
-    "Percentile bootstrap runs slightly narrow at n = 50 compared with exact binomial intervals"
+    "Percentile bootstrap runs slightly narrow at n = 50 compared with exact binomial intervals",
+    "Every correctness result cited for this project (runs to 29 Nov 2026) was judged before 3 Dec 2026, when the judge's figure comparison began keeping signs, scaling a percentage only the way a fraction is written, reading \"$1.5B\" whole and leaving out form, note and page numbers"
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "src/copilot/eval/judge.py:48-49",
      "src/copilot/eval/stats.py:29-30",
-     "eval/results/correctness/copilot-v2--qwen-3.8-27b-p2/test/summary.md:3"
+     "eval/results/correctness/copilot-v2--qwen-3.8-27b-p2/test/summary.md:3",
+     "docs/decisions/0014-answer-judge.md:25"
     ],
     "links": [
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/src/copilot/eval/judge.py#L48-L49",
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/src/copilot/eval/stats.py#L29-L30",
-     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/results/correctness/copilot-v2--qwen-3.8-27b-p2/test/summary.md?plain=1#L3"
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/results/correctness/copilot-v2--qwen-3.8-27b-p2/test/summary.md?plain=1#L3",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/decisions/0014-answer-judge.md?plain=1#L25"
     ]
    },
    "evidence_grade": "derived",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.exact-interval",
@@ -305,22 +327,24 @@
    "value": "±0.13; exact 0.53–0.80 for 34/50",
    "details": [],
    "caveats": [
-    "Computed from the logged count (34/50) with the repo's own exact_interval (beta quantiles): 0.53301–0.80480"
+    "Computed from the logged count (34/50) with the repo's own exact_interval (Clopper-Pearson, bounds found by bisection): 0.53301–0.80480"
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "README.md:84",
-     "eval/results/correctness/copilot-v2--qwen-3.8-27b-p2/test/summary.json:15"
+     "eval/results/correctness/copilot-v2--qwen-3.8-27b-p2/test/summary.json:15",
+     "src/copilot/eval/stats.py:196-201"
     ],
     "links": [
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/README.md?plain=1#L84",
-     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/results/correctness/copilot-v2--qwen-3.8-27b-p2/test/summary.json#L15"
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/results/correctness/copilot-v2--qwen-3.8-27b-p2/test/summary.json#L15",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/src/copilot/eval/stats.py#L196-L201"
     ]
    },
    "evidence_grade": "derived",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.judge-agreement",
@@ -337,27 +361,29 @@
    "caveats": [
     "Labels from a model, not a person; a human check is still open",
     "Labels are on doc-agent-v3-full dev answers, not on copilot answers",
-    "That check used the Groq-hosted Qwen; final runs used the Cerebras-hosted one (99 of 100 verdicts agreed across providers per ADR-0024)",
+    "That check used the Groq-hosted Qwen; final runs used the Cerebras-hosted one (93 of 94 verdicts agreed across providers per ADR-0024)",
     "41 labels give roughly ±0.1 on agreement"
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "eval/results/judge-agreement/doc-agent-v3-full--qwen3.8-27b-p2/dev/summary.md",
      "eval/labels/answer-correctness.jsonl",
      "docs/data/answer-labels.md",
-     "docs/decisions/0014-answer-judge.md:35"
+     "docs/decisions/0014-answer-judge.md:35",
+     "docs/decisions/0024-second-provider.md:37"
     ],
     "links": [
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/results/judge-agreement/doc-agent-v3-full--qwen3.8-27b-p2/dev/summary.md",
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/labels/answer-correctness.jsonl",
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/data/answer-labels.md",
-     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/decisions/0014-answer-judge.md?plain=1#L35"
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/decisions/0014-answer-judge.md?plain=1#L35",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/decisions/0024-second-provider.md?plain=1#L37"
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.regression-run-cost",
@@ -383,11 +409,11 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "88e74e1",
+    "commit": "518f10f",
     "paths": [
      "eval-history: nightly/runs/2026-11-22-full.json:14-15",
      "eval-history: nightly/history.jsonl:12",
-     "main @ 998c5ac: docs/eval/nightly.md (The first baseline)"
+     "main @ 1ec4d87: docs/eval/nightly.md (The first baseline)"
     ],
     "links": [
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/eval-history/nightly/runs/2026-11-22-full.json#L14-L15",
@@ -396,7 +422,7 @@
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.regression-run-cap",
@@ -410,18 +436,22 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
-     "main: .github/workflows/nightly.yml:17",
-     "eval-history @ 262f9e3: nightly/runs/2026-11-22-full.json:14"
+     "main: .github/workflows/nightly.yml:16",
+     "eval-history @ 518f10f: nightly/runs/2026-11-22-full.json:14",
+     "main: scripts/plan_night.py:26",
+     "main: src/copilot/eval/nightly.py:88-92"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/.github/workflows/nightly.yml#L17",
-     "https://github.com/VinayakMokashi/filings-research-copilot/blob/eval-history/nightly/runs/2026-11-22-full.json#L14"
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/.github/workflows/nightly.yml#L16",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/eval-history/nightly/runs/2026-11-22-full.json#L14",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/scripts/plan_night.py#L26",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/src/copilot/eval/nightly.py#L88-L92"
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.regression-schedule",
@@ -432,52 +462,63 @@
    "details": [],
    "caveats": [
     "The first weekly-only run is logged for 29 Nov 2026 (eval-history 7d66bad)",
-    "Canary entries are logged daily from 15 to 29 Nov",
-    "TODO.md holds a pending decision to disable canary.yml when the bandit's cap goes to 0",
-    "GitHub schedules can start hours late"
+    "Canary entries are logged daily from 15 Nov to 3 Dec 2026",
+    "On 3 Dec 2026 the daily canary and the answer bandit were kept on, to be looked at again when the prepaid Cerebras credit needs a top-up (TODO.md); canary.yml is to be turned off by hand if the bandit's cap goes to 0",
+    "GitHub schedules can start hours late",
+    "Since 4 Dec 2026 a keepalive workflow enables both schedules again on the 1st and 15th of each month, so that GitHub's 60-day inactivity rule doesn't turn them off; one turned off by hand stays off"
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "main: .github/workflows/nightly.yml:1-12",
      "main: .github/workflows/canary.yml:1-17",
-     "eval-history @ 262f9e3: canary/history.jsonl"
+     "eval-history @ 518f10f: canary/history.jsonl",
+     "main: .github/workflows/keepalive.yml:1-11",
+     "main: TODO.md:9"
     ],
     "links": [
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/.github/workflows/nightly.yml#L1-L12",
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/.github/workflows/canary.yml#L1-L17",
-     "https://github.com/VinayakMokashi/filings-research-copilot/blob/eval-history/canary/history.jsonl"
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/eval-history/canary/history.jsonl",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/.github/workflows/keepalive.yml#L1-L11",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/TODO.md?plain=1#L9"
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.regression-run-score",
    "project": "filings-research-copilot",
    "status": "verified",
-   "statement": "The 22 Nov 2026 full run scored 0.66 (0.57–0.75) correct on the 100 dev questions, with routing 136/138, SQL 28/28 and faithful 0.77 (0.65–0.88) on 52 text answers; it became the regression baseline.",
+   "statement": "The 22 Nov 2026 full run scored 0.66 (0.57–0.75) correct on the 100 dev questions, with routing 136/138, SQL 28/28 and faithful 0.77 (0.65–0.88) on the 52 answers from the doc and hybrid routes; it became the regression baseline.",
    "value": "0.66 [0.57–0.75], n = 100",
    "details": [],
    "caveats": [
     "Dev split, not held out",
-    "Run in CI, not through the live service"
+    "Run in CI, not through the live service",
+    "Faithful left out the 2 answers the data agent handed on to the doc agent (checked but not counted); the share read about 0.01–0.02 low on 14 of the 16 nights to 29 Nov, which aren't re-scored (docs/eval/nightly.md)",
+    "The 29 Nov full run replaced it as the baseline (ADR-0034)"
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "88e74e1",
+    "commit": "518f10f",
     "paths": [
      "eval-history: nightly/runs/2026-11-22-full.json:76-79",
-     "eval-history: nightly/history.jsonl:12"
+     "eval-history: nightly/history.jsonl:12",
+     "main @ 1ec4d87: docs/eval/nightly.md:106,145",
+     "main @ 1ec4d87: docs/decisions/0034-nightly-evaluation.md:55,102"
     ],
     "links": [
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/eval-history/nightly/runs/2026-11-22-full.json#L76-L79",
-     "https://github.com/VinayakMokashi/filings-research-copilot/blob/eval-history/nightly/history.jsonl#L12"
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/eval-history/nightly/history.jsonl#L12",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/eval/nightly.md?plain=1#L106",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/decisions/0034-nightly-evaluation.md?plain=1#L55"
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.cost-per-question",
@@ -492,18 +533,20 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "docs/eval/financebench-test.md:82",
-     "eval/results/copilot/copilot-v2/test/items.jsonl"
+     "eval/results/copilot/copilot-v2/test/items.jsonl",
+     "docs/eval/financebench-test.md:86"
     ],
     "links": [
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/eval/financebench-test.md?plain=1#L82",
-     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/results/copilot/copilot-v2/test/items.jsonl"
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/results/copilot/copilot-v2/test/items.jsonl",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/eval/financebench-test.md?plain=1#L86"
     ]
    },
    "evidence_grade": "derived",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.dev-doc-agent",
@@ -517,7 +560,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "eval/results/correctness/doc-agent-v4-cerebras--qwen-3.8-27b-p2/dev/summary.md:7"
     ],
@@ -526,7 +569,7 @@
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.dev-v1-correctness",
@@ -540,7 +583,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "eval/results/correctness/copilot-v1--qwen-3.8-27b-p2/dev/summary.md:7"
     ],
@@ -549,7 +592,7 @@
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.dev-v1-vs-doc",
@@ -564,7 +607,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "docs/eval/copilot-dev.md:111",
      "eval/results/correctness/copilot-v1--qwen-3.8-27b-p2/dev/items.jsonl",
@@ -577,7 +620,7 @@
     ]
    },
    "evidence_grade": "derived",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.dev-v1-loss-causes",
@@ -591,7 +634,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "docs/eval/copilot-dev.md:44-45",
      "eval/results/copilot/copilot-v1/dev/items.jsonl",
@@ -604,7 +647,7 @@
     ]
    },
    "evidence_grade": "derived",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.dev-v2-correctness",
@@ -618,7 +661,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "eval/results/correctness/copilot-v2--qwen-3.8-27b-p2/dev/summary.md:7",
      "docs/eval/copilot-v2.md"
@@ -629,7 +672,7 @@
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.dev-v2-vs-doc",
@@ -643,7 +686,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "docs/eval/copilot-v2.md:107"
     ],
@@ -652,7 +695,7 @@
     ]
    },
    "evidence_grade": "derived",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.dev-v2-vs-v1",
@@ -666,7 +709,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "docs/eval/copilot-v2.md:103"
     ],
@@ -675,7 +718,7 @@
     ]
    },
    "evidence_grade": "derived",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.retrieval-rewrites",
@@ -690,7 +733,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "eval/results/retrieval/_comparisons/rewrite-understood.md",
      "eval/results/retrieval/page_bge-small-dense-rw-multi-hyde-decompose-understood/dev/summary.md:8"
@@ -701,7 +744,7 @@
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.retrieval-no-gain",
@@ -715,7 +758,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "eval/results/retrieval/_comparisons/rewrite-retest.md:7-9"
     ],
@@ -724,7 +767,7 @@
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.company-coverage",
@@ -738,7 +781,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "data/reference/companies.csv",
      "README.md:87"
@@ -749,7 +792,7 @@
     ]
    },
    "evidence_grade": "derived",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.doc-corpus",
@@ -763,7 +806,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "README.md:87",
      "eval/financebench/splits.json:21-56",
@@ -776,34 +819,47 @@
     ]
    },
    "evidence_grade": "derived",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.every-sentence-cites",
    "project": "filings-research-copilot",
    "status": "verified",
-   "statement": "Every sentence of a doc or hybrid answer cites a page and data answers cite their SQL query: the 27 held-out text answers had 0 uncited sentences out of 47.",
+   "statement": "Every sentence of a doc or hybrid answer cites a source (a filing page, or in a hybrid answer the query result) and data answers cite their SQL query: the 27 held-out text answers had 0 uncited sentences out of 47.",
    "value": "0 uncited of 47 sentences (27 text answers)",
    "details": [],
    "caveats": [
     "Cited is not supported: 7 of those 27 answers had at least one sentence the judge found unsupported",
     "Data answers cite the facts query as a whole and are not sentence-checked",
-    "On the live service an unreadable reply from the sentence check lets an answer out unchecked"
+    "On the live service a sentence check that gives no verdict (its quota spent, the paid fallback's included, its reply refused as invalid JSON or not in the check's form, or its call failed, as on a timeout) lets an answer out unchecked, marked checked: false",
+    "The 27 are the answers routed to doc or hybrid; with the one answer the data agent handed on to the doc agent, 0 of 48 sentences in 28 answers were uncited",
+    "On the live service a sentence labelled 'Assessment:' never fails the check, even one that cites nothing; the held-out count includes any such sentence",
+    "Counted with the sentence splitting of before 3 Dec 2026, which folded an uncited sentence that began with a digit, '$' or a lower-case word, or followed a line break, into the cited sentence before it; prompt 2 splits these apart, so the count may miss an uncited sentence"
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "README.md:19",
-     "eval/results/faithfulness/copilot-v2--qwen-3.8-27b-f1/test/items.jsonl"
+     "eval/results/faithfulness/copilot-v2--qwen-3.8-27b-f1/test/items.jsonl",
+     "eval/results/copilot/copilot-v2/test/items.jsonl",
+     "docs/eval/financebench-test.md:71",
+     "docs/concepts/hybrid-answers.md:32",
+     "docs/concepts/validator-loop.md:33,36,39",
+     "src/copilot/agents/validator.py:76-79"
     ],
     "links": [
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/README.md?plain=1#L19",
-     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/results/faithfulness/copilot-v2--qwen-3.8-27b-f1/test/items.jsonl"
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/results/faithfulness/copilot-v2--qwen-3.8-27b-f1/test/items.jsonl",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/eval/results/copilot/copilot-v2/test/items.jsonl",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/eval/financebench-test.md?plain=1#L71",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/concepts/hybrid-answers.md?plain=1#L32",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/concepts/validator-loop.md?plain=1#L33",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/src/copilot/agents/validator.py#L76-L79"
     ]
    },
    "evidence_grade": "derived",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.stack",
@@ -813,11 +869,11 @@
    "value": "LangGraph · Qdrant · Text-to-SQL · MCP · LiteLLM · FastAPI · Terraform · Cloud Run · GitHub Actions",
    "details": [],
    "caveats": [
-    "text2sql-analyst is his own earlier repo, used as a pinned dependency"
+    "text2sql-analyst is Vinayak's own earlier repo, used as a pinned dependency"
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "pyproject.toml:11-29",
      "pyproject.toml:56",
@@ -832,91 +888,113 @@
     ]
    },
    "evidence_grade": "derived",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.deployed-status",
    "project": "filings-research-copilot",
    "status": "verified",
-   "statement": "Deployed on Google Cloud: four Terraform-defined Cloud Run services (api, ui, mcp, worker) that scale to zero; a public web UI and MCP server with quotas of 20 questions a visitor and 200 a day; live per the daily canary through 29 Nov 2026.",
+   "statement": "Deployed on Google Cloud: four Terraform-defined Cloud Run services (api, ui, mcp, worker) that scale to zero; a public web UI and MCP server with quotas of 20 questions a visitor and 200 a day; live per the daily canary through 3 Dec 2026.",
    "value": "Deployed · Cloud Run (4 services, min instances 0)",
    "details": [],
    "caveats": [
     "Cloud SQL runs only in demo windows; otherwise the facts copy in the API image answers",
-    "The Google Cloud upgrade credit ends 22 Dec 2026 (TODO.md cost guards)"
+    "The Google Cloud upgrade credit ends 22 Dec 2026; on 3 Dec 2026 it was decided that the web UI and MCP server stay up after it (TODO.md cost guards)",
+    "Since 3 Dec 2026 a $5 monthly spend cap on Cloud Run (list prices, before credits) pauses all four services if reached, until it is lifted or the month ends; the budget is $10 a month with alerts"
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "main: infra/terraform/envs/prod/services.tf:55,89,109,130",
      "main: infra/terraform/modules/cloud-run-service/main.tf:29",
      "main: README.md:11",
-     "eval-history @ 262f9e3: canary/history.jsonl"
+     "eval-history @ 518f10f: canary/history.jsonl",
+     "main: TODO.md:5-10",
+     "main: docs/runbooks/deploy.md:12-13,219"
     ],
     "links": [
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/infra/terraform/envs/prod/services.tf#L55",
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/infra/terraform/modules/cloud-run-service/main.tf#L29",
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/README.md?plain=1#L11",
-     "https://github.com/VinayakMokashi/filings-research-copilot/blob/eval-history/canary/history.jsonl"
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/eval-history/canary/history.jsonl",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/TODO.md?plain=1#L5-L10",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/runbooks/deploy.md?plain=1#L12-L13"
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.validator-design",
    "project": "filings-research-copilot",
    "status": "verified",
-   "statement": "A third model (gpt-oss-20b) checks each sentence of a doc or hybrid answer against the page it cites; a failing answer is revised at most twice, then trimmed to what holds or declined.",
+   "statement": "A third model (gpt-oss-20b) checks each sentence of a doc or hybrid answer against the sources it cites, so a sentence that cites nothing fails; a failing answer is revised at most twice, then trimmed to what holds or declined.",
    "value": "at most 2 revisions",
    "details": [],
    "caveats": [
-    "Applies to doc and hybrid answers, not SQL answers"
+    "Applies to doc and hybrid answers, not SQL answers",
+    "A sentence labelled 'Assessment:' doesn't fail the answer, and is kept only beside at least one verified sentence of fact",
+    "On the live service, a check Groq refuses for its quota runs on Cerebras's gpt-oss-120b, the writer's model (Cerebras has no 20b), within the paid fallback's $0.50 daily cap",
+    "The check is not certain: run over the doc agent's 100 stored dev answers in Oct 2026 (its first version), it passed 10 of the 35 the judge found unfaithful"
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "src/copilot/agents/validator.py:44",
-     "README.md:22"
+     "README.md:22",
+     "docs/concepts/validator-loop.md:33-36",
+     "docs/decisions/0033-capped-paid-fallback.md:26,33-35",
+     "docs/decisions/0019-validator-loop.md:36,40,47",
+     "git log main -- docs/eval/validator-dev.md (added in b704c81, 2026-10-25)"
     ],
     "links": [
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/src/copilot/agents/validator.py#L44",
-     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/README.md?plain=1#L22"
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/README.md?plain=1#L22",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/concepts/validator-loop.md?plain=1#L33-L36",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/decisions/0033-capped-paid-fallback.md?plain=1#L26",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/decisions/0019-validator-loop.md?plain=1#L36",
+     null
     ]
    },
    "evidence_grade": "derived",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.canary-latency",
    "project": "filings-research-copilot",
    "status": "verified",
-   "statement": "Document-route answers on the live API averaged 14.6 s in the daily canary (20 questions; 26–28 Nov window 14.56 s, 20–22 Nov window 14.59 s).",
+   "statement": "Document-route answers on the live API averaged 14.6 s in the daily canary (20 questions, each at its latest answer in the window: 26–28 Nov 14.56 s; 20–22 Nov 14.59 s, those answers all on 21 and 22 Nov).",
    "value": "14.6 s (n = 20)",
    "details": [],
    "caveats": [
     "Doc route only; hybrid answers are slower",
-    "Three-day windows since 18 Nov ranged 13.5–17.1 s",
-    "Each value is the mean over questions both windows asked, of each question's window mean"
+    "Three-day windows from 18–20 Nov to 1–3 Dec ranged 13.5–17.1 s",
+    "Each value is the mean over the 20 questions that the window and the drift check's reference window (15–17 Nov) both asked, of each question's latest answer in the window; the reference, 14.92 s, takes each question's first"
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "88e74e1",
+    "commit": "518f10f",
     "paths": [
      "eval-history: canary/history.jsonl:14",
      "eval-history: canary/history.jsonl:8",
-     "main @ 998c5ac: docs/eval/drift.md:41"
+     "main @ 1ec4d87: docs/eval/drift.md:41",
+     "main @ 1ec4d87: README.md:39",
+     "main @ 1ec4d87: docs/eval/drift.md:34",
+     "eval-history: canary/history.jsonl:6-19"
     ],
     "links": [
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/eval-history/canary/history.jsonl#L14",
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/eval-history/canary/history.jsonl#L8",
-     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/eval/drift.md?plain=1#L41"
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/eval/drift.md?plain=1#L41",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/README.md?plain=1#L39",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/eval/drift.md?plain=1#L34",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/eval-history/canary/history.jsonl#L6-L19"
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.demo-step-times",
@@ -936,7 +1014,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "docs/site/media/demo-08-steps.webp",
      "docs/site/index.html:278"
@@ -947,7 +1025,7 @@
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.demo-answer",
@@ -963,7 +1041,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "docs/site/media/demo-02-working.webp",
      "docs/site/media/demo-04-chart.webp",
@@ -978,21 +1056,21 @@
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.dates",
    "project": "filings-research-copilot",
    "status": "verified",
-   "statement": "Built from 15 Oct to 25 Nov 2026 in eleven planned phases, with maintenance through 29 Nov 2026.",
+   "statement": "Built from 15 Oct to 25 Nov 2026 in eleven planned phases, with maintenance through 4 Dec 2026.",
    "value": "Oct – Nov 2026",
    "details": [],
    "caveats": [],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
-     "git log main (first commit ea94b11, 2026-10-15)",
+     "git log main (first commit ea94b11, 2026-10-15; latest 1ec4d87, 2026-12-04)",
      "README.md:15"
     ],
     "links": [
@@ -1001,34 +1079,39 @@
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.repo-state",
    "project": "filings-research-copilot",
    "status": "verified",
-   "statement": "Main-branch sources were verified at 998c5ac; the held-out systems were built at fb4158f, the 22 Nov regression run evaluated 0aa056f and the 29 Nov run 4640f6d. By 4640f6d (29 Nov) one cited file, docs/site/index.html, had changed (its 'Updated' date and a router-prompt sentence) but not its cited caption (line 278); no cited number or cited line changed. eval-history was read at 262f9e3 (29 Nov).",
-   "value": "998c5ac; no cited number changed through 4640f6d",
+   "statement": "Main-branch sources were re-verified at 1ec4d87 (4 Dec 2026), 129 commits after 998c5ac; the held-out systems were built at fb4158f, the 22 Nov regression run evaluated 0aa056f and the 29 Nov run 4640f6d. Since 998c5ac, 16 files and both folders the site cited have changed, mostly in the review fixes and docs corrections of 3 Dec, but no line behind its 88 line-anchored links. Three facts the site repeated from lines it didn't cite were updated: cross-provider judge agreement (93 of 94 verdicts, not 99 of 100), how canary latency is averaged (each question's first or latest value in a window, not its window mean), and the decision on the canary and the bandit that TODO.md had pending (made on 3 Dec: both stay on). eval-history was read at 518f10f (3 Dec).",
+   "value": "1ec4d87; no line behind the 88 line-anchored links changed",
    "details": [],
    "caveats": [
-    "Changes after 998c5ac: TODO.md, infra, the UI's routing labels, routing and LoRA docs (docs/runbooks/deploy.md, docs/models/router-card.md, docs/decisions/0025-classifier-router.md), src/copilot/agents/router_training.py, uv.lock, BUILD_LOG.md and docs/site/index.html"
+    "Changed since 998c5ac, with every line the site cited unchanged: README.md (lines 36, 39, 97), docs/WRITEUP.md (62, 84), docs/site/index.html (its 'Updated' date, a router-prompt sentence, the nightly lede, a risk row), docs/eval/copilot-dev.md (20), copilot-v2.md (76), drift.md (34, 54), financebench-test.md (71) and nightly.md, docs/decisions/0014-answer-judge.md (25), the canary and nightly workflows, infra/terraform/, src/copilot/agents/graph.py and validator.py, src/copilot/eval/judge.py, src/copilot/mcp/ and uv.lock (a dependency bump merged before 610dda8, the pin of the text2sql page's claims; its lines 4147–4149 unchanged)",
+    "Restated outside cited lines: README.md:39 dates the 14.6 s live answer time to 21 and 22 Nov; docs/eval/drift.md:34 now averages each question's first reference value and latest recent value, not its window mean; docs/eval/financebench-test.md:71 counts held-out faithfulness by route (27; 28 as dev counts: 0.75 vs 0.57, p = 0.067); docs/eval/nightly.md:145 says nights through 29 Nov counted the doc and hybrid routes only, so the faithful share read about 0.01–0.02 low on 14 of the 16 nights; graph.py:180 adds 'or fails in any other way' to the unchecked-answer sentence of lines 178–179",
+    "Every measured run the site cites predates the 3 Dec fixes to the validator loop, the faithfulness check (prompt 2) and the correctness judge's figure comparisons; of the stored results only the four doc-agent-v4 judge-agreement results were recomputed (no model calls), and the weekly run due on 6 Dec is planned as the first scored after the fixes",
+    "eval-history gained the canaries of 30 Nov–3 Dec (canary/history.jsonl lines 16–19); its nightly files are unchanged since 7d66bad"
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
-     "git diff --name-only 998c5ac 4640f6d",
+     "git diff --name-only 998c5ac 1ec4d87",
      "main: docs/eval/financebench-test.md (as built at commit fb4158f)",
-     "eval-history @ 262f9e3: nightly/history.jsonl:12"
+     "eval-history @ 518f10f: nightly/history.jsonl:12",
+     "eval-history @ 518f10f: nightly/history.jsonl:16"
     ],
     "links": [
      null,
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/eval/financebench-test.md",
-     "https://github.com/VinayakMokashi/filings-research-copilot/blob/eval-history/nightly/history.jsonl#L12"
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/eval-history/nightly/history.jsonl#L12",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/eval-history/nightly/history.jsonl#L16"
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.data-sources",
@@ -1042,7 +1125,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "eval/financebench/splits.json:5",
      "docs/data/financebench.md:7",
@@ -1055,7 +1138,7 @@
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.benchmark-limits",
@@ -1069,7 +1152,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "README.md:89",
      "README.md:84"
@@ -1080,7 +1163,7 @@
     ]
    },
    "evidence_grade": "readme-only",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.no-real-users",
@@ -1092,7 +1175,7 @@
    "caveats": [],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "README.md:88"
     ],
@@ -1101,32 +1184,37 @@
     ]
    },
    "evidence_grade": "readme-only",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.unchecked-on-parse-failure",
    "project": "filings-research-copilot",
    "status": "verified",
-   "statement": "On the live service (non-strict runs), an answer passes unchecked when the sentence check's reply is refused or isn't parseable JSON.",
-   "value": "unchecked when the check's reply can't be parsed",
+   "statement": "On the live service (non-strict runs), an answer goes out unchecked, and the response says so (checked: false), when the sentence check gives no verdict: its quota is spent (Groq's free tier, then the paid fallback's $0.50 a day), its reply is refused as invalid JSON or is JSON that misses the check's form, or its call fails in any other way.",
+   "value": "unchecked when the check gives no verdict",
    "details": [],
    "caveats": [
-    "Batch evaluations run strict and stop instead"
+    "Batch evaluations run strict and stop instead",
+    "The off-form and other-failure cases date from 3 Dec 2026 (ADR-0019)"
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
-     "src/copilot/agents/graph.py:178-179",
-     "docs/WRITEUP.md:105"
+     "src/copilot/agents/graph.py:178-180",
+     "docs/WRITEUP.md:105",
+     "docs/decisions/0019-validator-loop.md:49",
+     "src/copilot/llm/fallback.py:4-7"
     ],
     "links": [
-     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/src/copilot/agents/graph.py#L178-L179",
-     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/WRITEUP.md?plain=1#L105"
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/src/copilot/agents/graph.py#L178-L180",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/WRITEUP.md?plain=1#L105",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/decisions/0019-validator-loop.md?plain=1#L49",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/src/copilot/llm/fallback.py#L4-L7"
     ]
    },
    "evidence_grade": "derived",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.router-design",
@@ -1140,18 +1228,20 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "README.md:52-57",
-     "README.md:130"
+     "README.md:130",
+     "src/copilot/agents/router.py:3-5"
     ],
     "links": [
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/README.md?plain=1#L52-L57",
-     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/README.md?plain=1#L130"
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/README.md?plain=1#L130",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/src/copilot/agents/router.py#L3-L5"
     ]
    },
    "evidence_grade": "derived",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.links",
@@ -1165,7 +1255,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "998c5ac",
+    "commit": "1ec4d87",
     "paths": [
      "README.md:3",
      "README.md:11-12"
@@ -1176,7 +1266,7 @@
     ]
    },
    "evidence_grade": "readme-only",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.nov29-run-cost",
@@ -1205,7 +1295,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "7d66bad",
+    "commit": "518f10f",
     "paths": [
      "eval-history: nightly/runs/2026-11-29-full.json:14-15",
      "eval-history: nightly/history.jsonl:16"
@@ -1216,7 +1306,7 @@
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "filings.nov29-run-score",
@@ -1231,7 +1321,7 @@
     },
     {
      "k": "Faithful",
-     "v": "0.76 (0.63–0.88) on 49 doc and hybrid answers"
+     "v": "0.76 (0.63–0.88) on the 49 answers from the doc and hybrid routes; the 5 answers the data agent handed on to the doc agent were left out"
     },
     {
      "k": "Routing / SQL",
@@ -1245,26 +1335,32 @@
    "caveats": [
     "Dev split, not held out",
     "Run in CI on the copilot's code at 4640f6d, not through the live service",
-    "On 100 questions a drop of about 8 points can show; smaller changes would not"
+    "On 100 questions a drop of about 8 points can show; smaller changes would not",
+    "The faithful share read about 0.01–0.02 low on 14 of the 16 nights to 29 Nov, which aren't re-scored; from the night of 6 Dec it also counts handed-on answers and uses the faithfulness check's prompt 2, so nights before and after aren't graded alike (docs/eval/nightly.md)",
+    "Since 3 Dec 2026 a run's correct is tested only against a baseline graded by the same judge, and this run predates that record, so the run of 6 Dec draws no verdict on correct against it and, once complete, becomes the baseline (ADR-0034)"
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "7d66bad",
+    "commit": "518f10f",
     "paths": [
      "eval-history: nightly/runs/2026-11-29-full.json:76-80",
      "eval-history: nightly/runs/2026-11-29-full.json:111-122",
      "eval-history: nightly/history.jsonl:16",
-     "main @ 998c5ac: docs/eval/nightly.md:142"
+     "main @ 1ec4d87: docs/eval/nightly.md:142",
+     "main @ 1ec4d87: docs/eval/nightly.md:143,145",
+     "main @ 1ec4d87: docs/decisions/0034-nightly-evaluation.md:102"
     ],
     "links": [
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/eval-history/nightly/runs/2026-11-29-full.json#L76-L80",
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/eval-history/nightly/runs/2026-11-29-full.json#L111-L122",
      "https://github.com/VinayakMokashi/filings-research-copilot/blob/eval-history/nightly/history.jsonl#L16",
-     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/eval/nightly.md?plain=1#L142"
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/eval/nightly.md?plain=1#L142",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/eval/nightly.md?plain=1#L143",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/decisions/0034-nightly-evaluation.md?plain=1#L102"
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "pricing.rule-breaks-stage3-vs-stage6",
@@ -3033,11 +3129,11 @@
    "caveats": [
     "The copilot offers every table (AllTablesRetriever) instead of using the ChromaDB index, and sends model calls through its own gateway.",
     "d5420f1 differs from text2sql main (66b48dd) only in README.md.",
-    "Checked at filings main 610dda8; the pin is the same at 998c5ac."
+    "Checked at filings main 1ec4d87; the pin is the same at 998c5ac and 610dda8."
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "610dda8",
+    "commit": "1ec4d87",
     "paths": [
      "pyproject.toml:202",
      "uv.lock:4147-4149",
@@ -3054,7 +3150,7 @@
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "text2sql.copilot-first-run",
@@ -3069,7 +3165,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "610dda8",
+    "commit": "1ec4d87",
     "paths": [
      "eval/results/sql/sql-agent-v1/dev/summary.md:3-7",
      "eval/results/sql/sql-agent-v1/dev/summary.json",
@@ -3084,7 +3180,7 @@
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "text2sql.copilot-guessed-values",
@@ -3098,7 +3194,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "610dda8",
+    "commit": "1ec4d87",
     "paths": [
      "docs/concepts/value-linking.md:15-17",
      "eval/results/sql/sql-agent-v1/dev/predictions.jsonl",
@@ -3111,7 +3207,7 @@
     ]
    },
    "evidence_grade": "derived",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "text2sql.value-linking-upstream",
@@ -3132,7 +3228,7 @@
      "git show 4416662",
      "git show ac7bcfa",
      "git show bfaafdf",
-     "filings-research-copilot @ 610dda8: docs/concepts/value-linking.md:50"
+     "filings-research-copilot @ 1ec4d87: docs/concepts/value-linking.md:50"
     ],
     "links": [
      "https://github.com/VinayakMokashi/text2sql-analyst/blob/main/src/text2sql/linking.py",
@@ -3144,7 +3240,7 @@
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "text2sql.copilot-heldout",
@@ -3160,7 +3256,7 @@
    ],
    "source": {
     "repo": "VinayakMokashi/filings-research-copilot",
-    "commit": "610dda8",
+    "commit": "1ec4d87",
     "paths": [
      "eval/results/sql/sql-agent-v2/test/summary.md:3-14",
      "eval/results/sql/sql-agent-v2/test/summary.json",
@@ -3173,7 +3269,7 @@
     ]
    },
    "evidence_grade": "logged-output",
-   "checked": "2026-11-29"
+   "checked": "2026-12-04"
   },
   {
    "id": "text2sql.no-self-correction",
@@ -5647,6 +5743,44 @@
    },
    "evidence_grade": "derived",
    "checked": "2026-11-29"
+  },
+  {
+   "id": "filings.demo-video",
+   "project": "filings-research-copilot",
+   "status": "verified",
+   "statement": "The project's demo video was recorded on the live service on 25 Nov 2026, without sound, by a script driving the web UI during a demo window: one question, the project's own, from start to finish, with each step named as it runs, then the answer after about 25 s with its citations, a chart of the query's rows, the SQL and a cited 10-K page opened in place; it ends on the UI's results page.",
+   "value": "66 s, recorded 25 Nov 2026",
+   "details": [
+    {
+     "k": "File",
+     "v": "docs/site/media/demo.mp4: 66.2 s, 1280×800, H.264, no sound track, 1,020,823 bytes, committed in d7a9a92 (25 Nov 2026); this site serves a byte-identical copy"
+    },
+    {
+     "k": "Answer",
+     "v": "the one the home page's recorded run shows (filings.demo-answer)"
+    }
+   ],
+   "caveats": [
+    "The wait for the answer is sped up in the video, so its length on screen is not the answer time; the 25 s is the project page's caption",
+    "One question, the project's own rather than FinanceBench's; one run, not a measurement",
+    "The UI shown is 25 Nov's: its subtitle then read 'Questions about 40 public companies' SEC filings and reported figures' (since 3 Dec 2026: 'Questions about 84 SEC filings from 32 public companies, and reported figures for 40'), and its results page didn't yet name router prompt r1 behind the held-out routing result (named since 29 Nov)"
+   ],
+   "source": {
+    "repo": "VinayakMokashi/filings-research-copilot",
+    "commit": "1ec4d87",
+    "paths": [
+     "docs/site/media/demo.mp4",
+     "docs/site/index.html:278",
+     "src/copilot/ui/app.py:59,100"
+    ],
+    "links": [
+     "https://github.com/VinayakMokashi/filings-research-copilot/raw/1ec4d87/docs/site/media/demo.mp4",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/docs/site/index.html#L278",
+     "https://github.com/VinayakMokashi/filings-research-copilot/blob/main/src/copilot/ui/app.py#L59"
+    ]
+   },
+   "evidence_grade": "logged-output",
+   "checked": "2026-12-04"
   },
   {
    "id": "profile.brown-ms",

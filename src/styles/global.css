@@ -540,6 +540,11 @@ body::before {
 .prose pre, .prose pre span { color: var(--text-2) !important; }
 .prose blockquote { padding: 18px 22px; border: 1px dashed var(--line-strong); border-radius: 14px; background: var(--surface); color: var(--text-2); }
 .prose blockquote > * + * { margin-top: 0.8em; }
+/* A project's recording, served from this site (public/media): framed like the tables, with a mono caption. */
+.prose .cs-video { margin: 1.6em 0; }
+.prose > .cs-video:first-child { margin-top: 0; }
+.cs-video video { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 800; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.cs-video figcaption { margin-top: 12px; font: 400 0.8125rem/1.6 var(--mono); color: var(--muted); text-wrap: pretty; }
 /* The box holds the scroll region and, while there is more to the right, a fade over its right edge
    (motion.js sets data-more). The fade sits inside the border, so the focus ring stays whole. */
 .table-box { position: relative; margin: 1.6em 0; }
