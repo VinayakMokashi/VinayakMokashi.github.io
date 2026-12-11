@@ -40,12 +40,13 @@ const withCites = (text: string) =>
 
 // Every number in a piece of home copy must still appear in its sources (the claim and, for a
 // case study, its front matter). If a re-export changes a figure, the build stops here until the
-// copy in src/data/home.mjs is updated, so a stale number can't go live.
+// copy is updated (src/data/home.mjs; the case-study cards are in src/data/registry.mjs), so a stale
+// number can't go live.
 const numbersIn = (s: unknown) => (String(s ?? '').match(/\d+(?:[.,]\d+)*/g) || []).map((n) => n.replace(/,/g, ''));
 const checkNumbers = (copy: string, sources: unknown[], where: string) => {
   const have = new Set(sources.flatMap((s) => numbersIn(typeof s === 'string' ? s : JSON.stringify(s ?? ''))));
   const missing = numbersIn(copy).filter((n) => !have.has(n));
-  if (missing.length) throw new Error(`${where}: ${missing.join(', ')} no longer appear in its sources; update the home-page copy in src/data/home.mjs`);
+  if (missing.length) throw new Error(`${where}: ${missing.join(', ')} no longer appear in its sources; update the home-page copy (src/data/home.mjs, or src/data/registry.mjs for ROWS)`);
 };
 
 const tiles = TILES.map((t) => {
@@ -58,16 +59,16 @@ const rows = defaultOrder.map((slug, i) => {
   const e = bySlug.get(slug);
   if (!e) throw new Error(`Missing case study: ${slug}`);
   const r = ROWS[slug as keyof typeof ROWS];
-  if (!r) throw new Error(`No home-page copy for ${slug} in src/data/home.mjs`);
+  if (!r) throw new Error(`No home-page copy for ${slug} in src/data/registry.mjs (ROWS)`);
   const d = e.data;
   const m = r.metric as { claim: string; value: string; vs?: string; label: string; reviewed?: string };
   if (d.home_metric && d.home_metric !== m.claim) {
-    throw new Error(`${slug}: the case study's home_metric is ${d.home_metric}, but src/data/home.mjs shows ${m.claim}`);
+    throw new Error(`${slug}: the case study's home_metric is ${d.home_metric}, but src/data/registry.mjs shows ${m.claim}`);
   }
   // The card copy is written from the export's home_metric_label (kept in `reviewed`). If a
   // re-export rewords it (a caveat, a qualifier), the build stops until the card copy is reviewed.
   if (d.home_metric_label && m.reviewed !== d.home_metric_label) {
-    throw new Error(`${slug}: home_metric_label changed in the export; review the card copy in src/data/home.mjs (ROWS['${slug}'].metric), then set its \`reviewed\` to: ${d.home_metric_label}`);
+    throw new Error(`${slug}: home_metric_label changed in the export; review the card copy in src/data/registry.mjs (ROWS['${slug}'].metric), then set its \`reviewed\` to: ${d.home_metric_label}`);
   }
   const claim = getClaim(m.claim);
   checkNumbers([m.value, m.vs, m.label].filter(Boolean).join(' '), [d.home_metric_value, d.home_metric_label, claim.value, claim.statement], `ROWS['${slug}'].metric`);

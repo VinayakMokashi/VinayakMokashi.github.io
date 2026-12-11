@@ -2,9 +2,12 @@
 // "Ask this site" drawer. It renders as a closed <dialog>, so it stays hidden until
 // src/scripts/ask.js opens it from a [data-ask-open] button. Those buttons, like this
 // component, are rendered only when PUBLIC_ASK_URL is set at build time.
+import { ASK_AVAILABILITY } from '../data/registry.mjs';
+
 const EMAIL = 'vinayakmokashi305@gmail.com';
+// The availability question is generated with the other availability lines (src/data/registry.mjs).
 const STARTERS = [
-  'Is he available for a Summer 2027 internship?',
+  ASK_AVAILABILITY,
   'How did the Filings Research Copilot compare with its baseline?',
   'Why does the retail pricing agent enforce its rules in code?',
   'How does Text2SQL Analyst check a query before it runs?',
